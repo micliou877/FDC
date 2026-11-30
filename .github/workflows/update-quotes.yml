@@ -1,28 +1,117 @@
 name: Update TW stock quotes
+run-name: >-
+  ${{ github.event_name == 'schedule' && 'Update TW stock quotes [loop/schedule]' ||
+      (inputs.mode == 'loop' && 'Update TW stock quotes [loop/dispatch]' || 'Update TW stock quotes [once]') }}
 
 on:
   schedule:
-    # 高頻率cron(*/15)在GitHub Actions上不可靠，實測過去兩週多每天只真的觸發1~2次，不是每15分鐘。
-    # 改成在開盤前後多留幾個嘗試機會（半小時一次），只要其中一次真的被觸發，
-    # 工作內部就會自己迴圈跑到收盤，不再依賴GitHub準時觸發每一次。
+    # 備援排程：平常由本機 Windows 工作排程於 08:58 準時觸發 workflow_dispatch (mode=loop)；
+    # 若當天電腦未開機，仍保留 GitHub schedule 作為備援。
     - cron: "0,30 0-5 * * 1-5"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "執行模式：once（只抓一次，預設）或 loop（盤中每15分鐘迴圈跑到台北13:50後收盤確認）"
+        required: false
+        default: "once"
+        type: choice
+        options:
+          - once
+          - loop
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 400
+    timeout-minutes: 355
     steps:
+      - name: Check duplicate loop / redundant backup
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          DISPATCH_MODE: ${{ inputs.mode || 'once' }}
+        run: |
+          RUN_MODE="once"
+          if [ "$EVENT_NAME" = "schedule" ] || [ "$DISPATCH_MODE" = "loop" ]; then
+            RUN_MODE="loop"
+          fi
+          echo "run_mode=$RUN_MODE" >> "$GITHUB_OUTPUT"
+
+          if [ "$RUN_MODE" != "loop" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          python3 - <<'PY'
+          import json, os, subprocess
+          from datetime import datetime, timezone
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          my_id = int(os.environ["GITHUB_RUN_ID"])
+          event_name = os.environ["EVENT_NAME"]
+          out_path = os.environ["GITHUB_OUTPUT"]
+
+          def write_skip(val, reason):
+              print(reason)
+              with open(out_path, "a", encoding="utf-8") as f:
+                  f.write(f"skip={'true' if val else 'false'}\n")
+
+          try:
+              raw = subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/actions/workflows/update-quotes.yml/runs?per_page=20"],
+                  text=True,
+              )
+              runs = json.loads(raw).get("workflow_runs", [])
+          except Exception as e:
+              write_skip(False, f"Guard check failed ({e}), continuing safely.")
+              raise SystemExit(0)
+
+          # 1. 若已有更早啟動的盤中迴圈正在執行，直接跳過避免重複跑兩條迴圈
+          for r in runs:
+              if r.get("id") == my_id:
+                  continue
+              if r.get("status") in ("in_progress", "queued"):
+                  title = r.get("display_title") or ""
+                  if "[loop/" in title and r.get("id", my_id) < my_id:
+                      write_skip(True, f"Another loop run ({r['id']} - {title}) is already active; skipping.")
+                      raise SystemExit(0)
+
+          # 2. 若是延誤到收盤後（UTC >= 05:50 / 台北 >= 13:50）才觸發的 schedule 備援，
+          #    且今天 UTC 05:45（台北 13:45）之後已經有成功抓過收盤報價，就跳過避免重複 commit
+          now_utc = datetime.now(timezone.utc)
+          if event_name == "schedule" and (now_utc.hour > 5 or (now_utc.hour == 5 and now_utc.minute >= 50)):
+              cutoff = now_utc.replace(hour=5, minute=45, second=0, microsecond=0)
+              for r in runs:
+                  if r.get("id") == my_id or r.get("conclusion") != "success":
+                      continue
+                  updated = r.get("updated_at") or ""
+                  try:
+                      dt = datetime.fromisoformat(updated.replace("Z", "+00:00"))
+                  except Exception:
+                      continue
+                  if dt >= cutoff:
+                      write_skip(True, f"Closing quotes already updated today at {updated} (run {r['id']}); skipping late schedule backup.")
+                      raise SystemExit(0)
+
+          write_skip(False, "Guard passed; starting loop.")
+          PY
+
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.skip != 'true'
 
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.11"
 
-      - name: Fetch quotes（排程觸發：內部迴圈跑到收盤；手動觸發：只抓一次）
+      - name: Fetch quotes（loop 模式每 15 分鐘迴圈到收盤；once 模式只抓一次）
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          RUN_MODE: ${{ steps.guard.outputs.run_mode }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -45,33 +134,25 @@ jobs:
               echo "push rejected, retrying (attempt $i)"
               git fetch origin main
               # 用 reset --hard 完全同步到最新的origin/main（連同index.html等其他檔案），
-              # 不能用 reset --soft：那個只移動HEAD、不會更新工作目錄跟索引，如果這個checkout
-              # 一開始就落後於其他同時在跑的工作，soft reset完再commit會把它自己checkout時
-              # 那份舊版的其他檔案（例如index.html）一起夾帶進新commit，等於把後來的修改蓋掉。
-              # 這裡改成hard reset徹底對齊最新內容，再把自己抓到的quotes.json疊上去，就不會動到別的檔案。
+              # 避免把舊版其他檔案夾帶進新commit。
               git reset --hard origin/main
               cp /tmp/quotes_new.json quotes.json
               sleep $((RANDOM % 5 + 1))
             done
           }
 
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "$RUN_MODE" = "once" ]; then
             python scripts/fetch_quotes.py
             commit_and_push
           else
-            # 排程觸發：從現在跑到台北時間13:59（UTC 05:59），每15分鐘抓一次。
-            # GitHub的schedule觸發本身不保證準時，常常會延誤，少數情況甚至延誤好幾小時才真的觸發
-            # （已經實測過，不是本程式邏輯問題）。原本的寫法是先檢查「現在是否還沒到05:59」才抓，
-            # 如果GitHub把這次觸發延誤到05:59之後才真的執行，這個檢查從一開始就是false，
-            # 整個while迴圈一次都不會跑，等於GitHub都已經觸發了，卻完全沒有抓到任何報價就直接結束
-            # （整個job只花幾秒鐘，在Actions頁面上看起來像是「成功」，但其實什麼事都沒做）。
-            # 改成先抓一次再檢查時間，不管這次觸發多晚到，至少都能補到一次報價，不會完全空手而回。
-            END_EPOCH=$(date -u -d "$(date -u +%Y-%m-%d) 05:59:00" +%s)
-            python scripts/fetch_quotes.py
-            commit_and_push
+            # 迴圈模式：先抓一次，接著每 15 分鐘抓一次直到台北時間 13:50（UTC 05:50）之後，
+            # 確保在 13:30 收盤加上 Yahoo 約 15 分鐘延遲後至少會抓到最終收盤價一次。
+            END_EPOCH=$(date -u -d "$(date -u +%Y-%m-%d) 05:50:00" +%s)
+            python scripts/fetch_quotes.py || echo "[warn] initial fetch failed, continuing loop"
+            commit_and_push || echo "[warn] initial push failed, continuing loop"
             while [ "$(date -u +%s)" -lt "$END_EPOCH" ]; do
               sleep 900
-              python scripts/fetch_quotes.py
-              commit_and_push
+              python scripts/fetch_quotes.py || echo "[warn] fetch failed at $(date -u), retrying next cycle"
+              commit_and_push || echo "[warn] push failed at $(date -u), retrying next cycle"
             done
           fi
