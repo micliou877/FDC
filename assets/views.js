@@ -21,6 +21,18 @@ function renderStatusPills() {
     const vCls = vixtwn.pct1 > 0 ? "pos-text" : vixtwn.pct1 < 0 ? "neg-text" : "flat-text";
     pills.push(`<span class="status-pill vix-pill" title="台灣 VIX (${_dEsc(vixtwn.date)} ${_dEsc(vixtwn.time)})">VIX <strong>${vixtwn.price}</strong> <span class="${vCls} num">${vSign}${vixtwn.pct1 ?? "-"}%</span><button class="vix-refresh-mini" id="vixRefreshBtn" onclick="refreshVIX()" ${vixRefreshing ? "disabled" : ""} title="立即更新 VIX">${vixRefreshing ? "⏳" : "🔄"}</button></span>`);
   }
+  const idxPt = currentIndexPoint();
+  if (idxPt != null) {
+    const lk = kellyAt(leverageChecklist, idxPt);
+    const tp = leverageChecklist.manualIndexPoint == null ? taiex?.pct1 : null;
+    const tCls = tp > 0 ? "pos-text" : tp < 0 ? "neg-text" : "flat-text";
+    const pctHtml = tp != null ? ` <span class="${tCls} num">${tp >= 0 ? "+" : ""}${tp}%</span>` : "";
+    const levHtml = lk.fair ? ` · <strong style="color:var(--amber);">${lk.rec.toFixed(2)}x</strong>` : ` · <span style="color:var(--text-muted);">填EPS</span>`;
+    const tip = lk.fair
+      ? `加權指數 ${Math.round(idxPt)}（本益比 ${lk.pe.toFixed(1)}）→ 全凱利 ${lk.full.toFixed(2)}x × ${leverageChecklist.kellyFraction} = 建議槓桿 ${lk.rec.toFixed(2)}x。點擊開啟凱利檢查表`
+      : "加權指數。到凱利檢查表填入加權 EPS 後，這裡會顯示建議槓桿";
+    pills.push(`<span class="status-pill" style="cursor:pointer;" title="${_dEsc(tip)}" onclick="openLeveragePanel()">加權 <strong class="num">${Math.round(idxPt).toLocaleString()}</strong>${pctHtml}${levHtml}</span>`);
+  }
   box.innerHTML = pills.join("");
 }
 
@@ -453,28 +465,40 @@ function toggleBacktestPanel() { backtestPanelOpen = !backtestPanelOpen; if (bac
 
 function buildLeverageChecklistHtml() {
   const cfg = leverageChecklist;
-  const kelly = computeKellyTiers(cfg);
-  const { row: activeRow, outOfRange } = resolveLeverageZone(cfg);
-  const inp = (field, val, step = 0.1) => `<input type="number" step="${step}" value="${val ?? ""}" onchange="updateLeverageParam('${field}', this.value)" style="width:70px;font-size:11.5px;padding:3px 5px;">`;
+  const P = currentIndexPoint(cfg);
+  const k = kellyAt(cfg, P);
+  const atFair = k.fair ? kellyAt(cfg, k.fair) : k;
+  const rows = buildKellyChecklist(cfg);
+  const inp = (field, val, step = 0.1, w = 70, ph = "") => `<input type="number" step="${step}" value="${val ?? ""}" placeholder="${ph}" onchange="updateLeverageParam('${field}', this.value)" style="width:${w}px;font-size:11.5px;padding:3px 5px;">`;
   const fmtX = v => (isFinite(v) ? v.toFixed(2) : "-") + "x";
+  const fmtP = v => (v != null && isFinite(v) ? Math.round(v).toLocaleString() : "-");
+  const fmtPct = v => (v * 100).toFixed(1) + "%";
+  const fracOpts = [[1, "全凱利 1"], [0.625, "黃金點 0.625"], [0.5, "半凱利 0.5"]];
+  const fracSel = `<select onchange="updateLeverageParam('kellyFraction', this.value)" style="font-size:11.5px;padding:3px 5px;">${fracOpts.map(([v, t]) => `<option value="${v}" ${Math.abs(cfg.kellyFraction - v) < 1e-9 ? "selected" : ""}>${t}</option>`).join("")}${fracOpts.some(([v]) => Math.abs(cfg.kellyFraction - v) < 1e-9) ? "" : `<option selected value="${cfg.kellyFraction}">自訂 ${cfg.kellyFraction}</option>`}</select>`;
 
-  const rowsHtml = cfg.checklist.map((row, idx) => `
-    <tr style="${activeRow === row ? "background:var(--amber-bg);font-weight:700;" : ""}">
-      <td><input type="text" value="${_dEsc(row.label)}" onchange="updateLeverageRow(${idx},'label',this.value)" style="width:110px;font-size:11.5px;padding:3px 5px;"></td>
-      <td><input type="number" step="100" value="${row.point}" onchange="updateLeverageRow(${idx},'point',this.value)" style="width:82px;font-size:11.5px;padding:3px 5px;text-align:right;"></td>
-      <td><input type="number" step="0.1" value="${row.leverage}" onchange="updateLeverageRow(${idx},'leverage',this.value)" style="width:60px;font-size:11.5px;padding:3px 5px;text-align:right;">x</td>
-      <td style="text-align:center;"><span class="msp-reset" style="padding:1px 6px;" onclick="removeLeverageRow(${idx})">✕</span></td>
+  // 目前所在列：建議槓桿落在 [L, L+0.25) 的那一列
+  const activeIdx = P != null && k.fair ? rows.findIndex(r => k.rec >= r.leverage - 1e-9) : -1;
+  const rowsHtml = rows.map((r, i) => `
+    <tr style="${i === activeIdx ? "background:var(--amber-bg);font-weight:700;" : ""}">
+      <td style="text-align:right;">${r.leverage.toFixed(2)}x</td>
+      <td style="text-align:right;" class="num">${r.leverage > 0 ? "≤ " + fmtP(r.point) : `> ${fmtP(rows[i - 1]?.point)}`}</td>
+      <td style="text-align:right;" class="num">${r.pe != null ? r.pe.toFixed(1) : "-"}</td>
+      <td style="text-align:right;" class="num">${r.leverage > 0 ? fmtX(r.leverage / cfg.kellyFraction) : "≤ 0"}</td>
     </tr>`).join("");
 
-  const statusHtml = cfg.currentIndexPoint == null
-    ? `<div style="color:var(--text-muted);">尚未輸入目前大盤點位，填入後會自動對照檔位。</div>`
-    : activeRow
-      ? `<div>目前 <strong>${cfg.currentIndexPoint}</strong> 點 → <strong style="color:var(--amber);">${_dEsc(activeRow.label)}（${activeRow.leverage}x）</strong>${outOfRange ? "　⚠️ 已超出檢查表最高門檻，建議依最新估值重算" : ""}</div>`
-      : "";
-  const headBadge = activeRow ? `<span class="mb-count" style="color:var(--amber);">${_dEsc(activeRow.label)} ${activeRow.leverage}x</span>` : "";
+  const srcText = cfg.manualIndexPoint != null
+    ? "手動輸入"
+    : taiex ? `自動 ${_dEsc(taiex.date || "")} ${_dEsc(taiex.time || "")}` : "尚無自動點位";
+  let statusHtml;
+  if (P == null) statusHtml = `<div style="color:var(--text-muted);">還沒有加權指數點位：等盤中報價更新，或在上面手動輸入。</div>`;
+  else if (!k.fair) statusHtml = `<div>目前 <b>${fmtP(P)}</b> 點。<span style="color:var(--amber);">請先填「加權 EPS」</span>，才能依估值算出動態槓桿（目前不考慮估值：全凱利 ${fmtX(k.full)} → 建議 <b>${fmtX(k.rec)}</b>）。</div>`;
+  else statusHtml = `
+    <div>目前 <b>${fmtP(P)}</b> 點（本益比 ${k.pe.toFixed(1)}，合理點位 ${fmtP(k.fair)}，${P <= k.fair ? "低於" : "高於"}合理 ${Math.abs((P / k.fair - 1) * 100).toFixed(1)}%）</div>
+    <div>預期報酬 μ = ${fmtPct(k.mu0)} ${k.valAdj >= 0 ? "+" : "−"} ${fmtPct(Math.abs(k.valAdj))}（估值回歸）= <b>${fmtPct(k.mu)}</b> → 全凱利 ${fmtX(k.full)} × ${cfg.kellyFraction} = <b style="color:var(--amber);">建議 ${fmtX(k.rec)}</b>（${leverageZoneLabel(cfg, k.rec, k.full)}）</div>`;
+  const headBadge = P != null && k.fair ? `<span class="mb-count" style="color:var(--amber);">${fmtP(P)} → ${fmtX(k.rec)}</span>` : "";
 
   return `
-    <details class="mailbox" ${leverageChecklistOpen ? "open" : ""} ontoggle="leverageChecklistOpen=this.open">
+    <details class="mailbox" id="leveragePanel" ${leverageChecklistOpen ? "open" : ""} ontoggle="leverageChecklistOpen=this.open">
       <summary class="mailbox-head">
         <span class="mb-title">🎯 大盤曝險檢查表（凱利公式動態槓桿）</span>
         ${headBadge}
@@ -482,34 +506,40 @@ function buildLeverageChecklistHtml() {
       </summary>
       <div class="mail-score-panel backtest-panel" onclick="event.stopPropagation()">
         <div class="msp-note">
-          <strong>這是什麼</strong>
-          <div>用凱利公式計算參考槓桿檔位（全凱利／黃金點／半凱利），並手動維護大盤點位對應的曝險檢查表（每季依估值更新一次）。</div>
+          <strong>怎麼算</strong>
+          <div>合理點位 = 加權 EPS × 合理本益比。點位低於合理值時，預期報酬加上「未來 N 年估值回歸」的部分；高於則扣掉。再代入凱利公式 (μ − 資金成本) ÷ σ²，乘上凱利比例、限制在槓桿上限內，就是建議槓桿。下方檢查表全部由公式反推，不用手填點位。EPS 每季更新一次即可。</div>
         </div>
         <div class="msp-row">
-          <strong>凱利參數</strong>
-          <label>長期年化報酬 ${inp("expectedAnnualReturn", cfg.expectedAnnualReturn, 0.5)}%</label>
+          <strong>報酬與風險</strong>
+          <label>長期年化報酬 CAGR ${inp("cagr", cfg.cagr, 0.5)}%</label>
           <label>年化波動度 ${inp("volatility", cfg.volatility, 0.5)}%</label>
           <label>資金成本 ${inp("costOfCapital", cfg.costOfCapital, 0.1)}%</label>
-          <label>黃金點比例 ${inp("goldenPointRatio", cfg.goldenPointRatio, 0.025)}</label>
         </div>
-        <div class="msp-note">參考槓桿：全凱利 <strong>${fmtX(kelly.full)}</strong> ／ 黃金點 <strong>${fmtX(kelly.golden)}</strong> ／ 半凱利 <strong>${fmtX(kelly.half)}</strong></div>
         <div class="msp-row">
-          <strong>目前點位</strong>
-          <label>加權指數目前點位 ${inp("currentIndexPoint", cfg.currentIndexPoint ?? "", 10)}</label>
+          <strong>估值</strong>
+          <label>加權 EPS（近四季）${inp("eps", cfg.eps, 10, 80, "必填")}</label>
+          <label>合理本益比 ${inp("fairPE", cfg.fairPE, 0.5)}</label>
+          <label>回歸年數 ${inp("reversionYears", cfg.reversionYears, 1, 55)}</label>
         </div>
-        <div style="overflow-x:auto;">
+        <div class="msp-row">
+          <strong>部位規則</strong>
+          <label>凱利比例 ${fracSel}</label>
+          <label>槓桿上限 ${inp("maxLeverage", cfg.maxLeverage, 0.25, 55)}x</label>
+          <label>點位 ${inp("manualIndexPoint", cfg.manualIndexPoint, 10, 85, taiex ? String(Math.round(taiex.price)) : "自動")} <span style="color:var(--text-muted);">（${srcText}；空白＝自動）</span></label>
+        </div>
+        <div class="msp-note">在合理點位時：全凱利 <b>${fmtX(atFair.full)}</b> ／ 黃金點 <b>${fmtX(atFair.full * 0.625)}</b> ／ 半凱利 <b>${fmtX(atFair.full / 2)}</b>（μ0 = CAGR + σ²/2 = ${fmtPct(atFair.mu0)}）</div>
+        <div class="msp-note">${statusHtml}</div>
+        ${rows.length ? `<div style="overflow-x:auto;">
           <table>
-            <thead><tr><th>檔位名稱</th><th>點位門檻</th><th>槓桿倍數</th><th></th></tr></thead>
+            <thead><tr><th style="text-align:right;">建議槓桿</th><th style="text-align:right;">加權指數</th><th style="text-align:right;">對應本益比</th><th style="text-align:right;">需要的全凱利</th></tr></thead>
             <tbody>${rowsHtml}</tbody>
           </table>
+        </div>` : ""}
+        <div class="msp-row">
+          <span class="msp-reset" style="margin-left:0;" onclick="resetLeverageChecklist()">↺ 參數還原預設（保留 EPS／備註）</span>
         </div>
         <div class="msp-row">
-          <span class="msp-reset" style="margin-left:0;" onclick="addLeverageRow()">＋新增檔位</span>
-          <span class="msp-reset" onclick="resetLeverageChecklist()">↺ 還原預設值</span>
-        </div>
-        <div class="msp-note">${statusHtml}</div>
-        <div class="msp-row">
-          <input type="text" placeholder="備註：這組點位依什麼 EPS／本益比／哪一季設定..." value="${_dEsc(cfg.note || "")}" onchange="updateLeverageNote(this.value)" style="flex:1;font-size:12px;">
+          <input type="text" placeholder="備註：這組 EPS／本益比是哪一季、依據什麼..." value="${_dEsc(cfg.note || "")}" onchange="updateLeverageNote(this.value)" style="flex:1;font-size:12px;">
         </div>
       </div>
     </details>`;

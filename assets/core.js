@@ -65,6 +65,7 @@ let cloudRoomId = "";
 let lastUpdateTime = null;
 let liveQuoteTime = null;
 let vixtwn = null;
+let taiex = null; // 加權指數（quotes.json，Yahoo ^TWII）
 let vixRefreshing = false;
 const QUOTES_URL = "https://raw.githubusercontent.com/micliou877/FDC/main/quotes.json";
 const US_QUOTES_URL = "https://raw.githubusercontent.com/micliou877/FDC/main/us_stocks.json";
@@ -550,7 +551,7 @@ function saveLocalOnly() {
       watchlists, watchlistsTs,
       stockNotes, stockNotesTs,
       stockMeta, stockMetaTs,
-      vixtwn, liveQuoteTime
+      vixtwn, taiex, liveQuoteTime
     }));
     localStorage.setItem("fdc_financials_cache", JSON.stringify(financialsCache));
   } catch (e) {}
@@ -627,6 +628,7 @@ function loadData() {
       }
       if (obj.watchlistsTs) watchlistsTs = obj.watchlistsTs;
       if (obj.vixtwn) vixtwn = obj.vixtwn;
+      if (obj.taiex) taiex = obj.taiex;
       if (obj.liveQuoteTime) liveQuoteTime = obj.liveQuoteTime;
     }
     const rawFin = localStorage.getItem("fdc_financials_cache");
@@ -840,67 +842,103 @@ function renderHeatSparkline(sectorName) {
   </svg>`;
 }
 
-// ==================== 大盤曝險檢查表（凱利公式） ====================
-const LEVERAGE_CHECKLIST_KEY = "fdc_leverage_checklist_v1";
+// ==================== 大盤曝險檢查表（凱利公式動態槓桿） ====================
+// 模型：預期報酬隨估值變動，再丟進連續複利凱利公式。
+//   μ0   = CAGR + σ²/2                       （把幾何平均換成凱利公式要的算術平均）
+//   合理點位 = 加權EPS × 合理本益比
+//   μ(P) = μ0 + ln(合理點位 / P) / 回歸年數   （點位越低於合理值，未來幾年多賺回這段差距）
+//   全凱利(P) = (μ(P) − 資金成本) / σ²
+//   建議槓桿 = clamp(全凱利 × 凱利比例, 0, 槓桿上限)
+// 反推：要達到槓桿 L 的點位 P = 合理點位 × exp(−((L/比例)σ² + 資金成本 − μ0) × 回歸年數)
+const LEVERAGE_CHECKLIST_KEY = "fdc_leverage_kelly_v2";
 const LEVERAGE_CHECKLIST_DEFAULTS = {
-  expectedAnnualReturn: 10,
-  volatility: 20,
-  costOfCapital: 2.5,
-  goldenPointRatio: 0.625,
-  currentIndexPoint: null,
-  note: "",
-  checklist: [
-    { label: "去槓桿／再平衡", point: 54000, leverage: 1.6 },
-    { label: "半凱利區", point: 49000, leverage: 1.6 },
-    { label: "黃金點區", point: 45500, leverage: 2 },
-    { label: "全凱利區", point: 36500, leverage: 3 }
-  ]
+  cagr: 10,             // 長期年化報酬（CAGR，%）
+  volatility: 20,       // 年化波動度（%）
+  costOfCapital: 2.5,   // 資金成本（%）
+  eps: null,            // 加權指數近四季 EPS（每季手動更新一次）
+  fairPE: 16,           // 合理本益比
+  reversionYears: 5,    // 估值回歸到合理本益比所需年數
+  kellyFraction: 0.625, // 1=全凱利 / 0.625=黃金點 / 0.5=半凱利
+  maxLeverage: 2,       // 槓桿上限
+  manualIndexPoint: null, // 空白＝用 quotes.json 自動抓的加權指數
+  note: ""
 };
 function loadLeverageChecklist() {
   try {
     const saved = JSON.parse(localStorage.getItem(LEVERAGE_CHECKLIST_KEY) || "{}");
-    return {
-      ...JSON.parse(JSON.stringify(LEVERAGE_CHECKLIST_DEFAULTS)),
-      ...saved,
-      checklist: Array.isArray(saved.checklist) && saved.checklist.length ? saved.checklist : JSON.parse(JSON.stringify(LEVERAGE_CHECKLIST_DEFAULTS.checklist))
-    };
-  } catch (e) { return JSON.parse(JSON.stringify(LEVERAGE_CHECKLIST_DEFAULTS)); }
+    return { ...LEVERAGE_CHECKLIST_DEFAULTS, ...saved };
+  } catch (e) { return { ...LEVERAGE_CHECKLIST_DEFAULTS }; }
 }
 function saveLeverageChecklist() { try { localStorage.setItem(LEVERAGE_CHECKLIST_KEY, JSON.stringify(leverageChecklist)); } catch (e) {} }
 let leverageChecklist = loadLeverageChecklist();
 let leverageChecklistOpen = false;
 
-function computeKellyTiers(cfg) {
-  const mu = cfg.expectedAnnualReturn / 100, cost = cfg.costOfCapital / 100, sigma = cfg.volatility / 100;
-  const full = sigma > 0 ? (mu - cost) / (sigma * sigma) : 0;
-  return { full, half: full / 2, golden: full * cfg.goldenPointRatio };
+function currentIndexPoint(cfg = leverageChecklist) {
+  if (cfg.manualIndexPoint != null) return cfg.manualIndexPoint;
+  return taiex && taiex.price > 0 ? taiex.price : null;
 }
-function resolveLeverageZone(cfg) {
-  if (cfg.currentIndexPoint == null || !cfg.checklist.length) return { row: null, outOfRange: false };
-  const sorted = [...cfg.checklist].sort((a, b) => a.point - b.point);
-  const hit = sorted.find(row => cfg.currentIndexPoint <= row.point);
-  if (hit) return { row: hit, outOfRange: false };
-  return { row: sorted[sorted.length - 1], outOfRange: true };
+function kellyFairPoint(cfg) {
+  return cfg.eps > 0 && cfg.fairPE > 0 ? cfg.eps * cfg.fairPE : null;
+}
+function kellyAt(cfg, P) {
+  const sigma = cfg.volatility / 100, cost = cfg.costOfCapital / 100, var_ = sigma * sigma;
+  const mu0 = cfg.cagr / 100 + var_ / 2;
+  const fair = kellyFairPoint(cfg);
+  const T = cfg.reversionYears > 0 ? cfg.reversionYears : 5;
+  const valAdj = fair && P > 0 ? Math.log(fair / P) / T : 0;
+  const mu = mu0 + valAdj;
+  const full = var_ > 0 ? (mu - cost) / var_ : 0;
+  const rec = Math.min(Math.max(full * cfg.kellyFraction, 0), cfg.maxLeverage);
+  return { mu0, mu, valAdj, full, rec, fair, pe: cfg.eps > 0 && P > 0 ? P / cfg.eps : null };
+}
+function kellyPointForLeverage(cfg, L) {
+  const fair = kellyFairPoint(cfg);
+  if (!fair || !(cfg.kellyFraction > 0)) return null;
+  const var_ = (cfg.volatility / 100) ** 2;
+  const mu0 = cfg.cagr / 100 + var_ / 2;
+  const muNeed = (L / cfg.kellyFraction) * var_ + cfg.costOfCapital / 100;
+  const T = cfg.reversionYears > 0 ? cfg.reversionYears : 5;
+  return fair * Math.exp(-(muNeed - mu0) * T);
+}
+// 自動產生檢查表：槓桿從上限往下每 0.25x 一列，算出「指數低於多少點時建議槓桿 ≥ 此值」
+function buildKellyChecklist(cfg) {
+  if (!kellyFairPoint(cfg)) return [];
+  const step = 0.25, rows = [];
+  for (let L = Math.floor(cfg.maxLeverage / step) * step; L >= 0 - 1e-9; L -= step) {
+    const lev = Math.round(L * 100) / 100;
+    const point = lev > 0 ? kellyPointForLeverage(cfg, lev) : null;
+    rows.push({ leverage: lev, point, pe: point && cfg.eps > 0 ? point / cfg.eps : null });
+  }
+  return rows;
+}
+function leverageZoneLabel(cfg, rec, full) {
+  if (rec <= 0) return "空手／不開槓桿";
+  if (rec >= cfg.maxLeverage - 1e-9 && full * cfg.kellyFraction > cfg.maxLeverage) return "槓桿上限";
+  if (rec < 1) return "低於 1x（部分現金）";
+  return "動態槓桿區";
 }
 function updateLeverageParam(field, rawVal) {
   const val = rawVal === "" ? null : parseFloat(rawVal);
   if (val !== null && isNaN(val)) return;
+  const nullable = ["eps", "manualIndexPoint"];
+  if (val === null && !nullable.includes(field)) return;
   leverageChecklist[field] = val;
   saveLeverageChecklist();
   renderStrategy();
+  renderStatusPills();
 }
 function updateLeverageNote(rawVal) { leverageChecklist.note = rawVal; saveLeverageChecklist(); }
-function updateLeverageRow(idx, field, rawVal) {
-  const row = leverageChecklist.checklist[idx];
-  if (!row) return;
-  if (field === "label") row.label = rawVal;
-  else { const val = parseFloat(rawVal); if (isNaN(val)) return; row[field] = val; }
-  saveLeverageChecklist();
-  renderStrategy();
+function resetLeverageChecklist() {
+  const keep = { eps: leverageChecklist.eps, note: leverageChecklist.note };
+  leverageChecklist = { ...LEVERAGE_CHECKLIST_DEFAULTS, ...keep };
+  saveLeverageChecklist(); renderStrategy(); renderStatusPills();
 }
-function addLeverageRow() { leverageChecklist.checklist.push({ label: "新檔位", point: 0, leverage: 1 }); saveLeverageChecklist(); renderStrategy(); }
-function removeLeverageRow(idx) { leverageChecklist.checklist.splice(idx, 1); saveLeverageChecklist(); renderStrategy(); }
-function resetLeverageChecklist() { leverageChecklist = JSON.parse(JSON.stringify(LEVERAGE_CHECKLIST_DEFAULTS)); saveLeverageChecklist(); renderStrategy(); }
+function openLeveragePanel() {
+  leverageChecklistOpen = true;
+  switchTab("strategy");
+  renderStrategy();
+  setTimeout(() => document.getElementById("leveragePanel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+}
 
 // ==================== 收件匣評分、名次歷史與回測引擎 ====================
 const STOCK_GAIN10_HISTORY_KEY = "fdc_stock_gain10_rank_history_v1";
@@ -1381,6 +1419,7 @@ async function fetchLiveQuotes() {
       };
     });
     if (json.vixtwn) vixtwn = json.vixtwn;
+    if (json.taiex) taiex = json.taiex;
     liveQuoteTime = json.updated;
     updateUI(true);
   } catch (e) { console.error("即時報價更新失敗", e); }

@@ -265,6 +265,28 @@ def fetch_vixtwn(opener):
     return None
 
 
+def fetch_taiex(opener):
+    """從 Yahoo 抓加權指數 ^TWII（約 15 分鐘延遲），給前端凱利動態槓桿面板判斷目前檔位。"""
+    chart = fetch_chart(opener, "%5ETWII")
+    if not chart:
+        print("fetch_taiex: failed", file=sys.stderr)
+        return None
+    bars = _extract_aligned_series(chart)
+    if not bars:
+        return None
+    price = bars[-1][1]
+    prev = bars[-2][1] if len(bars) >= 2 else None
+    tz8 = timezone(timedelta(hours=8))
+    reg_time = (chart.get("meta") or {}).get("regularMarketTime")
+    t_str = datetime.fromtimestamp(reg_time, tz=tz8).strftime("%H:%M") if reg_time else None
+    return {
+        "price": round(price, 2),
+        "pct1": round((price - prev) / prev * 100, 2) if prev else None,
+        "date": bars[-1][0],
+        "time": t_str,
+    }
+
+
 def main():
     codes = extract_codes()
     if not codes:
@@ -288,11 +310,15 @@ def main():
     else:
         print("VIXTWN: 抓取失敗", file=sys.stderr)
 
+    taiex = fetch_taiex(opener)
+    print(f"TAIEX: {taiex['price']} ({taiex['date']} {taiex['time']})" if taiex else "TAIEX: 抓取失敗")
+
     tz8 = timezone(timedelta(hours=8))
     output = {
         "updated": datetime.now(tz8).strftime("%Y-%m-%d %H:%M:%S"),
         "quotes": quotes,
         "vixtwn": vixtwn,
+        "taiex": taiex,
     }
     OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {len(quotes)} quotes to {OUTPUT}")
