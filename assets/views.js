@@ -563,7 +563,7 @@ function buildMailScorePanelHtml(p) {
       </div>
       <div class="msp-row">
         <strong>淘汰門檻</strong>
-        <label>5日漲幅下限 ${inp("elimReturn5dMin", p.elimReturn5dMin)}%（緩衝 ${inp("elimReturn5dBuffer", p.elimReturn5dBuffer, 0.5)}%）</label>
+        <label>5日漲幅下限 ${inp("elimReturn5dMin", p.elimReturn5dMin)}%（緩衝 ${inp("elimReturn5dBuffer", p.elimReturn5dBuffer, 0.5)}%）${p.elimReturn5dMin <= -100 ? `<span style="color:var(--text-muted);">已停用（回測顯示此淘汰有害）</span>` : ""}</label>
         <label>退步淘汰名數 ${inp("elimRankDropMax", p.elimRankDropMax, 1)}（緩衝 ${inp("elimRankDropBuffer", p.elimRankDropBuffer, 1)}名）</label>
       </div>
       <div class="msp-row">

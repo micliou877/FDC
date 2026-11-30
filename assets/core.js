@@ -971,19 +971,29 @@ const ADVICE_BACKTEST_KEY = "fdc_advice_backtest_history_v1";
 const ADVICE_BACKTEST_MAX_DAYS = 150;
 
 const MAIL_SCORE_DEFAULTS = {
-  elimReturn5dMin: 5.0, elimReturn5dBuffer: 2.0, elimRankDropMax: 5, elimRankDropBuffer: 2,
+  // 2026-11-30 回測（2024-12～2026-11，330檔）後改為方案Q：
+  // 「5日漲幅<5%淘汰」兩段期間都拖累績效 → 停用（-100 等於永不觸發）；「名次退步淘汰」有幫助 → 保留；
+  // 權重由 50/30/20 改為 30/10/60（族群加重；此項僅後段期間有效，屬於押注族群行情延續）。
+  elimReturn5dMin: -100, elimReturn5dBuffer: 0, elimRankDropMax: 5, elimRankDropBuffer: 2,
   rankMaDays: 3, rankLevelBase: 22, rankLevelMult: 2, rankLevelCutoffRank: 10, rankLevelFloorScore: 1,
   rankDeltaWeight: 0.4, rankDeltaCapUp: 4, rankDeltaCapDown: 4,
   accelPriorMinReturn: 5, accelBreaks: [1.2, 0.9, 0.65, 0.4], accelScores: [20, 14, 8, 3, -5],
   accelFreshBreakoutFloor: -3, accelFreshBreakoutMinReturn5d: 8, accelFreshBreakoutScore: 8,
   sectorScoreCap: 10, sectorScoreHalfLife: 1.5, sectorMatchMode: "all",
-  normalizeMethod: "minmax", weightRank: 50, weightAccel: 30, weightSector: 20,
+  normalizeMethod: "minmax", weightRank: 30, weightAccel: 10, weightSector: 60,
   backtestTopK: 5, backtestForwardMinOffset: 3, backtestForwardMaxOffset: 5
 };
 
 function loadMailScoreParams() {
   try {
     const saved = JSON.parse(localStorage.getItem(MAIL_SCORE_PARAMS_KEY) || "{}");
+    // 一次性遷移：仍是舊預設值（5%/2% 淘汰、50/30/20 權重）的欄位換成方案Q；使用者自己改過的值不動
+    if (!saved._migratedQ) {
+      if (saved.elimReturn5dMin === 5 && saved.elimReturn5dBuffer === 2) { saved.elimReturn5dMin = -100; saved.elimReturn5dBuffer = 0; }
+      if (saved.weightRank === 50 && saved.weightAccel === 30 && saved.weightSector === 20) { saved.weightRank = 30; saved.weightAccel = 10; saved.weightSector = 60; }
+      saved._migratedQ = true;
+      try { localStorage.setItem(MAIL_SCORE_PARAMS_KEY, JSON.stringify(saved)); } catch (e) {}
+    }
     const isOldDefaultBreaks = Array.isArray(saved.accelBreaks) && JSON.stringify(saved.accelBreaks) === JSON.stringify([0.45, 0.35, 0.25, 0.15]);
     return {
       ...MAIL_SCORE_DEFAULTS, ...saved,
@@ -992,7 +1002,7 @@ function loadMailScoreParams() {
     };
   } catch (e) { return JSON.parse(JSON.stringify(MAIL_SCORE_DEFAULTS)); }
 }
-function saveMailScoreParams(params) { localStorage.setItem(MAIL_SCORE_PARAMS_KEY, JSON.stringify(params)); }
+function saveMailScoreParams(params) { localStorage.setItem(MAIL_SCORE_PARAMS_KEY, JSON.stringify({ ...params, _migratedQ: true })); }
 let mailScoreParams = loadMailScoreParams();
 let mailScorePanelOpen = false;
 let backtestPanelOpen = false;
