@@ -28,11 +28,12 @@ for i, code in enumerate(codes):
     if not ch or not ch.get("timestamp"):
         print("fail", code, file=sys.stderr); continue
     q = ch["indicators"]["quote"][0]; adj = (ch["indicators"].get("adjclose") or [{}])[0].get("adjclose") or q["close"]
-    d, c, a = [], [], []
-    for ts, cl, ac in zip(ch["timestamp"], q["close"], adj):
+    d, c, a, v = [], [], [], []
+    for ts, cl, ac, vo in zip(ch["timestamp"], q["close"], adj, q.get("volume") or [0]*len(adj)):
         if cl is None or cl <= 0 or ac is None: continue
+        v.append(vo or 0)
         d.append(datetime.fromtimestamp(ts, tz=tz8).strftime("%Y-%m-%d")); c.append(round(cl, 4)); a.append(round(ac, 4))
-    out[code] = {"d": d, "c": c, "a": a}
+    out[code] = {"d": d, "c": c, "a": a, "v": v}
     if i % 40 == 0:
         OUT.write_text(json.dumps(out)); print(i, code, len(d))
     time.sleep(0.1)

@@ -824,13 +824,25 @@ function renderStrategy() {
 
   const market = stockData["0050"] || { pct1: 0, pct5: 0, pct10: 0 };
   const beatCount = validStats.filter(([, s]) => s.vsMarket10 > 0).length;
-  const dotColor = beatCount >= 13 ? "var(--down)" : beatCount >= 8 ? "var(--amber)" : "var(--up)";
-  const statusLabel = beatCount >= 13 ? "強勢" : beatCount >= 8 ? "震盪" : "弱勢";
+  // 大盤體溫改用加權指數趨勢（2026-11-30 回測：族群普及度分不出好壞盤，均線趨勢分得很清楚）
+  // 多頭＝收盤>60MA 且 20MA>60MA；空頭＝收盤<60MA 且 20MA<60MA；其他＝盤整
+  const trend = (taiex && taiex.ma20 && taiex.ma60)
+    ? (taiex.price > taiex.ma60 && taiex.ma20 > taiex.ma60 ? "多頭" : taiex.price < taiex.ma60 && taiex.ma20 < taiex.ma60 ? "空頭" : "盤整")
+    : null;
+  const dotColor = trend === "多頭" ? "var(--down)" : trend === "空頭" ? "var(--up)" : "var(--amber)";
+  const statusLabel = trend || "等待指數資料";
+  const regimeHint = {
+    "多頭": "回測：動能類最有效 → 收件匣、精選個股、推薦族群",
+    "盤整": "回測：拉回承接最有效，收件匣次之；族群輪動、TV觀察偏弱",
+    "空頭": "回測：所有清單都輸 0050 或虧損 → 降低持股、多留現金"
+  }[trend] || "";
+  const breadthLabel = beatCount >= 13 ? "普及" : beatCount >= 8 ? "普通" : "集中";
 
   const sortBy = (arr, t) => [...arr].sort((a, b) => {
     const k = window._ss[t + "k"], d = window._ss[t + "d"];
     if (k === "code" || k === "name") return d * String(a[k] || "").localeCompare(String(b[k] || ""));
-    return d * ((b[k] || 0) - (a[k] || 0));
+    // d=-1（表頭顯示↓）＝由大到小；舊版寫成 (b-a)*d 會反過來變由小到大，slice 前 N 名時把最強的切掉
+    return d * ((a[k] || 0) - (b[k] || 0));
   });
   const th = (t, k, label, align = "right") => {
     const on = window._ss[t + "k"] === k;
@@ -972,10 +984,10 @@ function renderStrategy() {
     { id: "top", label: "⭐ 精選個股", cnt: Math.min(topStocks.length, 9), hint: "前3強勢族群・10日排序・5日仍正・成交≥1億" },
     { id: "pullback", label: "🎯 拉回承接", cnt: pullbacks.length, hint: "10日≥+5%・5日-4%~+1%・量縮<1.0x・成交≥1億" },
     { id: "rotation", label: "⚡ 族群輪動", cnt: rotations.length, hint: "族群10日落後但5日轉強>+1%・量能≥1.15x" },
-    { id: "breakout", label: "🌱 起漲候選", cnt: breakouts.length, hint: "5日轉正・10日<6%・量能≥1.1x・成交≥0.5億" },
+    { id: "breakout", label: "🌱 起漲候選", cnt: breakouts.length, hint: "5日轉正・10日<6%・量能≥1.1x・成交≥0.5億｜⚠️回測：各盤勢都沒贏 0050" },
     { id: "quality", label: "💎 質優動能", cnt: hasFundamentals ? qualityMomentum.length : 0, hint: "EPS>0・PER≤25（或PER≤45且營收YoY≥20%）・10日≥+3%・量能≥1.0x" },
     { id: "tv", label: "📈 TV觀察", cnt: tvStocks.length, hint: "10日≥+3%・5日≥0・今日<7%(防追高)・量能≥1.0x｜確認 EMA20/60" },
-    { id: "reversal", label: "🔄 翻轉觀察", cnt: reversals.length, hint: "族群10日跌>5%・今日轉正（≥3檔）" }
+    { id: "reversal", label: "🔄 翻轉觀察", cnt: reversals.length, hint: "族群10日跌>5%・今日轉正（≥3檔）｜⚠️回測：各盤勢都輸 0050" }
   ];
 
   const activeDef = subTabDefs.find(x => x.id === stratSubTab) || subTabDefs[0];
@@ -1028,8 +1040,9 @@ function renderStrategy() {
       <div class="mtb-head">
         <span style="width:9px;height:9px;border-radius:50%;background:${dotColor};display:inline-block;flex-shrink:0;"></span>
         <strong style="font-size:13.5px;">大盤體溫：${statusLabel}</strong>
-        <span style="color:var(--text-muted);font-size:12px;">${beatCount}/${validStats.length} 族群跑贏大盤</span>
+        <span style="color:var(--text-muted);font-size:12px;" title="贏過 0050 的族群數；少＝漲跌集中在權值股，不代表大盤方向">漲勢${breadthLabel} ${beatCount}/${validStats.length} 族群跑贏大盤</span>
       </div>
+      ${trend ? `<div style="font-size:12px;color:var(--text-secondary);margin-top:4px;" title="加權 ${Math.round(taiex.price)}｜20MA ${Math.round(taiex.ma20)}｜60MA ${Math.round(taiex.ma60)}">${regimeHint}</div>` : ""}
       <div class="mtb-kpis num">
         <span class="mtb-kpi"><span class="mtb-lbl">0050 10日</span><strong class="${pctClass(market.pct10)}">${fmtPct(market.pct10)}</strong></span>
         <span class="mtb-kpi"><span class="mtb-lbl">5日</span><strong class="${pctClass(market.pct5)}">${fmtPct(market.pct5)}</strong></span>

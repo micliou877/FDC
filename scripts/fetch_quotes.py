@@ -266,8 +266,15 @@ def fetch_vixtwn(opener):
 
 
 def fetch_taiex(opener):
-    """從 Yahoo 抓加權指數 ^TWII（約 15 分鐘延遲），給前端凱利動態槓桿面板判斷目前檔位。"""
-    chart = fetch_chart(opener, "%5ETWII")
+    """從 Yahoo 抓加權指數 ^TWII（約 15 分鐘延遲），給前端凱利動態槓桿面板判斷目前檔位，
+    並附 20/60 日均線給「大盤體溫」判斷多頭／盤整／空頭（用 6mo 確保有 60 根K棒）。"""
+    chart = None
+    try:
+        with opener.open(CHART_URL.format(symbol="%5ETWII").replace("range=3mo", "range=6mo"), timeout=15) as res:
+            result = (json.loads(res.read().decode("utf-8")).get("chart") or {}).get("result") or []
+            chart = result[0] if result else None
+    except Exception:
+        chart = None
     if not chart:
         print("fetch_taiex: failed", file=sys.stderr)
         return None
@@ -276,6 +283,8 @@ def fetch_taiex(opener):
         return None
     price = bars[-1][1]
     prev = bars[-2][1] if len(bars) >= 2 else None
+    closes = [b[1] for b in bars]
+    ma = lambda n: round(sum(closes[-n:]) / n, 2) if len(closes) >= n else None
     tz8 = timezone(timedelta(hours=8))
     reg_time = (chart.get("meta") or {}).get("regularMarketTime")
     t_str = datetime.fromtimestamp(reg_time, tz=tz8).strftime("%H:%M") if reg_time else None
@@ -284,6 +293,8 @@ def fetch_taiex(opener):
         "pct1": round((price - prev) / prev * 100, 2) if prev else None,
         "date": bars[-1][0],
         "time": t_str,
+        "ma20": ma(20),
+        "ma60": ma(60),
     }
 
 
