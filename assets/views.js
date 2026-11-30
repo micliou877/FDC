@@ -27,10 +27,10 @@ function renderStatusPills() {
     const tp = leverageChecklist.manualIndexPoint == null ? taiex?.pct1 : null;
     const tCls = tp > 0 ? "pos-text" : tp < 0 ? "neg-text" : "flat-text";
     const pctHtml = tp != null ? ` <span class="${tCls} num">${tp >= 0 ? "+" : ""}${tp}%</span>` : "";
-    const levHtml = lk.fair ? ` · <strong style="color:var(--amber);">${lk.rec.toFixed(2)}x</strong>` : ` · <span style="color:var(--text-muted);">填EPS</span>`;
+    const levHtml = lk.fair ? ` · <strong style="color:var(--amber);">${lk.rec.toFixed(2)}x</strong>` : ` · <span style="color:var(--text-muted);">填本益比</span>`;
     const tip = lk.fair
       ? `加權指數 ${Math.round(idxPt)}（本益比 ${lk.pe.toFixed(1)}）→ 全凱利 ${lk.full.toFixed(2)}x × ${leverageChecklist.kellyFraction} = 建議槓桿 ${lk.rec.toFixed(2)}x。點擊開啟凱利檢查表`
-      : "加權指數。到凱利檢查表填入加權 EPS 後，這裡會顯示建議槓桿";
+      : "加權指數。到凱利檢查表填入目前大盤本益比後，這裡會顯示建議槓桿";
     pills.push(`<span class="status-pill" style="cursor:pointer;" title="${_dEsc(tip)}" onclick="openLeveragePanel()">加權 <strong class="num">${Math.round(idxPt).toLocaleString()}</strong>${pctHtml}${levHtml}</span>`);
   }
   box.innerHTML = pills.join("");
@@ -491,10 +491,15 @@ function buildLeverageChecklistHtml() {
     : taiex ? `自動 ${_dEsc(taiex.date || "")} ${_dEsc(taiex.time || "")}` : "尚無自動點位";
   let statusHtml;
   if (P == null) statusHtml = `<div style="color:var(--text-muted);">還沒有加權指數點位：等盤中報價更新，或在上面手動輸入。</div>`;
-  else if (!k.fair) statusHtml = `<div>目前 <b>${fmtP(P)}</b> 點。<span style="color:var(--amber);">請先填「加權 EPS」</span>，才能依估值算出動態槓桿（目前不考慮估值：全凱利 ${fmtX(k.full)} → 建議 <b>${fmtX(k.rec)}</b>）。</div>`;
+  else if (!k.fair) statusHtml = `<div>目前 <b>${fmtP(P)}</b> 點。<span style="color:var(--amber);">請先填「目前大盤本益比」</span>，才能依估值算出動態槓桿（目前不考慮估值：全凱利 ${fmtX(k.full)} → 建議 <b>${fmtX(k.rec)}</b>）。</div>`;
   else statusHtml = `
     <div>目前 <b>${fmtP(P)}</b> 點（本益比 ${k.pe.toFixed(1)}，合理點位 ${fmtP(k.fair)}，${P <= k.fair ? "低於" : "高於"}合理 ${Math.abs((P / k.fair - 1) * 100).toFixed(1)}%）</div>
     <div>預期報酬 μ = ${fmtPct(k.mu0)} ${k.valAdj >= 0 ? "+" : "−"} ${fmtPct(Math.abs(k.valAdj))}（估值回歸）= <b>${fmtPct(k.mu)}</b> → 全凱利 ${fmtX(k.full)} × ${cfg.kellyFraction} = <b style="color:var(--amber);">建議 ${fmtX(k.rec)}</b>（${leverageZoneLabel(cfg, k.rec, k.full)}）</div>`;
+  const epsHint = kellyEpsValid(cfg)
+    ? `換算加權 EPS ≈ <b>${fmtP(cfg.eps)}</b> 點${cfg.peInputPoint ? `（${_dEsc(cfg.peInputDate || "")} 依 ${fmtP(cfg.peInputPoint)} 點 ÷ ${cfg.peInput} 倍）` : ""}，合理點位 = ${fmtP(cfg.eps)} × ${cfg.fairPE} = <b>${fmtP(k.fair)}</b>。之後點位漲跌，EPS 不變；下一季財報出來再重填一次本益比。`
+    : cfg.eps > 0
+      ? `<span style="color:var(--amber);">⚠️ 舊的 EPS 數值 ${cfg.eps} 太小（大盤 EPS 單位是指數點，約一兩千），請改填「目前大盤本益比」。</span>`
+      : `到財經網站（Goodinfo、財經M平方、證交所）查「台股大盤本益比」填進來，系統會用目前點位自動換算大盤 EPS。每季更新一次即可。`;
   const headBadge = P != null && k.fair ? `<span class="mb-count" style="color:var(--amber);">${fmtP(P)} → ${fmtX(k.rec)}</span>` : "";
 
   return `
@@ -506,8 +511,9 @@ function buildLeverageChecklistHtml() {
       </summary>
       <div class="mail-score-panel backtest-panel" onclick="event.stopPropagation()">
         <div class="msp-note">
-          <strong>怎麼算</strong>
-          <div>合理點位 = 加權 EPS × 合理本益比。點位低於合理值時，預期報酬加上「未來 N 年估值回歸」的部分；高於則扣掉。再代入凱利公式 (μ − 資金成本) ÷ σ²，乘上凱利比例、限制在槓桿上限內，就是建議槓桿。下方檢查表全部由公式反推，不用手填點位。EPS 每季更新一次即可。</div>
+          <strong>怎麼用</strong>
+          <div>① 查「台股大盤本益比」填到下面（每季一次）。② 看頁首「加權 xx,xxx · 1.13x」，那就是現在建議的槓桿倍數。③ 下面的表告訴你：指數跌到哪裡可以加到幾倍、漲到哪裡該降到幾倍（亮色那列是現在）。</div>
+          <div style="margin-top:4px;color:var(--text-muted);">原理：合理點位 = 大盤 EPS × 合理本益比；點位低於合理值，預期報酬加上未來 N 年估值回歸的部分，高於則扣掉，再代入凱利公式 (μ − 資金成本) ÷ σ² × 凱利比例，上限為槓桿上限。</div>
         </div>
         <div class="msp-row">
           <strong>報酬與風險</strong>
@@ -517,10 +523,11 @@ function buildLeverageChecklistHtml() {
         </div>
         <div class="msp-row">
           <strong>估值</strong>
-          <label>加權 EPS（近四季）${inp("eps", cfg.eps, 10, 80, "必填")}</label>
+          <label>目前大盤本益比 <input type="number" step="0.1" value="${cfg.peInput ?? ""}" placeholder="例 20" onchange="updateMarketPE(this.value)" style="width:70px;font-size:11.5px;padding:3px 5px;"> 倍</label>
           <label>合理本益比 ${inp("fairPE", cfg.fairPE, 0.5)}</label>
           <label>回歸年數 ${inp("reversionYears", cfg.reversionYears, 1, 55)}</label>
         </div>
+        <div class="msp-note" style="font-size:11.5px;">${epsHint}</div>
         <div class="msp-row">
           <strong>部位規則</strong>
           <label>凱利比例 ${fracSel}</label>
@@ -536,10 +543,10 @@ function buildLeverageChecklistHtml() {
           </table>
         </div>` : ""}
         <div class="msp-row">
-          <span class="msp-reset" style="margin-left:0;" onclick="resetLeverageChecklist()">↺ 參數還原預設（保留 EPS／備註）</span>
+          <span class="msp-reset" style="margin-left:0;" onclick="resetLeverageChecklist()">↺ 參數還原預設（保留本益比／備註）</span>
         </div>
         <div class="msp-row">
-          <input type="text" placeholder="備註：這組 EPS／本益比是哪一季、依據什麼..." value="${_dEsc(cfg.note || "")}" onchange="updateLeverageNote(this.value)" style="flex:1;font-size:12px;">
+          <input type="text" placeholder="備註：本益比資料來源、哪一季..." value="${_dEsc(cfg.note || "")}" onchange="updateLeverageNote(this.value)" style="flex:1;font-size:12px;">
         </div>
       </div>
     </details>`;

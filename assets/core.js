@@ -855,7 +855,10 @@ const LEVERAGE_CHECKLIST_DEFAULTS = {
   cagr: 10,             // 長期年化報酬（CAGR，%）
   volatility: 20,       // 年化波動度（%）
   costOfCapital: 2.5,   // 資金成本（%）
-  eps: null,            // 加權指數近四季 EPS（每季手動更新一次）
+  eps: null,            // 加權指數近四季 EPS（指數點）：由「大盤本益比 × 當下點位」換算，每季更新一次
+  peInput: null,        // 使用者填的大盤本益比
+  peInputPoint: null,   // 填本益比當下的指數點位
+  peInputDate: null,
   fairPE: 16,           // 合理本益比
   reversionYears: 5,    // 估值回歸到合理本益比所需年數
   kellyFraction: 0.625, // 1=全凱利 / 0.625=黃金點 / 0.5=半凱利
@@ -877,8 +880,26 @@ function currentIndexPoint(cfg = leverageChecklist) {
   if (cfg.manualIndexPoint != null) return cfg.manualIndexPoint;
   return taiex && taiex.price > 0 ? taiex.price : null;
 }
+const KELLY_MIN_VALID_EPS = 500; // 加權 EPS 單位是指數點（約一兩千），小於此值多半是誤填成個股 EPS
+function kellyEpsValid(cfg) { return cfg.eps >= KELLY_MIN_VALID_EPS; }
 function kellyFairPoint(cfg) {
-  return cfg.eps > 0 && cfg.fairPE > 0 ? cfg.eps * cfg.fairPE : null;
+  return kellyEpsValid(cfg) && cfg.fairPE > 0 ? cfg.eps * cfg.fairPE : null;
+}
+// 填「目前大盤本益比」→ 用當下點位換算 EPS 並固定下來（EPS 是季資料，之後點位變動不會跟著變）
+function updateMarketPE(rawVal) {
+  if (rawVal === "") {
+    Object.assign(leverageChecklist, { eps: null, peInput: null, peInputPoint: null, peInputDate: null });
+  } else {
+    const pe = parseFloat(rawVal);
+    if (!(pe > 0)) return;
+    const P = currentIndexPoint();
+    if (P == null) { showToast("還沒有加權指數點位，請先在「點位」手動輸入", "warn"); renderStrategy(); return; }
+    Object.assign(leverageChecklist, {
+      eps: P / pe, peInput: pe, peInputPoint: P,
+      peInputDate: new Date().toLocaleDateString("sv-SE")
+    });
+  }
+  saveLeverageChecklist(); renderStrategy(); renderStatusPills();
 }
 function kellyAt(cfg, P) {
   const sigma = cfg.volatility / 100, cost = cfg.costOfCapital / 100, var_ = sigma * sigma;
@@ -889,7 +910,7 @@ function kellyAt(cfg, P) {
   const mu = mu0 + valAdj;
   const full = var_ > 0 ? (mu - cost) / var_ : 0;
   const rec = Math.min(Math.max(full * cfg.kellyFraction, 0), cfg.maxLeverage);
-  return { mu0, mu, valAdj, full, rec, fair, pe: cfg.eps > 0 && P > 0 ? P / cfg.eps : null };
+  return { mu0, mu, valAdj, full, rec, fair, pe: kellyEpsValid(cfg) && P > 0 ? P / cfg.eps : null };
 }
 function kellyPointForLeverage(cfg, L) {
   const fair = kellyFairPoint(cfg);
@@ -929,7 +950,8 @@ function updateLeverageParam(field, rawVal) {
 }
 function updateLeverageNote(rawVal) { leverageChecklist.note = rawVal; saveLeverageChecklist(); }
 function resetLeverageChecklist() {
-  const keep = { eps: leverageChecklist.eps, note: leverageChecklist.note };
+  const { eps, peInput, peInputPoint, peInputDate, note } = leverageChecklist;
+  const keep = { eps, peInput, peInputPoint, peInputDate, note };
   leverageChecklist = { ...LEVERAGE_CHECKLIST_DEFAULTS, ...keep };
   saveLeverageChecklist(); renderStrategy(); renderStatusPills();
 }
