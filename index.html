@@ -24,7 +24,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=2026-12-02.1">
+  <link rel="stylesheet" href="assets/styles.css?v=2026-12-03.1">
 </head>
 <body>
 
@@ -405,6 +405,7 @@
           <thead><tr><th style="width:100px">欄位</th><th>說明</th></tr></thead>
           <tbody>
             <tr><td><strong>當日%</strong></td><td>當天收盤相對前一收盤的漲跌幅（%）</td></tr>
+            <tr><td><strong>收件匣現價</strong></td><td>收件匣每一列的「現價」是 <code>quotes.json</code> 裡該股的 <code>price</code>（最新收盤），括號是當天漲跌 <code>pct1</code>。和持股、整理突破用同一份報價，不另外打外部 API。沒有價格時顯示「現價 —」。</td></tr>
             <tr><td><strong>5日%</strong></td><td>近 5 個交易日累計漲跌幅，反映短線趨勢</td></tr>
             <tr><td><strong>10日%</strong></td><td>近 10 個交易日累計漲跌幅，反映中短線動能</td></tr>
             <tr><td><strong>金額(億)</strong></td><td>成交金額，單位：新台幣億元</td></tr>
@@ -678,8 +679,8 @@
 <div id="toastContainer"></div>
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">↑</button>
 
-<script src="assets/data.js?v=2026-12-02.1"></script>
-<script src="assets/core.js?v=2026-12-02.1"></script>
-<script src="assets/views.js?v=2026-12-02.1"></script>
+<script src="assets/data.js?v=2026-12-03.1"></script>
+<script src="assets/core.js?v=2026-12-03.1"></script>
+<script src="assets/views.js?v=2026-12-03.1"></script>
 </body>
 </html>
