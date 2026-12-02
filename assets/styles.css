@@ -1071,6 +1071,20 @@ button.btn.xs { padding: 2px 7px; font-size: 11px; }
 }
 .qs-item:hover, .qs-item.active { border-color: var(--accent-border); background: var(--surface-hover); }
 .qs-main { flex: 1; min-width: 0; cursor: pointer; }
+a.qs-main { text-decoration: none; color: inherit; }
+a#openTvAppBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
 .qs-code { font-weight: 700; color: var(--text-primary); font-size: 14px; }
 .qs-name { color: var(--text-secondary); font-size: 12.5px; margin-left: 6px; }
 .qs-price { color: var(--accent); font-weight: 600; font-size: 12.5px; margin-left: 8px; }

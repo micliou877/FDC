@@ -342,7 +342,11 @@ function collectSearchMatches(rawQ) {
   if (!q) return [];
   let matches = [];
   Object.entries(STOCK_NAMES).forEach(([code, name]) => {
-    if (code.includes(q) || name.toUpperCase().includes(q)) matches.push({ code, name, market: STOCK_EXCHANGE[code] || "TWSE" });
+    if (code.includes(q) || name.toUpperCase().includes(q)) {
+      const live = stockData[code]?.market;
+      const known = STOCK_EXCHANGE[code] || (live === "TWSE" || live === "TPEX" ? live : null);
+      matches.push({ code, name, market: known });
+    }
   });
   Object.entries(US_STOCK_NAMES).forEach(([code, name]) => {
     if (code.includes(q) || name.toUpperCase().includes(q)) matches.push({ code, name, market: "US" });
@@ -386,20 +390,21 @@ window.renderQuickSearchResults = function() {
   }
   if (_qsActiveIdx >= matches.length) _qsActiveIdx = 0;
   box.innerHTML = matches.map((m, idx) => {
-    const isTW = m.market === "TWSE" || m.market === "TPEX";
+    const isTW = m.market !== "US" && m.market !== "JP" && m.market !== "KR";
     const d = stockData[m.code];
     const groups = getWatchGroupsOf(m.code);
     const mktTag = isTW ? "" : `<span class="tag tag-us" style="margin:0 0 0 6px;">${_dEsc(m.market)}</span>`;
     const priceHtml = d?.price != null ? `<span class="qs-price num">${d.price.toFixed(2)} <span class="${pctClass(d.pct1)}">${fmtPct(d.pct1)}</span></span>` : "";
     const wlTags = groups.length ? `<div style="margin-top:2px;">${groups.map(g => `<span class="tag tag-dajia" style="font-size:10px;">${_dEsc(g)}</span>`).join("")}</div>` : "";
     return `
-      <div class="qs-item ${idx === _qsActiveIdx ? "active" : ""}" data-tv="${_dEsc(getTVLink(m.code, m.market))}">
-        <div class="qs-main" onclick="${isTW ? `closeQuickSearch();goToStock('${_dEsc(m.code)}')` : `window.open('${_dEsc(getTVLink(m.code, m.market))}','_blank')`}">
+      <div class="qs-item ${idx === _qsActiveIdx ? "active" : ""}">
+        <a class="qs-main" href="${getTVLink(m.code, m.market)}" ${tvAttrs(m.code, m.market)}>
           <div><span class="qs-code">${_dEsc(m.code)}</span>${mktTag}<span class="qs-name">${_dEsc(m.name)}</span>${priceHtml}</div>
           ${wlTags}
-        </div>
+        </a>
         <div class="qs-actions">
-          <a class="tv-btn" href="${getTVLink(m.code, m.market)}" target="_blank">圖↗</a>
+          <a class="tv-btn" href="${getTVLink(m.code, m.market)}" ${tvAttrs(m.code, m.market)}>圖↗</a>
+          ${isTW ? `<button type="button" class="plan-add-btn" onclick="closeQuickSearch();goToStock('${_dEsc(m.code)}')" title="在本頁明細打開">明細</button>` : ""}
           ${watchBtnHtml(m.code, m.market, m.name)}
           <span class="plan-add-btn" onclick="addToDailyPlan('${_dEsc(m.code)}',${_jsStr(m.name)})" title="加入今日作業清單">＋</span>
         </div>
@@ -414,8 +419,8 @@ window.handleQuickSearchKey = function(e) {
   else if (e.key === "ArrowUp") { e.preventDefault(); _qsActiveIdx = (_qsActiveIdx - 1 + items.length) % items.length; renderQuickSearchResults(); }
   else if (e.key === "Enter") {
     e.preventDefault();
-    const tv = items[_qsActiveIdx]?.dataset.tv;
-    if (tv) window.open(tv, "_blank");
+    const link = items[_qsActiveIdx]?.querySelector("a.qs-main");
+    if (link) link.click();
   }
 };
 
@@ -738,6 +743,22 @@ function downloadBacktestJson() {
   showToast(report.ready ? `已下載回測 JSON（樣本 ${report.sampleDays} 天）` : report.note, report.ready ? "success" : "warn", 4000);
 }
 
+function isHandheldLink() {
+  const ua = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod|Android/i.test(ua)) return true;
+  if (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) return true;
+  try { return window.matchMedia("(max-width: 768px)").matches; } catch (e) { return false; }
+}
+function tvAttrs(code, market) {
+  let title = "";
+  if (code != null) {
+    const r = resolveTvSymbol(code, market);
+    if (r.assumed) title = ` title="交易所未標，先用 ${r.ex === "TWSE" ? "上市 TWSE" : r.ex}"`;
+  }
+  const open = isHandheldLink() ? "" : "target=\"_blank\" ";
+  return open + "rel=\"noopener\"" + title;
+}
+
 function mailInboxPriceHtml(s) {
   const price = s && typeof s.price === "number" && isFinite(s.price) ? s.price : null;
   if (price == null) {
@@ -775,8 +796,8 @@ function buildMailInboxHtml(snapshot) {
     return `
       <div class="mail-row">
         <span class="mail-star ${isHot ? "active" : ""}">${isHot ? "★" : "☆"}</span>
-        <a class="mail-avatar rank-plain" href="${tvLink}" target="_blank" title="10日漲幅榜第${s.rank}名">${s.rank}</a>
-        <a class="mail-sender-link" href="${tvLink}" target="_blank">
+        <a class="mail-avatar rank-plain" href="${tvLink}" ${tvAttrs()} title="10日漲幅榜第${s.rank}名">${s.rank}</a>
+        <a class="mail-sender-link" href="${tvLink}" ${tvAttrs(s.code, s.market)}>
           <span class="mail-sender ${isUnread ? "unread" : ""}">${_dEsc(s.name)}<span class="mail-code">${_dEsc(s.code)}</span></span>
         </a>
         ${(newHighBadge || growthBadge) ? `<span class="mail-badges">${newHighBadge}${growthBadge}</span>` : ""}
@@ -834,7 +855,7 @@ function buildMailThreadsHtml(snapshot) {
     const avatarStack = members.slice(0, 4).map(m => `<span class="mail-avatar" style="background:${mailAvatarColor(m.code)}">${m.rank}</span>`).join("");
     const memberReplies = members.map(m => `
       <div class="thread-reply">
-        <a class="thread-reply-link" href="${getTVLink(m.code, stockData[m.code]?.market || "TWSE")}" target="_blank">
+        <a class="thread-reply-link" href="${getTVLink(m.code, stockData[m.code]?.market)}" ${tvAttrs(m.code, stockData[m.code]?.market)}>
           <span class="mail-avatar" style="background:${mailAvatarColor(m.code)};width:20px;height:20px;font-size:9.5px;">${m.rank}</span>
           <strong>${_dEsc(m.name)}</strong><span class="mail-code">${_dEsc(m.code)}</span>
         </a>
@@ -843,7 +864,7 @@ function buildMailThreadsHtml(snapshot) {
       </div>`).join("");
     const candReplies = candidates.length ? `<div class="thread-label">草稿・尚未進榜</div>${candidates.map(c => `
       <div class="thread-reply">
-        <a class="thread-reply-link" href="${getTVLink(c.code, c.market || "TWSE")}" target="_blank">
+        <a class="thread-reply-link" href="${getTVLink(c.code, c.market)}" ${tvAttrs(c.code, c.market)}>
           <span class="mail-avatar" style="background:var(--text-faint);width:20px;height:20px;font-size:9.5px;">·</span>
           <strong>${_dEsc(c.name)}</strong><span class="mail-code">${_dEsc(c.code)}</span>
         </a>
@@ -966,8 +987,8 @@ function renderStrategy() {
     <div class="plan-m-card ${selectedPlanCode === p.code ? "row-selected" : ""}" onclick="togglePlanSelect('${_dEsc(p.code)}', event)">
       <div class="plan-m-top">
         <div class="plan-m-name">
-          <a href="${getTVLink(p.code, p.market)}" target="_blank" style="font-weight:700;">${_dEsc(p.code)}</a>
-          <a href="${getTVLink(p.code, p.market)}" target="_blank" style="font-weight:600;color:var(--text-primary);margin-left:4px;">${_dEsc(p.name)}</a>
+          <a href="${getTVLink(p.code, p.market)}" ${tvAttrs(p.code, p.market)} style="font-weight:700;">${_dEsc(p.code)}</a>
+          <a href="${getTVLink(p.code, p.market)}" ${tvAttrs(p.code, p.market)} style="font-weight:600;color:var(--text-primary);margin-left:4px;">${_dEsc(p.name)}</a>
         </div>
         <div class="plan-m-price num">${p.price?.toFixed(2) ?? "-"}</div>
         <div class="plan-m-actions" onclick="event.stopPropagation()">
@@ -1000,7 +1021,7 @@ function renderStrategy() {
               <th style="width:28px;cursor:default;"></th>
             </tr></thead><tbody>
               ${sortedPlan.map(p => `<tr class="${selectedPlanCode === p.code ? "row-selected" : ""}" onclick="togglePlanSelect('${_dEsc(p.code)}', event)" style="cursor:pointer;">
-                <td><a href="${getTVLink(p.code, p.market)}" target="_blank" style="font-weight:700;">${_dEsc(p.code)}</a> <a href="${getTVLink(p.code, p.market)}" target="_blank" style="color:var(--text-secondary);">${_dEsc(p.name)}</a>${(STOCK_SECTORS_MAP[p.code] || []).length ? `<br>${(STOCK_SECTORS_MAP[p.code] || []).map(t => `<span class="tag" onclick="goToSector(${_jsStr(t)},event)">${_dEsc(t)}</span>`).join("")}` : ""}</td>
+                <td><a href="${getTVLink(p.code, p.market)}" ${tvAttrs(p.code, p.market)} style="font-weight:700;">${_dEsc(p.code)}</a> <a href="${getTVLink(p.code, p.market)}" ${tvAttrs(p.code, p.market)} style="color:var(--text-secondary);">${_dEsc(p.name)}</a>${(STOCK_SECTORS_MAP[p.code] || []).length ? `<br>${(STOCK_SECTORS_MAP[p.code] || []).map(t => `<span class="tag" onclick="goToSector(${_jsStr(t)},event)">${_dEsc(t)}</span>`).join("")}` : ""}</td>
                 <td class="num" style="text-align:right;">${p.price?.toFixed(2) ?? "-"}</td>
                 <td class="num ${pctClass(p.pct10)}" style="text-align:right;">${fmtPct(p.pct10)}</td>
                 <td class="num ${pctClass(p.pct5)}" style="text-align:right;">${fmtPct(p.pct5)}</td>
@@ -1033,8 +1054,8 @@ function renderStrategy() {
         const sig = (s.pct10 >= 7 && s.pct5 >= 2 && s.pct1 >= 0) ? `<span class="neg-text">🟢強多</span>` : `<span style="color:var(--accent);">🔵趨勢</span>`;
         return `<tr>
           <td style="text-align:center;">${watchBtnHtml(s.code, s.market || "TWSE", s.name)}</td>
-          <td style="font-weight:700;"><a href="${getTVLink(s.code, s.market)}" target="_blank">${_dEsc(s.code)}</a></td>
-          <td><a href="${getTVLink(s.code, s.market)}" target="_blank" style="color:var(--text-primary);">${_dEsc(s.name)}</a> ${highBadges(s)}</td>
+          <td style="font-weight:700;"><a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)}>${_dEsc(s.code)}</a></td>
+          <td><a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="color:var(--text-primary);">${_dEsc(s.name)}</a> ${highBadges(s)}</td>
           <td><span class="tag tag-muted" onclick="goToSector(${_jsStr(s.sectorLabel)},event)">${_dEsc(s.sectorLabel)}</span></td>
           ${opts.showSignal ? `<td style="text-align:right;">${sig}</td>` : ""}
           <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
@@ -1047,7 +1068,7 @@ function renderStrategy() {
           <td class="num" style="text-align:right;">${opts.showAmount ? (s.amount?.toFixed(1) ?? "-") : volTrendBadge(s.volTrend)}</td>
           ${!opts.showFund ? `<td style="text-align:center;" title="${stockData[s.code]?.yoy != null ? "YoY: " + stockData[s.code].yoy + "%" : ""}">${stockData[s.code]?.qualityTag ?? "-"}</td>` : ""}
           <td style="text-align:center;white-space:nowrap;">
-            <a class="tv-btn" href="${getTVLink(s.code, s.market)}" target="_blank">圖↗</a>
+            <a class="tv-btn" href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)}>圖↗</a>
             <span class="plan-add-btn" onclick="addToDailyPlan('${_dEsc(s.code)}',${_jsStr(s.name)})" title="加入今日作業清單">＋</span>
           </td>
         </tr>`;
@@ -1267,8 +1288,8 @@ function renderRanking() {
           const dajiaBadge = STOCK_DAJIA[st.code] ? `<span class="tag tag-dajia" title="${_dEsc(STOCK_DAJIA[st.code])}">🏆大甲型</span>` : "";
           return `<tr>
             <td style="text-align:center;">${watchBtnHtml(st.code, st.market || "TWSE", st.name)}</td>
-            <td><a href="${getTVLink(st.code, st.market)}" target="_blank" style="font-weight:700;" onclick="event.stopPropagation()">${_dEsc(st.code)}</a></td>
-            <td>${_dEsc(st.name)} ${dajiaBadge}${highBadges(st)}</td>
+            <td><a href="${getTVLink(st.code, st.market)}" ${tvAttrs(st.code, st.market)} style="font-weight:700;" onclick="event.stopPropagation()">${_dEsc(st.code)}</a></td>
+            <td><a href="${getTVLink(st.code, st.market)}" ${tvAttrs(st.code, st.market)} style="color:var(--text-primary);font-weight:600;" onclick="event.stopPropagation()">${_dEsc(st.name)}</a> ${dajiaBadge}${highBadges(st)}</td>
             <td class="num" style="text-align:right;">${st.price?.toFixed(2) ?? "-"}</td>
             <td class="num ${pctClass(st.pct10)}" style="text-align:right;">${fmtPct(st.pct10)}</td>
             <td class="num ${pctClass(st.pct5)}" style="text-align:right;">${fmtPct(st.pct5)}</td>
@@ -1379,8 +1400,8 @@ function renderStocks() {
     const growthTag = s.growthTag ? `<span class="tag tag-growth" title="毛利率${s.grossMargin}%・營益率${s.opMargin}%・近3月YoY ${s.rev3moYoy}%">🚀騰雲型</span>` : "";
     return `<tr>
       <td style="text-align:center;">${watchBtnHtml(s.code, s.market || "TWSE", s.name)}</td>
-      <td><a href="${getTVLink(s.code, s.market)}" target="_blank" style="font-weight:700;">${_dEsc(s.code)}</a></td>
-      <td class="wrap-cell"><a href="${getTVLink(s.code, s.market)}" target="_blank" style="font-weight:700;color:var(--text-primary);">${_dEsc(s.name)}</a><br>${(STOCK_SECTORS_MAP[s.code] || []).map(t => `<span class="tag" onclick="goToSector(${_jsStr(t)},event)">${_dEsc(t)}</span>`).join("")}${usTags}${pwrTag}${dajiaTag}${newHighTag}${growthTag}</td>
+      <td><a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:700;">${_dEsc(s.code)}</a></td>
+      <td class="wrap-cell"><a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:700;color:var(--text-primary);">${_dEsc(s.name)}</a><br>${(STOCK_SECTORS_MAP[s.code] || []).map(t => `<span class="tag" onclick="goToSector(${_jsStr(t)},event)">${_dEsc(t)}</span>`).join("")}${usTags}${pwrTag}${dajiaTag}${newHighTag}${growthTag}</td>
       <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
       <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
       <td class="num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
@@ -1405,17 +1426,18 @@ window.handleSearch = function() {
   if (!matches.length) { resDiv.innerHTML = `<div style="font-size:12px;color:var(--text-muted);padding:6px 0;">查無「${_dEsc(q)}」</div>`; return; }
 
   resDiv.innerHTML = matches.slice(0, 12).map(m => {
-    const isTW = m.market === "TWSE" || m.market === "TPEX";
+    const isTW = m.market !== "US" && m.market !== "JP" && m.market !== "KR";
     const marketTag = isTW ? "" : `<span class="tag tag-us" style="margin:0 0 0 6px;">${_dEsc(m.market)}</span>`;
     const priceHtml = stockData[m.code]?.price != null ? `<span class="qs-price num">${stockData[m.code].price.toFixed(2)}</span>` : "";
     return `
       <div class="qs-item" style="margin-bottom:6px;">
-        <div class="qs-main" onclick="${isTW ? `goToStock('${_dEsc(m.code)}')` : ""}">
+        <a class="qs-main" href="${getTVLink(m.code, m.market)}" ${tvAttrs(m.code, m.market)}>
           <span class="qs-code">${_dEsc(m.code)}</span>${marketTag}
           <span class="qs-name">${_dEsc(m.name)}</span>${priceHtml}
-        </div>
+        </a>
         <div class="qs-actions">
-          <a class="tv-btn" href="${getTVLink(m.code, m.market)}" target="_blank">圖↗</a>
+          ${isTW ? `<button type="button" class="plan-add-btn" onclick="goToStock('${_dEsc(m.code)}')" title="在本頁明細打開">明細</button>` : ""}
+          <a class="tv-btn" href="${getTVLink(m.code, m.market)}" ${tvAttrs(m.code, m.market)}>圖↗</a>
           ${watchBtnHtml(m.code, m.market, m.name)}
           <span class="plan-add-btn" onclick="addToDailyPlan('${_dEsc(m.code)}',${_jsStr(m.name)})" title="加入作業清單">＋</span>
         </div>
@@ -1742,8 +1764,8 @@ function renderWatchlist() {
       <td class="wl-col-order" style="text-align:center;color:var(--text-muted);user-select:none;">${dragControls}</td>
       <td style="text-align:center;"><span style="cursor:pointer;color:var(--text-muted);font-size:13px;" onclick="toggleWatchlist('${_dEsc(s.code)}')" title="從此分類移除">✕</span></td>
       <td class="col-sticky wrap-cell">
-        <a href="${getTVLink(s.code, s.market)}" target="_blank" style="font-weight:700;">${_dEsc(s.code)}</a>
-        <a href="${getTVLink(s.code, s.market)}" target="_blank" style="font-weight:600;color:var(--text-primary);margin-left:5px;">${_dEsc(s.name)}</a><br>
+        <a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:700;">${_dEsc(s.code)}</a>
+        <a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:600;color:var(--text-primary);margin-left:5px;">${_dEsc(s.name)}</a><br>
         ${(STOCK_SECTORS_MAP[s.code] || []).map(t => sectorTagHtml(t, sectorColorMap)).join("")}${wlUsTag}${wlPwrTag}${wlNewHighTag}${wlGrowthTag}
       </td>
       <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
@@ -2021,8 +2043,8 @@ function renderUsRanking() {
         </tr></thead>
         <tbody>${sorted.map(s => `<tr>
           <td class="num">${s.rank}</td>
-          <td style="font-weight:700;">${s.held ? "⭐" : ""}<a href="https://tw.tradingview.com/chart/?symbol=${_dEsc(s.code)}" target="_blank">${_dEsc(s.code)}</a></td>
-          <td>${_dEsc(s.name)}</td>
+          <td style="font-weight:700;">${s.held ? "⭐" : ""}<a href="${getTVLink(s.code, "US")}" ${tvAttrs(s.code, "US")}>${_dEsc(s.code)}</a></td>
+          <td><a href="${getTVLink(s.code, "US")}" ${tvAttrs(s.code, "US")} style="color:var(--text-primary);">${_dEsc(s.name)}</a></td>
           <td class="num" style="text-align:right;">${s.price ?? "-"}</td>
           <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
           <td class="num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
@@ -2094,8 +2116,8 @@ function renderUsStocks() {
       </div>`;
     if (expanded) {
       const memberRows = [...s.stocks].sort((a, b) => (b[key] ?? -999) - (a[key] ?? -999)).map(st => `<tr>
-        <td style="font-weight:700;">${st.held ? "⭐" : ""}<a href="https://tw.tradingview.com/chart/?symbol=${_dEsc(st.code)}" target="_blank" onclick="event.stopPropagation()">${_dEsc(st.code)}</a></td>
-        <td>${_dEsc(st.name)}</td>
+        <td style="font-weight:700;">${st.held ? "⭐" : ""}<a href="${getTVLink(st.code, "US")}" ${tvAttrs(st.code, "US")} onclick="event.stopPropagation()">${_dEsc(st.code)}</a></td>
+        <td><a href="${getTVLink(st.code, "US")}" ${tvAttrs(st.code, "US")} style="color:var(--text-primary);" onclick="event.stopPropagation()">${_dEsc(st.name)}</a></td>
         <td class="num" style="text-align:right;">${st.price ?? "-"}</td>
         <td class="num ${pctClass(st.pct1)}" style="text-align:right;">${fmtPct(st.pct1)}</td>
         <td class="num ${pctClass(st.pct5)}" style="text-align:right;">${fmtPct(st.pct5)}</td>
@@ -2200,8 +2222,8 @@ function renderMarketScan() {
     <thead><tr><th style="width:46px;text-align:center;cursor:default;">自選</th>${th("code", "代號")}${th("name", "名稱 / 市場")}${th("close", "收盤", "right")}${th("pct1", "漲跌幅", "right")}${th("amount", "成交(億)", "right")}<th style="cursor:default;">異動訊號</th></tr></thead>
     <tbody>${sorted.map(m => `<tr>
       <td style="text-align:center;">${watchBtnHtml(m.code, m.market, m.name, m.close, m.pct1)}</td>
-      <td><a href="${getTVLink(m.code, m.market)}" target="_blank" style="font-weight:700;">${_dEsc(m.code)}</a></td>
-      <td class="wrap-cell"><strong style="color:var(--text-primary);">${_dEsc(m.name)}</strong> <span class="tag tag-muted">${_dEsc(m.market)}</span></td>
+      <td><a href="${getTVLink(m.code, m.market)}" ${tvAttrs(m.code, m.market)} style="font-weight:700;">${_dEsc(m.code)}</a></td>
+      <td class="wrap-cell"><a href="${getTVLink(m.code, m.market)}" ${tvAttrs(m.code, m.market)} style="color:var(--text-primary);font-weight:700;">${_dEsc(m.name)}</a> <span class="tag tag-muted">${_dEsc(m.market)}</span></td>
       <td class="num" style="text-align:right;">${m.close?.toFixed(2) ?? "-"}</td>
       <td class="num ${pctClass(m.pct1)}" style="text-align:right;">${fmtPct(m.pct1)}</td>
       <td class="num" style="text-align:right;color:var(--text-secondary);">${m.amount != null ? m.amount.toFixed(2) : "-"}</td>
@@ -2212,7 +2234,7 @@ function renderMarketScan() {
 
 // ==================== 交易日記（含關鍵字／族群篩選） ====================
 function _diaryStockName(code) { return STOCK_NAMES[code] || US_STOCK_NAMES[code] || stockMeta[code]?.name || ""; }
-function _diaryTvUrl(code) { return getTVLink(code, stockData[code]?.market || "TWSE"); }
+function _diaryTvUrl(code) { return getTVLink(code, stockData[code]?.market); }
 function _syncDiaryForm() {
   const d = document.getElementById("diaryDateIn"), c = document.getElementById("diaryContentIn");
   if (d && diaryFormState) diaryFormState.date = d.value;
@@ -2294,7 +2316,7 @@ function renderDiary() {
           </div>
           ${e.content ? `<div style="color:var(--text-primary);font-size:13px;white-space:pre-wrap;margin-bottom:10px;line-height:1.75;">${_dEsc(e.content)}</div>` : ""}
           ${(e.stocks || []).length ? `<div class="chip-row" style="margin-bottom:${(e.sectors || []).length ? "6px" : "0"};">
-            ${e.stocks.map(code => `<a class="tag" style="padding:3px 10px;font-size:12px;" href="${_diaryTvUrl(code)}" target="_blank">📈 ${_dEsc(code)}${_diaryStockName(code) ? " " + _dEsc(_diaryStockName(code)) : ""}</a>`).join("")}
+            ${e.stocks.map(code => `<a class="tag" style="padding:3px 10px;font-size:12px;" href="${_diaryTvUrl(code)}" ${tvAttrs(code, stockData[code]?.market)}>📈 ${_dEsc(code)}${_diaryStockName(code) ? " " + _dEsc(_diaryStockName(code)) : ""}</a>`).join("")}
           </div>` : ""}
           ${(e.sectors || []).length ? `<div class="chip-row">
             ${e.sectors.map(sec => `<span class="tag tag-us" style="padding:3px 10px;font-size:12px;" onclick="currentSector=${_jsStr(sec)};switchTab('stocks')">🏷️ ${_dEsc(sec.replace(/^\d+\.\s*/, ""))} →</span>`).join("")}
@@ -2401,7 +2423,10 @@ function updateGlobalChart() {
   script.async = true;
   script.innerHTML = JSON.stringify({ autosize: true, symbol, interval: "D", timezone: "Asia/Taipei", theme: getCurrentTheme(), style: "1", locale: "zh_TW", enable_publishing: false, hide_top_toolbar: false, hide_legend: false, save_image: false, details: true });
   container.appendChild(script);
-  document.getElementById("openTvAppBtn").onclick = () => window.open(`https://tw.tradingview.com/chart/?symbol=${symbol}`, "_blank");
+  const openBtn = document.getElementById("openTvAppBtn");
+  openBtn.href = `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(symbol).replace("%3A", ":")}`;
+  if (isHandheldLink()) openBtn.removeAttribute("target");
+  else openBtn.target = "_blank";
 }
 
 // ==================== 事件綁定與系統初始化 ====================
