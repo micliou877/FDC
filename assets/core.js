@@ -1,5 +1,21 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-11-26.4";
+const APP_VERSION = "2026-12-02.1";
+// 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
+const TECH_RULES = {
+  rsFilterMin: 80,
+  fallbackStopPct: 8,
+  timeStopDays: 5,
+  timeStopMinGainPct: 3,
+  partialTakePct: 15,
+  maxAboveEma20Pct: 10,
+  maxDayChangePct: 7,
+  minTurnoverYi: 1,
+  priorGainPct: 20,
+  breakoutVolMult: 1.5
+};
+const EXIT_MODE_KEY = "fdc_exit_mode";
+const BRK_LEVELS_KEY = "fdc_brk_levels_v1";
+const RS_FILTER_KEY = "fdc_rs_filter";
 
 // ==================== 共用工具：跳脫、Toast、主題 ====================
 function _dEsc(s) {
@@ -66,6 +82,11 @@ let lastUpdateTime = null;
 let liveQuoteTime = null;
 let vixtwn = null;
 let taiex = null; // 加權指數（quotes.json，Yahoo ^TWII）
+let rsScope = null; // "market" 全市場母體，或 "pool" 只有股池
+let rsAsOf = null;
+let rsCount = null;
+let rsFilterOn = false;
+try { rsFilterOn = localStorage.getItem(RS_FILTER_KEY) === "1"; } catch (e) {}
 let vixRefreshing = false;
 const QUOTES_URL = "https://raw.githubusercontent.com/micliou877/FDC/main/quotes.json";
 const US_QUOTES_URL = "https://raw.githubusercontent.com/micliou877/FDC/main/us_stocks.json";
@@ -727,34 +748,109 @@ function classify_growth_type(d) {
   return null;
 }
 
-function getActionAdvice(s, hdRet, hdDays = null) {
+function marketRiskOff() {
+  return !!(taiex && taiex.ma60 && taiex.price < taiex.ma60);
+}
+function loadExitMode() {
+  try { return localStorage.getItem(EXIT_MODE_KEY) === "ema20" ? "ema20" : "fixed15"; } catch (e) { return "fixed15"; }
+}
+function setExitMode(mode) {
+  try { localStorage.setItem(EXIT_MODE_KEY, mode === "ema20" ? "ema20" : "fixed15"); } catch (e) {}
+  markTabsDirty();
+  if (typeof renderActiveTab === "function") renderActiveTab(true);
+}
+function loadBrkLevels() {
+  try { return JSON.parse(localStorage.getItem(BRK_LEVELS_KEY) || "{}"); } catch (e) { return {}; }
+}
+function noteBreakoutLevel(code, brk, asOf) {
+  if (!code || !brk || !(brk.baseLow > 0)) return;
+  const all = loadBrkLevels();
+  const prev = all[code];
+  const date = asOf || "";
+  if (prev && prev.date === date && prev.baseLow === brk.baseLow && prev.baseHigh === brk.baseHigh) return;
+  all[code] = { baseLow: brk.baseLow, baseHigh: brk.baseHigh, date };
+  const keys = Object.keys(all);
+  if (keys.length > 500) keys.slice(0, keys.length - 500).forEach(k => delete all[k]);
+  try { localStorage.setItem(BRK_LEVELS_KEY, JSON.stringify(all)); } catch (e) {}
+}
+function tradingDaysSince(dateStr) {
+  if (!dateStr) return null;
+  const start = new Date(dateStr + "T00:00:00");
+  if (isNaN(start.getTime())) return null;
+  const end = new Date();
+  end.setHours(0, 0, 0, 0);
+  let n = 0;
+  for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
+    const day = d.getDay();
+    if (day !== 0 && day !== 6) n++;
+  }
+  return n;
+}
+function breakoutStopForHolding(code, entry, holdDate) {
+  const rec = loadBrkLevels()[code];
+  if (!rec || !(rec.baseLow > 0) || !(entry > 0)) return null;
+  const ceiling = (rec.baseHigh || entry) * 1.12;
+  if (entry < rec.baseLow || entry > ceiling) return null;
+  if (holdDate && rec.date && holdDate < rec.date) {
+    const gap = (new Date(rec.date) - new Date(holdDate)) / 86400000;
+    if (gap > 5) return null;
+  }
+  return rec.baseLow;
+}
+function downgradeIfRiskOff(advice) {
+  if (advice.label === "加碼" && marketRiskOff()) {
+    const px = Math.round(taiex.price).toLocaleString();
+    const ma = Math.round(taiex.ma60).toLocaleString();
+    return { label: "觀察", cls: "watch", reason: `加權 ${px} 低於 60 日均線 ${ma}，不加碼、不開新倉` };
+  }
+  return advice;
+}
+function getActionAdvice(s, hdRet, hdDays = null, hold = null) {
   if (s.pct5 == null || s.pct10 == null) {
     return { label: "觀察", cls: "watch", reason: "尚無5日/10日資料，請先更新報價" };
   }
-  if (hdRet !== null && hdRet <= -8) {
-    return { label: "減碼", cls: "sell", reason: `持有虧損 ${hdRet.toFixed(1)}%，已超過 8% 停損線` };
+  const holding = hdRet !== null && hdRet !== undefined;
+  const code = hold?.code || s.code;
+  const entry = hold?.entry;
+  if (holding && s.price != null && code) {
+    const baseStop = breakoutStopForHolding(code, entry, hold?.date);
+    if (baseStop != null && s.price <= baseStop) {
+      return { label: "減碼", cls: "sell", reason: `收盤 ${s.price} 跌破整理基底低點 ${baseStop}（技術停損）` };
+    }
+  }
+  if (holding && hdRet <= -TECH_RULES.fallbackStopPct) {
+    return { label: "減碼", cls: "sell", reason: `持有虧損 ${hdRet.toFixed(1)}%，已超過 ${TECH_RULES.fallbackStopPct}% 停損線` };
   }
   const crashToday = s.pct1 != null && s.pct1 <= -5;
   const momentumReversed = s.pct5 < 0 && s.pct10 < 0;
   if (crashToday || momentumReversed) {
     const reason = crashToday ? `當日重挫 ${s.pct1.toFixed(1)}%，訊號轉壞` : "5日與10日動能同步轉弱，趨勢轉空";
-    if (hdRet !== null && hdRet > 0) {
+    if (holding && hdRet > 0) {
       return { label: "獲利了結", cls: "profit", reason: `持有獲利 +${hdRet.toFixed(1)}%，${reason}，建議落袋為安` };
     }
     return { label: "減碼", cls: "sell", reason };
   }
-  if (hdDays != null && hdDays >= 21 && hdRet !== null && hdRet < 0) {
+  if (hdDays != null && hdDays >= 21 && holding && hdRet < 0) {
     return { label: "過期檢視", cls: "sell", reason: `持有已達 ${hdDays} 天（超過3週原則）且仍虧損 ${hdRet.toFixed(1)}%，建議檢視是否換股` };
   }
-  if (hdRet !== null && hdRet >= 15) {
-    return { label: "部分停利", cls: "profit", reason: `持有獲利達 +${hdRet.toFixed(1)}%（≥15%），建議考慮分批獲利了結` };
+  if (holding && hold?.date) {
+    const sessions = tradingDaysSince(hold.date);
+    if (sessions != null && sessions >= TECH_RULES.timeStopDays && hdRet < TECH_RULES.timeStopMinGainPct) {
+      return { label: "檢視出場", cls: "review", reason: `已持有約 ${sessions} 個交易日（週末計入、國定假日未扣），報酬 ${hdRet.toFixed(1)}% 仍未達 +${TECH_RULES.timeStopMinGainPct}%` };
+    }
+  }
+  if (holding && loadExitMode() === "ema20" && s.ema20 && s.price != null && s.price < s.ema20 && hdRet > 0) {
+    return { label: "移動停利", cls: "profit", reason: `獲利 +${hdRet.toFixed(1)}%，收盤跌破 EMA20（${Number(s.ema20).toFixed(2)}），改用移動停利` };
+  }
+  if (holding && loadExitMode() !== "ema20" && hdRet >= TECH_RULES.partialTakePct) {
+    return { label: "部分停利", cls: "profit", reason: `持有獲利達 +${hdRet.toFixed(1)}%（≥${TECH_RULES.partialTakePct}%），建議考慮分批獲利了結` };
   }
   if ((s.pct1 != null && s.pct1 >= 7) || (s.pct5 != null && s.pct5 >= 20)) {
     const why = s.pct1 >= 7 ? `當日已大漲 +${s.pct1.toFixed(1)}%` : `近5日已急漲 +${s.pct5.toFixed(1)}%`;
     return { label: "不追高", cls: "overheat", reason: `${why}，短線乖離過大（遵守不追高紀律，等拉回確認支撐）` };
   }
   if (s.pct10 >= 3 && s.pct5 > 0 && (s.pct1 ?? 0) > -2 && (s.volTrend ?? 1) >= 1.0) {
-    return { label: "加碼", cls: "buy", reason: "10日趨勢強、5日動能延續、量能未萎縮且未過熱" };
+    return downgradeIfRiskOff({ label: "加碼", cls: "buy", reason: "10日趨勢強、5日動能延續、量能未萎縮且未過熱" });
   }
   if (s.pct5 < 0) {
     return { label: "觀察", cls: "watch", reason: "5日動能轉負但10日趨勢仍在，等待回穩" };
@@ -1037,7 +1133,7 @@ function getPureAdviceLabel(s) {
   if (s.pct5 == null || s.pct10 == null) return null;
   if ((s.pct1 != null && s.pct1 <= -5) || (s.pct5 < 0 && s.pct10 < 0)) return "減碼";
   if ((s.pct1 != null && s.pct1 >= 7) || (s.pct5 != null && s.pct5 >= 20)) return "不追高";
-  if (s.pct10 >= 3 && s.pct5 > 0 && (s.pct1 ?? 0) > -2 && (s.volTrend ?? 1) >= 1.0) return "加碼";
+  if (s.pct10 >= 3 && s.pct5 > 0 && (s.pct1 ?? 0) > -2 && (s.volTrend ?? 1) >= 1.0) return marketRiskOff() ? "觀察" : "加碼";
   return "觀察";
 }
 function saveAdviceBacktestSnapshot(date) {
@@ -1268,7 +1364,7 @@ function computeGain10Snapshot(persist = false) {
     .map(([code, d]) => ({
       code, name: STOCK_NAMES[code] || stockMeta[code]?.name || code,
       price: d.price, pct10: d.pct10, pct5: d.pct5, pct1: d.pct1, market: d.market,
-      close5Ref: d.close5Ref, close10Ref: d.close10Ref, newHigh: d.newHigh, newHighDays: d.newHighDays,
+      close5Ref: d.close5Ref, close10Ref: d.close10Ref, newHigh: d.newHigh, newHighDays: d.newHighDays, newHigh52w: d.newHigh52w,
       newHighLive: d.newHighLive, growthTag: d.growthTag, grossMargin: d.grossMargin, opMargin: d.opMargin,
       nonOpRatio: d.nonOpRatio, rev3moYoy: d.rev3moYoy, eps: d.eps
     }))
@@ -1420,10 +1516,19 @@ async function fetchFinMindData() {
 
 async function fetchLiveQuotes() {
   try {
-    const res = await fetch(`${QUOTES_URL}?t=${Date.now()}`);
-    if (!res.ok) return;
-    const json = await res.json();
-    if (!json.quotes) return;
+    const urls = [];
+    if (location.hostname === "localhost" || location.hostname === "127.0.0.1") urls.push(`quotes.json?t=${Date.now()}`);
+    urls.push(`${QUOTES_URL}?t=${Date.now()}`);
+    let json = null;
+    for (const url of urls) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const parsed = await res.json();
+        if (parsed && parsed.quotes) { json = parsed; break; }
+      } catch (e) {}
+    }
+    if (!json) return;
     Object.entries(json.quotes).forEach(([code, q]) => {
       const prev = stockData[code] || {};
       const close5Ref = q.close5Ref ?? prev.close5Ref ?? null;
@@ -1447,9 +1552,24 @@ async function fetchLiveQuotes() {
         priorHigh,
         newHighDays,
         newHigh: q.newHigh != null ? Boolean(q.newHigh) : prev.newHigh,
-        newHighLive
+        newHighLive,
+        ema20: q.ema20 ?? prev.ema20 ?? null,
+        ema60: q.ema60 ?? prev.ema60 ?? null,
+        ema60Up: q.ema60Up ?? prev.ema60Up ?? null,
+        distEma20: q.distEma20 ?? prev.distEma20 ?? null,
+        ret3m: q.ret3m ?? prev.ret3m ?? null,
+        ret6m: q.ret6m ?? prev.ret6m ?? null,
+        rs3: q.rs3 ?? prev.rs3 ?? null,
+        rs6: q.rs6 ?? prev.rs6 ?? null,
+        high52w: q.high52w ?? prev.high52w ?? null,
+        newHigh52w: q.newHigh52w != null ? Boolean(q.newHigh52w) : (prev.newHigh52w || false),
+        brk: q.brk !== undefined ? q.brk : (prev.brk || null)
       };
+      if (q.brk) noteBreakoutLevel(code, q.brk, q.asOfDate);
     });
+    if (json.rsScope) rsScope = json.rsScope;
+    if (json.rsAsOf) rsAsOf = json.rsAsOf;
+    if (json.rsCount != null) rsCount = json.rsCount;
     if (json.vixtwn) vixtwn = json.vixtwn;
     if (json.taiex) taiex = json.taiex;
     liveQuoteTime = json.updated;

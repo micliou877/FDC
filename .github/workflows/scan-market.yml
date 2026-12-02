@@ -77,20 +77,27 @@ jobs:
         if: steps.guard.outputs.skip != 'true'
         run: python scripts/scan_market.py
 
+      - name: Refresh whole-market RS snapshot
+        if: steps.guard.outputs.skip != 'true'
+        continue-on-error: true
+        run: python scripts/build_market_rs.py
+
       - name: Commit and push if changed
         if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet -- market_scan.json market_history.json; then
+          if git diff --quiet -- market_scan.json market_history.json market_rs.json; then
             echo "no change"
             exit 0
           fi
           cp market_scan.json /tmp/market_scan_new.json
           cp market_history.json /tmp/market_history_new.json
+          if [ -f market_rs.json ]; then cp market_rs.json /tmp/market_rs_new.json; fi
           for i in 1 2 3 4 5; do
-            if ! git diff --quiet -- market_scan.json market_history.json; then
+            if ! git diff --quiet -- market_scan.json market_history.json market_rs.json; then
               git add market_scan.json market_history.json
+              if [ -f market_rs.json ]; then git add market_rs.json; fi
               git commit -m "全市場掃描：股池外異動股 $(date -u +'%Y-%m-%d')"
             fi
             if git push; then
@@ -101,5 +108,6 @@ jobs:
             git reset --hard origin/main
             cp /tmp/market_scan_new.json market_scan.json
             cp /tmp/market_history_new.json market_history.json
+            if [ -f /tmp/market_rs_new.json ]; then cp /tmp/market_rs_new.json market_rs.json; fi
             sleep $((RANDOM % 5 + 1))
           done
