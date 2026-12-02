@@ -24,7 +24,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=2026-11-26.4">
+  <link rel="stylesheet" href="assets/styles.css?v=2026-12-02.1">
 </head>
 <body>
 
@@ -122,6 +122,7 @@
       <button class="tab tab-mobile-more" id="mobileMoreBtn" onclick="toggleMobileMore(true)"><span class="tab-ico">⋯</span><span class="tab-lbl">更多</span></button>
     </div>
   </nav>
+  <div id="marketRiskSlot"></div>
 
   <!-- ====== 今日精選 ====== -->
   <div class="panel active" id="strategy"></div>
@@ -157,6 +158,9 @@
           <option value="volTrend">資金流向（量能）</option>
         </select>
         <button class="btn sm" id="rankingExpandToggleBtn" onclick="toggleAllRankingSectors()">全部收合</button>
+        <label class="filter-chip" style="margin:0;" title="展開族群時只留 RS ≥ 80">
+          <input type="checkbox" data-rs-filter onchange="setRsFilter(this.checked)">RS ≥ 80
+        </label>
       </div>
     </div>
     <div class="ranking-bars" id="rankingBars"></div>
@@ -172,10 +176,15 @@
           <option value="pct10">近10日漲跌幅</option>
           <option value="pct1">當日漲跌幅</option>
           <option value="amount">成交金額</option>
+          <option value="rs3">RS 3個月</option>
+          <option value="rs6">RS 6個月</option>
         </select>
         <input type="text" id="stockSearchInput" placeholder="搜尋代號或名稱" style="min-width:150px;" oninput="stockSearchQ=this.value.trim().toUpperCase();renderStocks()">
         <label class="filter-chip" style="margin:0;">
           <input type="checkbox" id="stockNewHighOnlyChk" onchange="stockNewHighOnly=this.checked;renderStocks()">🆕 只看創新高
+        </label>
+        <label class="filter-chip" style="margin:0;" title="3 個月或 6 個月 RS ≥ 80">
+          <input type="checkbox" data-rs-filter onchange="setRsFilter(this.checked)">RS ≥ 80
         </label>
       </div>
     </div>
@@ -191,6 +200,8 @@
             <th data-sort="pct1" style="text-align:right">當日% ↕</th>
             <th data-sort="pct5" style="text-align:right">5日% ↕</th>
             <th data-sort="pct10" style="text-align:right">10日% ↕</th>
+            <th data-sort="rs3" style="text-align:right" title="3 個月報酬在母體裡的百分位，1–99">RS3 ↕</th>
+            <th data-sort="rs6" style="text-align:right" title="6 個月報酬在母體裡的百分位，1–99">RS6 ↕</th>
             <th data-sort="amount" style="text-align:right">金額(億) ↕</th>
             <th data-sort="per" style="text-align:right">PER ↕</th>
             <th data-sort="eps" style="text-align:right">EPS ↕</th>
@@ -229,6 +240,9 @@
         <label class="filter-chip" style="margin:0;">
           <input type="checkbox" id="wlNewHighOnlyChk" onchange="wlNewHighOnly=this.checked;renderWatchlist()">🆕 只看創新高
         </label>
+        <label class="filter-chip" style="margin:0;" title="3 個月或 6 個月 RS ≥ 80">
+          <input type="checkbox" data-rs-filter onchange="setRsFilter(this.checked)">RS ≥ 80
+        </label>
       </div>
     </div>
 
@@ -252,6 +266,8 @@
             <th data-sort="pct1" style="text-align:right">當日% ↕</th>
             <th class="wl-col-quote-ext" data-sort="pct5" style="text-align:right">5日% ↕</th>
             <th class="wl-col-quote-ext" data-sort="pct10" style="text-align:right">10日% ↕</th>
+            <th class="wl-col-quote-ext" data-sort="rs3" style="text-align:right" title="3 個月報酬百分位">RS3 ↕</th>
+            <th class="wl-col-quote-ext" data-sort="rs6" style="text-align:right" title="6 個月報酬百分位">RS6 ↕</th>
             <th data-sort="advice" style="text-align:center;">今日建議 ↕</th>
             <th class="wl-col-quote-ext" data-sort="amount" style="text-align:right">金額(億) ↕</th>
             <th class="wl-col-quote-ext" data-sort="vsMarket10" style="text-align:right;" title="依10日對比大盤排序">對比大盤 ↕</th>
@@ -270,7 +286,13 @@
       </table>
     </div>
     <div style="font-size:11.5px;color:var(--text-muted);margin-top:8px;line-height:1.7;">
-      今日建議規則：<span class="advice-badge advice-buy">加碼</span> 10日≥3%、5日續強、量能≥1.0x且未過熱｜<span class="advice-badge advice-overheat">不追高</span> 當日≥7%或5日≥20%短線過熱，等拉回｜<span class="advice-badge advice-profit">部分停利</span> 持有獲利≥15%｜<span class="advice-badge advice-profit">獲利了結</span> 獲利中但重挫逾5%或趨勢轉弱｜<span class="advice-badge advice-sell">減碼 / 過期檢視</span> 虧損逾8%停損、持有≥21天仍虧損、或無持有時轉弱｜<span class="advice-badge advice-watch">觀察</span> 其餘情況。
+      今日建議規則：<span class="advice-badge advice-buy">加碼</span> 10日≥3%、5日續強、量能≥1.0x且未過熱；<strong>加權收盤低於 60 日均線時改為觀察，不開新倉</strong>｜<span class="advice-badge advice-overheat">不追高</span> 當日≥7%或5日≥20%｜<span class="advice-badge advice-profit">部分停利</span> 預設：持有獲利≥15%｜<span class="advice-badge advice-profit">移動停利</span> 可改成收盤跌破 EMA20（下面切換）｜<span class="advice-badge advice-profit">獲利了結</span> 獲利中但重挫逾5%或趨勢轉弱｜<span class="advice-badge advice-sell">減碼</span> 跌破整理基底低點，否則虧損逾 8%｜<span class="advice-badge advice-review">檢視出場</span> 持有滿 5 個交易日仍未 +3%｜<span class="advice-badge advice-sell">過期檢視</span> 持有≥21 天仍虧損｜<span class="advice-badge advice-watch">觀察</span> 其餘。
+      <label style="display:inline-flex;align-items:center;gap:6px;margin-left:8px;">停利方式
+        <select id="exitModeSel" onchange="setExitMode(this.value)" style="font-size:12px;padding:2px 6px;">
+          <option value="fixed15">固定 15% 部分停利</option>
+          <option value="ema20">收盤跌破 EMA20</option>
+        </select>
+      </label>
     </div>
   </div>
 
@@ -390,8 +412,42 @@
             <tr><td><strong>EPS</strong></td><td>每股盈餘（元），資料來源：近一年財報（TTL 90 天）</td></tr>
             <tr><td><strong>YOY%</strong></td><td>月營收年增率 = (本月營收 − 去年同月) ÷ 去年同月 × 100%（TTL 32 天）</td></tr>
             <tr><td><strong>🔥 熱度分</strong></td><td>族群熱度＝ 10日均漲幅×0.5 ＋ 5日均漲幅×0.3 ＋ 正規化成交量×0.2</td></tr>
+            <tr><td><strong>RS3／RS6</strong></td><td>這檔近 3 個月（約 63 個交易日）或近 6 個月（約 126 個交易日）的報酬，在母體裡的百分位，1 最低、99 最高。有 <code>market_rs.json</code> 時母體是全市場 4 碼個股；還沒有這份檔時，先用 FDC 股池。勾選「RS ≥ 80」會留下 3 個月或 6 個月任一項達標的股票。滑鼠停在數字上可看實際報酬。</td></tr>
+            <tr><td><strong>🆕52週／🆕60日</strong></td><td>收盤創 52 週（約 252 個交易日）新高，或創近 60 日新高。52 週優先顯示。歷史不足 200 個交易日不標 52 週。</td></tr>
+            <tr><td><strong>EMA20／EMA60</strong></td><td>收盤價的 20 日、60 日指數移動平均。整理突破要求收盤 &gt; EMA20 &gt; EMA60，而且 EMA60 比前一天高。</td></tr>
+            <tr><td><strong>距 EMA20</strong></td><td>（收盤 ÷ EMA20 − 1）。整理突破要求這個距離不超過 +10%，避免追離均線太遠的高點。</td></tr>
           </tbody>
         </table>
+
+        <h4>🚀 整理突破（純技術，不看品質）</h4>
+        <p>今日精選的「🚀 整理突破」只看價格和成交量，<strong>不要求品質標籤、EPS 或 PER</strong>。門檻寫在 <code>scripts/tech_rules.py</code> 的 <code>BREAKOUT</code>，改了之後要重跑報價腳本才會反映到清單。預設如下：</p>
+        <table class="doc-table">
+          <thead><tr><th style="width:110px">條件</th><th>預設</th></tr></thead>
+          <tbody>
+            <tr><td><strong>前段漲幅</strong></td><td>進基底之前的 20–60 個交易日內，基底高點相對那段最低價至少 +20%</td></tr>
+            <tr><td><strong>基底</strong></td><td>突破前 5–20 個交易日。高點到低點的回撤不超過 15%，而且這段均量低於前段均量（量縮）</td></tr>
+            <tr><td><strong>突破</strong></td><td>今天收盤站上基底高點，今天成交量 ≥ 前 20 日均量的 1.5 倍（均量不含今天）</td></tr>
+            <tr><td><strong>不過熱</strong></td><td>收盤最多高於 EMA20 的 10%，而且今天漲幅低於 7%</td></tr>
+            <tr><td><strong>趨勢</strong></td><td>收盤 &gt; EMA20 &gt; EMA60，EMA60 向上</td></tr>
+            <tr><td><strong>流動性</strong></td><td>今天成交金額 ≥ 1 億</td></tr>
+            <tr><td><strong>欄位</strong></td><td>基底高＝進場參考；基底低＝建議停損；距 EMA20＝離月線多遠</td></tr>
+          </tbody>
+        </table>
+        <p>早盤成交量還沒累積到 1.5 倍時不會出現，通常要等量能出來。清單是候選，仍建議對一下圖。</p>
+
+        <h4>📉 大盤濾網</h4>
+        <p>沿用大盤體溫的加權指數（<code>quotes.json</code> 的 <code>taiex</code>，Yahoo <code>^TWII</code>）和它的 60 日均線。最新價低於 60 日均線時，頁首出現紅條，而且今日建議裡的「加碼」改成「觀察」，意思是不開新倉。減碼、檢視出場、停利不受影響。盤中用最新價，收盤後就是收盤價。不需要另外的指數 Token。</p>
+
+        <h4>🛑 今日建議的出場選項</h4>
+        <table class="doc-table">
+          <thead><tr><th style="width:120px">規則</th><th>說明</th></tr></thead>
+          <tbody>
+            <tr><td><strong>基底停損</strong></td><td>若這檔是近期整理突破、而且成本落在基底低點到基底高點上方約 12% 以內，收盤跌破基底低點就標減碼。對不上這個價位區時，沿用虧損 8% 停損。</td></tr>
+            <tr><td><strong>檢視出場</strong></td><td>持有滿 5 個交易日（以平日概算，不含週末、不扣國定假日），報酬仍低於 +3%。</td></tr>
+            <tr><td><strong>部分停利</strong></td><td>預設：獲利 ≥ 15% 標部分停利。關注頁可改成「收盤跌破 EMA20」的移動停利，兩種擇一。</td></tr>
+          </tbody>
+        </table>
+        <p>回測腳本：<code>python scripts/backtest_breakout.py</code>（要網路，向 Yahoo 抓近 3 年日線）。<code>market_history.json</code> 目前只有約 40 個交易日，不夠做 2–3 年回測。全市場 RS 分布：<code>python scripts/build_market_rs.py</code>，產出 <code>market_rs.json</code>。掃描工作流程每天會試著更新它。</p>
 
         <h4>🏷️ 基本面品質分類</h4>
         <table class="doc-table">
@@ -436,7 +492,7 @@
   <div class="panel" id="sop">
     <div class="sec-nav">
       <a href="#sop-daily">📋 每日SOP</a>
-      <a href="#sop-lists">🧭 三套清單</a>
+      <a href="#sop-lists">🧭 選股清單</a>
       <a href="#sop-buy">✅ 買進條件</a>
       <a href="#sop-pick">🏆 族群選股</a>
       <a href="#sop-us">🌙 美股預警</a>
@@ -463,21 +519,23 @@
     </div>
 
     <div class="data-panel sec-anchor accent-cyan" id="sop-lists">
-      <h3 style="color:var(--cyan)">🧭「今日精選」三套選股清單怎麼用</h3>
-      <p>今日精選頁除了原有的精選個股／起漲候選／TV 觀察清單，另有三套互補邏輯，各自對應不同的進場情境。共通原則：<strong>入選只是候選，仍要到 TradingView 確認 EMA20/60 買進條件才進場。</strong></p>
+      <h3 style="color:var(--cyan)">🧭「今日精選」清單怎麼用</h3>
+      <p>今日精選頁除了原有的精選個股／起漲候選／TV 觀察清單，另有四套互補邏輯，各自對應不同的進場情境。共通原則：<strong>入選只是候選，仍要到 TradingView 確認 EMA20/60 買進條件才進場。</strong>加權指數低於 60 日均線時，頁首會出紅條，今日建議不再給「加碼」。</p>
       <table class="doc-table theme-cyan">
         <thead><tr><th style="width:130px">清單</th><th>篩選條件</th><th>用途與注意</th></tr></thead>
         <tbody>
           <tr><td><strong style="color:var(--cyan)">🎯 強勢拉回承接</strong></td><td>近10日 ≥ +5%<br>近5日 -4%～+1%<br>今日 ≥ -0.5%<br>量能 &lt; 1.0x・成交 ≥ 1億</td><td>對應「不追高、等拉回確認支撐再進場」。強勢股量縮回檔搭配 TradingView 確認守住 EMA20。<br><strong>注意：</strong>量增下跌不會入選。</td></tr>
           <tr><td><strong style="color:var(--cyan)">⚡ 族群輪動起漲</strong></td><td>族群10日落後大盤<br>族群5日 &gt; +1%・量能 ≥ 1.15x<br>族群內5日最強前3檔・成交 ≥ 1億</td><td>比族群排行更早一步抓輪動：資金先進、價格才動。<br><strong>注意：</strong>早期訊號假訊號較多，倉位要小。</td></tr>
-          <tr><td><strong style="color:var(--cyan)">💎 質優動能股</strong></td><td>EPS &gt; 0<br>PER ≤ 25（或 PER ≤ 45 且營收 YoY ≥ 20%）<br>近10日 ≥ +3%・近5日 &gt; 0%<br>量能 ≥ 1.0x・成交 ≥ 1億</td><td>動能＋基本面雙重確認，避開純投機股同時不漏掉高成長主流，適合 3 週以上波段。<br><strong>注意：</strong>需先更新基本面資料。</td></tr>
+          <tr><td><strong style="color:var(--cyan)">💎 質優動能股</strong></td><td>EPS &gt; 0<br>PER ≤ 25（或 PER ≤ 45 且營收 YoY ≥ 20%）<br>近10日 ≥ +3%・近5日 &gt; 0%<br>量能 ≥ 1.0x・成交 ≥ 1億</td><td>動能＋基本面雙重確認，避開純投機股同時不漏掉高成長主流，適合 3 週以上波段。<br><strong>注意：</strong>需先更新基本面資料。這是唯一要求品質條件的清單。</td></tr>
+          <tr><td><strong style="color:var(--cyan)">🚀 整理突破</strong></td><td>前段 20–60 日至少 +20%<br>基底 5–20 日、回撤 ≤ 15%、量縮<br>收盤突破基底高點、量 ≥ 1.5 倍<br>收盤 &gt; EMA20 &gt; EMA60 且 EMA60 向上<br>距 EMA20 ≤ 10%、今日 &lt; 7%、成交 ≥ 1 億</td><td>純技術。找「先大漲、再整理、今天放量突破」但還沒追太高的股票。基底高是進場參考，基底低是停損。<br><strong>不看品質標籤。</strong></td></tr>
         </tbody>
       </table>
       <div class="callout callout-cyan">
         <strong>三套怎麼搭配：</strong><br>
         行情正熱 → 看「精選個股」追強勢主流，「強勢拉回承接」等回檔買點<br>
         主流漲多休息 → 看「族群輪動起漲」找下一棒（小倉位試單）<br>
-        想拿長一點的波段 → 從「質優動能股」挑有基本面保護的標的
+        想拿長一點的波段 → 從「質優動能股」挑有基本面保護的標的<br>
+        想做純技術、不追高 → 看「整理突破」，用基底低點當停損；RS ≥ 80 可再濾相對強度
       </div>
     </div>
 
@@ -548,7 +606,9 @@
       <table class="doc-table theme-danger">
         <thead><tr><th>情況</th><th>動作</th></tr></thead>
         <tbody>
-          <tr><td><strong>買進後虧損超過 8%</strong></td><td>不管原因，無條件出場，保命優先</td></tr>
+          <tr><td><strong>買進後虧損超過 8%</strong></td><td>不管原因，無條件出場，保命優先。若這筆是整理突破、成本在基底區間附近，則改看基底低點，跌破就出場</td></tr>
+          <tr><td><strong>持有 5 個交易日還沒 +3%</strong></td><td>今日建議標「檢視出場」，考慮換股，不要乾耗</td></tr>
+          <tr><td><strong>獲利 ≥ 15%，或收盤跌破 EMA20</strong></td><td>預設用 15% 部分停利。關注頁可改成 EMA20 移動停利，兩種擇一</td></tr>
           <tr><td><strong>TradingView 出現減碼 ▼ 或禁槓 🚫</strong></td><td>當天收盤前出場，不等明天</td></tr>
           <tr><td><strong>FDC 族群近5日跌出前半段</strong></td><td>先減半倉觀察，等確認再看</td></tr>
         </tbody>
@@ -618,8 +678,8 @@
 <div id="toastContainer"></div>
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">↑</button>
 
-<script src="assets/data.js?v=2026-11-26.4"></script>
-<script src="assets/core.js?v=2026-11-26.4"></script>
-<script src="assets/views.js?v=2026-11-26.4"></script>
+<script src="assets/data.js?v=2026-12-02.1"></script>
+<script src="assets/core.js?v=2026-12-02.1"></script>
+<script src="assets/views.js?v=2026-12-02.1"></script>
 </body>
 </html>

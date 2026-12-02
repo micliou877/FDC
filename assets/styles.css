@@ -786,6 +786,7 @@ button.btn.xs { padding: 2px 7px; font-size: 11px; }
 .advice-profit { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 .advice-overheat { background: var(--purple-bg); color: var(--purple); border: 1px solid var(--purple-border); }
 .advice-watch { background: var(--surface-2); color: var(--text-secondary); border: 1px solid var(--border); }
+.advice-review { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
 
 .watch-btn {
   display: inline-flex;
@@ -1359,8 +1360,8 @@ button.btn.xs { padding: 2px 7px; font-size: 11px; }
   .stocks-table th, .stocks-table td { padding: 6px 5px; font-size: 11.5px; }
   #watchlistTable td.wrap-cell { min-width: 118px; }
   .wrap-cell .tag { font-size: 9.5px; padding: 1px 4px; }
-  #stocksTable th:nth-child(8), #stocksTable td:nth-child(8),
-  #stocksTable th:nth-child(9), #stocksTable td:nth-child(9) { display: none; }
+  #stocksTable th:nth-child(10), #stocksTable td:nth-child(10),
+  #stocksTable th:nth-child(11), #stocksTable td:nth-child(11) { display: none; }
 
   /* 防止 iOS 自動縮放，並固定高度讓 input 與按鈕整齊 */
   input[type="text"], input[type="password"], input[type="number"] { font-size: 16px; min-height: 36px; }

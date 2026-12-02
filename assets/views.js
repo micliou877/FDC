@@ -2,6 +2,8 @@
 
 // ==================== 頂部狀態列 & Lazy Render 排程 ====================
 function renderStatusPills() {
+  const riskSlot = document.getElementById("marketRiskSlot");
+  if (riskSlot) riskSlot.innerHTML = marketRiskBannerHtml();
   const box = document.getElementById("statusPills");
   if (!box) return;
   const pills = [];
@@ -48,6 +50,55 @@ function renderActiveTab(force = false) {
   else if (activeTab === "usstocks") { if (!usStocksData) loadUsStocks(false); else renderUsStocks(); }
   else if (activeTab === "marketscan") { if (!marketScanData) loadMarketScan(false); else renderMarketScan(); }
   else if (activeTab === "global") { if (document.getElementById("globalStockSelect").options.length === 0) initGlobalPanel(); }
+  syncRsFilterChecks();
+}
+function syncRsFilterChecks() {
+  document.querySelectorAll("input[data-rs-filter]").forEach(el => { el.checked = rsFilterOn; });
+  const sel = document.getElementById("exitModeSel");
+  if (sel && document.activeElement !== sel) sel.value = loadExitMode();
+}
+function setRsFilter(on) {
+  rsFilterOn = !!on;
+  try { localStorage.setItem(RS_FILTER_KEY, rsFilterOn ? "1" : "0"); } catch (e) {}
+  markTabsDirty();
+  renderActiveTab(true);
+}
+function passesRsFilter(s) {
+  if (!rsFilterOn) return true;
+  const min = TECH_RULES.rsFilterMin;
+  return (s.rs3 != null && s.rs3 >= min) || (s.rs6 != null && s.rs6 >= min);
+}
+function rsCell(v) {
+  if (v == null || isNaN(Number(v))) return '<span class="flat-text">-</span>';
+  const n = Number(v);
+  const hot = n >= TECH_RULES.rsFilterMin;
+  return `<span class="${hot ? "pos-text" : "flat-text"}" style="font-weight:${hot ? 700 : 500};">${n}</span>`;
+}
+function highBadges(s) {
+  if (!s) return "";
+  if (s.newHigh52w) return `<span class="tag tag-newhigh" title="收盤創 52 週新高">🆕52週</span>`;
+  if (s.newHigh) return `<span class="tag tag-newhigh" title="收盤創近 ${s.newHighDays || 60} 日新高">🆕${s.newHighDays || 60}日</span>`;
+  if (s.newHighLive) return `<span class="tag tag-newhigh-live" title="盤中突破近期高點">⚡盤中新高</span>`;
+  return "";
+}
+function rsScopeHint() {
+  if (rsScope === "market") return `對全市場約 ${rsCount || ""} 檔（${rsAsOf || "最近一次"}）`;
+  if (rsScope === "pool") return "暫以 FDC 股池為母體，尚無 market_rs.json";
+  return "等報價寫入 3／6 個月報酬後才有";
+}
+function marketRiskBannerHtml() {
+  if (!marketRiskOff()) return "";
+  const px = Math.round(taiex.price).toLocaleString();
+  const ma = Math.round(taiex.ma60).toLocaleString();
+  return `<div class="callout callout-danger" style="margin:0 0 12px;">
+    <strong>大盤濾網：加權指數 ${px} 低於 60 日均線 ${ma}。</strong>
+    今日建議的「加碼」已改為「觀察」，不開新倉。停損、檢視出場與停利仍照常。盤中用最新價，收盤後就是收盤價；均線與大盤體溫同一份資料。
+  </div>`;
+}
+function rsFilterChipHtml() {
+  return `<label class="filter-chip" style="margin:0;" title="3 個月或 6 個月相對強度百分位 ≥ ${TECH_RULES.rsFilterMin}（${_dEsc(rsScopeHint())}）">
+    <input type="checkbox" data-rs-filter ${rsFilterOn ? "checked" : ""} onchange="setRsFilter(this.checked)">RS ≥ ${TECH_RULES.rsFilterMin}
+  </label>`;
 }
 
 function updateUI(dataChanged = false) {
@@ -708,8 +759,7 @@ function buildMailInboxHtml(snapshot) {
     const isUnread = s.isNew || (s.rankChange != null && s.rankChange > 0);
     const sectors = s.sectors.slice(0, 2).join("、");
     const tvLink = getTVLink(s.code, s.market || "TWSE");
-    const newHighBadge = s.newHigh ? `<span class="tag tag-newhigh" title="收盤創近${s.newHighDays}日新高">🆕新高</span>`
-      : s.newHighLive ? `<span class="tag tag-newhigh-live" title="盤中突破近期高點">⚡盤中新高</span>` : "";
+    const newHighBadge = highBadges(s);
     const growthBadge = s.growthTag ? `<span class="tag tag-growth" title="毛利${s.grossMargin}%・營益${s.opMargin}%・近3月營收YoY ${s.rev3moYoy}%">🚀騰雲型</span>` : "";
     return `
       <div class="mail-row">
@@ -803,8 +853,8 @@ function buildMailThreadsHtml(snapshot) {
   return `<details class="mailbox"><summary class="mailbox-head"><span class="mb-title">🔔 更新（族群題材串）</span><span class="mb-chev">▸</span><span class="mb-count">${themes.length}</span></summary>${threadRows}</details>`;
 }
 
-window._ss = { lk: "vsMarket10", ld: -1, rk: "pct1", rd: -1, tk: "pct10", td: -1, vk: "pct10", vd: -1, pk: "pct10", pd: -1, bk: "pct5", bd: -1, zk: "pct5", zd: -1, wk: "pct10", wd: -1, qk: "pct10", qd: -1 };
-let stratSubTab = "longs"; // 'longs' | 'top' | 'pullback' | 'reversal' | 'rotation' | 'breakout' | 'quality' | 'tv'
+window._ss = { lk: "vsMarket10", ld: -1, rk: "pct1", rd: -1, tk: "pct10", td: -1, vk: "pct10", vd: -1, pk: "pct10", pd: -1, bk: "pct5", bd: -1, zk: "pct5", zd: -1, wk: "pct10", wd: -1, qk: "pct10", qd: -1, ck: "priorGain", cd: -1 };
+let stratSubTab = "longs"; // 'longs' | 'top' | 'pullback' | 'consol' | 'reversal' | 'rotation' | 'breakout' | 'quality' | 'tv'
 window.setStratSubTab = function(t) { stratSubTab = t; renderStrategy(); };
 window.sortStrat = function(t, k) {
   if (window._ss[t + "k"] === k) window._ss[t + "d"] *= -1;
@@ -859,7 +909,7 @@ function renderStrategy() {
   longs.slice(0, 3).forEach(([sector]) => {
     (SECTORS[sector] || []).filter(s => stockData[s.code])
       .map(s => ({ ...s, ...stockData[s.code], sectorLabel: sector.split(". ")[1] || sector }))
-      .filter(s => (s.pct5 || 0) > 0 && (s.amount || 0) >= 1)
+      .filter(s => passesRsFilter(s) && (s.pct5 || 0) > 0 && (s.amount || 0) >= 1)
       .sort((a, b) => (b.pct10 || 0) - (a.pct10 || 0))
       .slice(0, 3).forEach(s => rawTop.push(s));
   });
@@ -870,11 +920,21 @@ function renderStrategy() {
     list.filter(s => stockData[s.code]).map(s => ({ ...s, ...stockData[s.code], sectorLabel: sector.split(". ")[1] || sector }))
   );
 
-  const tvStocks = sortBy(uniqByCode(allSectorStocks.filter(d => (d.pct10 || 0) >= 3 && (d.pct5 || 0) >= 0 && (d.pct1 || 0) >= -2 && (d.pct1 || 0) < 7 && (d.amount || 0) >= 1 && (d.volTrend || 0) >= 1.0)), "v").slice(0, 20);
-  const breakouts = sortBy(uniqByCode(allSectorStocks.filter(s => (s.pct10 ?? 999) < 6 && (s.pct5 ?? -999) > 0 && (s.pct1 ?? -999) >= -1 && (s.volTrend ?? 0) >= 1.1 && (s.amount ?? 0) >= 0.5)), "b").slice(0, 25);
-  const pullbacks = sortBy(uniqByCode(allSectorStocks.filter(s => (s.pct10 ?? -999) >= 5 && (s.pct5 ?? 999) >= -4 && (s.pct5 ?? 999) <= 1 && (s.pct1 ?? -999) >= -0.5 && (s.volTrend ?? 99) < 1.0 && (s.amount ?? 0) >= 1)), "w").slice(0, 20);
+  const tvStocks = sortBy(uniqByCode(allSectorStocks.filter(d => passesRsFilter(d) && (d.pct10 || 0) >= 3 && (d.pct5 || 0) >= 0 && (d.pct1 || 0) >= -2 && (d.pct1 || 0) < 7 && (d.amount || 0) >= 1 && (d.volTrend || 0) >= 1.0)), "v").slice(0, 20);
+  const breakouts = sortBy(uniqByCode(allSectorStocks.filter(s => passesRsFilter(s) && (s.pct10 ?? 999) < 6 && (s.pct5 ?? -999) > 0 && (s.pct1 ?? -999) >= -1 && (s.volTrend ?? 0) >= 1.1 && (s.amount ?? 0) >= 0.5)), "b").slice(0, 25);
+  const pullbacks = sortBy(uniqByCode(allSectorStocks.filter(s => passesRsFilter(s) && (s.pct10 ?? -999) >= 5 && (s.pct5 ?? 999) >= -4 && (s.pct5 ?? 999) <= 1 && (s.pct1 ?? -999) >= -0.5 && (s.volTrend ?? 99) < 1.0 && (s.amount ?? 0) >= 1)), "w").slice(0, 20);
   // 質優動能：PER ≤ 25，或高成長救援閥門（PER ≤ 45 且近 3 月／最新營收 YoY ≥ 20%）
-  const qualityMomentum = sortBy(uniqByCode(allSectorStocks.filter(s => (s.eps ?? 0) > 0 && s.per != null && (s.per <= 25 || (s.per <= 45 && (s.rev3moYoy ?? s.yoy ?? 0) >= 20)) && (s.pct10 ?? -999) >= 3 && (s.pct5 ?? -999) > 0 && (s.volTrend ?? 0) >= 1.0 && (s.amount ?? 0) >= 1)), "q").slice(0, 20);
+  const qualityMomentum = sortBy(uniqByCode(allSectorStocks.filter(s => passesRsFilter(s) && (s.eps ?? 0) > 0 && s.per != null && (s.per <= 25 || (s.per <= 45 && (s.rev3moYoy ?? s.yoy ?? 0) >= 20)) && (s.pct10 ?? -999) >= 3 && (s.pct5 ?? -999) > 0 && (s.volTrend ?? 0) >= 1.0 && (s.amount ?? 0) >= 1)), "q").slice(0, 20);
+  // 整理突破：只看報價腳本寫入的 brk，不看品質標籤
+  const consol = sortBy(uniqByCode(allSectorStocks.filter(s => s.brk && s.brk.baseHigh != null && passesRsFilter(s)).map(s => ({
+    ...s,
+    baseHigh: s.brk.baseHigh,
+    baseLow: s.brk.baseLow,
+    baseDays: s.brk.baseDays,
+    priorGain: s.brk.priorGain,
+    volRatio: s.brk.volRatio
+  }))), "c");
+  const techReady = allSectorStocks.some(s => s.ema20 != null || s.ret3m != null);
   const hasFundamentals = Object.values(stockData).filter(d => d.per != null).length >= 5;
 
   const rotationSectors = validStats.filter(([, s]) => s.vsMarket10 < 0 && s.pct5 > 1 && s.volTrend >= 1.15);
@@ -882,7 +942,7 @@ function renderStrategy() {
   rotationSectors.forEach(([sector]) => {
     (SECTORS[sector] || []).filter(s => stockData[s.code])
       .map(s => ({ ...s, ...stockData[s.code], sectorLabel: sector.split(". ")[1] || sector }))
-      .filter(s => (s.pct5 || 0) > 0 && (s.amount || 0) >= 1)
+      .filter(s => passesRsFilter(s) && (s.pct5 || 0) > 0 && (s.amount || 0) >= 1)
       .sort((a, b) => (b.pct5 || 0) - (a.pct5 || 0))
       .slice(0, 3).forEach(s => rotationRaw.push(s));
   });
@@ -951,6 +1011,8 @@ function renderStrategy() {
       ${th(tKey, "price", "股價")}
       ${opts.showFund ? `${th(tKey, "per", "PER")}${th(tKey, "eps", "EPS")}` : ""}
       ${th(tKey, "pct10", "10日%")}${th(tKey, "pct5", "5日%")}${th(tKey, "pct1", "今日%")}
+      ${opts.showRs ? `${th(tKey, "rs3", "RS3")}${th(tKey, "rs6", "RS6")}` : ""}
+      ${opts.showBreakout ? `${th(tKey, "baseHigh", "基底高")}${th(tKey, "baseLow", "基底低")}${th(tKey, "distEma20", "距EMA20")}${th(tKey, "volRatio", "量比")}` : ""}
       ${opts.showAmount ? th(tKey, "amount", "成交(億)") : th(tKey, "volTrend", "量能")}
       ${!opts.showFund ? `<th style="text-align:center;cursor:default;">品質</th>` : ""}
       <th style="text-align:center;cursor:default;">操作</th>
@@ -960,7 +1022,7 @@ function renderStrategy() {
         return `<tr>
           <td style="text-align:center;">${watchBtnHtml(s.code, s.market || "TWSE", s.name)}</td>
           <td style="font-weight:700;"><a href="${getTVLink(s.code, s.market)}" target="_blank">${_dEsc(s.code)}</a></td>
-          <td><a href="${getTVLink(s.code, s.market)}" target="_blank" style="color:var(--text-primary);">${_dEsc(s.name)}</a></td>
+          <td><a href="${getTVLink(s.code, s.market)}" target="_blank" style="color:var(--text-primary);">${_dEsc(s.name)}</a> ${highBadges(s)}</td>
           <td><span class="tag tag-muted" onclick="goToSector(${_jsStr(s.sectorLabel)},event)">${_dEsc(s.sectorLabel)}</span></td>
           ${opts.showSignal ? `<td style="text-align:right;">${sig}</td>` : ""}
           <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
@@ -968,6 +1030,8 @@ function renderStrategy() {
           <td class="num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
           <td class="num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
           <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
+          ${opts.showRs ? `<td class="num" style="text-align:right;" title="3個月 ${s.ret3m != null ? s.ret3m + "%" : "-"}">${rsCell(s.rs3)}</td><td class="num" style="text-align:right;" title="6個月 ${s.ret6m != null ? s.ret6m + "%" : "-"}">${rsCell(s.rs6)}</td>` : ""}
+          ${opts.showBreakout ? `<td class="num" style="text-align:right;" title="突破參考／進場">${s.baseHigh?.toFixed(2) ?? "-"}</td><td class="num" style="text-align:right;" title="建議停損">${s.baseLow?.toFixed(2) ?? "-"}</td><td class="num ${pctClass(s.distEma20)}" style="text-align:right;">${s.distEma20 != null ? (s.distEma20 > 0 ? "+" : "") + s.distEma20.toFixed(1) + "%" : "-"}</td><td class="num" style="text-align:right;">${s.volRatio?.toFixed(2) ?? "-"}x</td>` : ""}
           <td class="num" style="text-align:right;">${opts.showAmount ? (s.amount?.toFixed(1) ?? "-") : volTrendBadge(s.volTrend)}</td>
           ${!opts.showFund ? `<td style="text-align:center;" title="${stockData[s.code]?.yoy != null ? "YoY: " + stockData[s.code].yoy + "%" : ""}">${stockData[s.code]?.qualityTag ?? "-"}</td>` : ""}
           <td style="text-align:center;white-space:nowrap;">
@@ -983,6 +1047,7 @@ function renderStrategy() {
     { id: "longs", label: "🚀 推薦族群", cnt: longs.length, hint: "中位數vs大盤>+2%・5日↑・量能≥1.1x・≥3檔且半數上漲" },
     { id: "top", label: "⭐ 精選個股", cnt: Math.min(topStocks.length, 9), hint: "前3強勢族群・10日排序・5日仍正・成交≥1億" },
     { id: "pullback", label: "🎯 拉回承接", cnt: pullbacks.length, hint: "10日≥+5%・5日-4%~+1%・量縮<1.0x・成交≥1億" },
+    { id: "consol", label: "🚀 整理突破", cnt: consol.length, hint: `前段≥+${TECH_RULES.priorGainPct}%・基底5–20日回撤≤15%且量縮・收盤突破＋量≥${TECH_RULES.breakoutVolMult}x・距EMA20≤${TECH_RULES.maxAboveEma20Pct}%・今日<${TECH_RULES.maxDayChangePct}%・收盤>EMA20>EMA60・成交≥${TECH_RULES.minTurnoverYi}億｜不看品質` },
     { id: "rotation", label: "⚡ 族群輪動", cnt: rotations.length, hint: "族群10日落後但5日轉強>+1%・量能≥1.15x" },
     { id: "breakout", label: "🌱 起漲候選", cnt: breakouts.length, hint: "5日轉正・10日<6%・量能≥1.1x・成交≥0.5億｜⚠️回測：各盤勢都沒贏 0050" },
     { id: "quality", label: "💎 質優動能", cnt: hasFundamentals ? qualityMomentum.length : 0, hint: "EPS>0・PER≤25（或PER≤45且營收YoY≥20%）・10日≥+3%・量能≥1.0x" },
@@ -1008,6 +1073,12 @@ function renderStrategy() {
     subBodyHtml = renderStockSubTable(topStocks.slice(0, 9), "t", { showAmount: true });
   } else if (stratSubTab === "pullback") {
     subBodyHtml = renderStockSubTable(pullbacks, "w", { emptyText: "目前無「強勢股健康拉回」的個股" });
+  } else if (stratSubTab === "consol") {
+    const consolEmpty = techReady
+      ? "目前沒有同時滿足整理、突破、量能與均線的個股"
+      : "報價還沒有整理突破欄位。合併後等下一次報價更新，或執行 python scripts/fetch_quotes.py";
+    subBodyHtml = `<p style="font-size:12px;color:var(--text-secondary);margin:0 0 8px;">基底高是進場參考，基底低是建議停損，距 EMA20 用來確認沒有追太遠。RS：${_dEsc(rsScopeHint())}。這份清單不看品質標籤。</p>`
+      + renderStockSubTable(consol, "c", { showBreakout: true, showRs: true, showAmount: true, emptyText: consolEmpty });
   } else if (stratSubTab === "rotation") {
     const chips = rotationSectors.length ? `<div class="chip-row" style="margin-bottom:10px;">${rotationSectors.map(([sec2, s]) => `
       <span class="filter-chip" style="background:var(--amber-bg);border-color:var(--amber-border);" onclick="currentSector=${_jsStr(sec2)};switchTab('stocks')">
@@ -1062,6 +1133,7 @@ function renderStrategy() {
       </div>
       <div class="strat-subtabs">
         ${subTabDefs.map(t => `<button class="filter-chip ${stratSubTab === t.id ? "active" : ""}" onclick="setStratSubTab('${t.id}')">${t.label}<span class="cnt">${t.cnt}</span></button>`).join("")}
+        ${rsFilterChipHtml()}
       </div>
       ${subBodyHtml}
     </div>
@@ -1168,7 +1240,7 @@ function renderRanking() {
 
     if (isExpanded) {
       const sectorStocks = (SECTORS[sector] || [])
-        .filter(st => stockData[st.code])
+        .filter(st => stockData[st.code] && passesRsFilter({ ...st, ...stockData[st.code] }))
         .map(st => ({ ...st, ...stockData[st.code] }))
         .sort((a, b) => rankingExpandSort.dir * ((b[rankingExpandSort.key] || 0) - (a[rankingExpandSort.key] || 0)));
       const panel = document.createElement("div");
@@ -1184,11 +1256,13 @@ function renderRanking() {
           return `<tr>
             <td style="text-align:center;">${watchBtnHtml(st.code, st.market || "TWSE", st.name)}</td>
             <td><a href="${getTVLink(st.code, st.market)}" target="_blank" style="font-weight:700;" onclick="event.stopPropagation()">${_dEsc(st.code)}</a></td>
-            <td>${_dEsc(st.name)} ${dajiaBadge}</td>
+            <td>${_dEsc(st.name)} ${dajiaBadge}${highBadges(st)}</td>
             <td class="num" style="text-align:right;">${st.price?.toFixed(2) ?? "-"}</td>
             <td class="num ${pctClass(st.pct10)}" style="text-align:right;">${fmtPct(st.pct10)}</td>
             <td class="num ${pctClass(st.pct5)}" style="text-align:right;">${fmtPct(st.pct5)}</td>
             <td class="num ${pctClass(st.pct1)}" style="text-align:right;">${fmtPct(st.pct1)}</td>
+            <td class="num" style="text-align:right;" title="3個月 ${st.ret3m != null ? st.ret3m + "%" : "-"}">${rsCell(st.rs3)}</td>
+            <td class="num" style="text-align:right;" title="6個月 ${st.ret6m != null ? st.ret6m + "%" : "-"}">${rsCell(st.rs6)}</td>
             <td class="num" style="text-align:right;color:var(--text-secondary);">${st.amount?.toFixed(1) ?? "-"}</td>
             <td class="num" style="text-align:right;color:var(--text-secondary);">${st.per != null ? st.per.toFixed(1) : "-"}</td>
             <td class="num" style="text-align:right;color:var(--text-secondary);">${st.eps != null ? st.eps.toFixed(2) : "-"}</td>
@@ -1199,7 +1273,7 @@ function renderRanking() {
         panel.innerHTML = `${usLine}<div class="table-wrap"><table class="stocks-table">
           <thead><tr>
             <th style="width:44px;text-align:center;cursor:default;">自選</th><th style="cursor:default;">代號</th><th style="cursor:default;">名稱</th>
-            ${sortTh("price", "股價")}${sortTh("pct10", "10日%")}${sortTh("pct5", "5日%")}${sortTh("pct1", "今日%")}${sortTh("amount", "成交(億)")}${sortTh("per", "PER")}${sortTh("eps", "EPS")}
+            ${sortTh("price", "股價")}${sortTh("pct10", "10日%")}${sortTh("pct5", "5日%")}${sortTh("pct1", "今日%")}${sortTh("rs3", "RS3")}${sortTh("rs6", "RS6")}${sortTh("amount", "成交(億)")}${sortTh("per", "PER")}${sortTh("eps", "EPS")}
             <th style="text-align:center;cursor:default;">品質</th><th style="width:40px;text-align:center;cursor:default;">作業</th>
           </tr></thead><tbody>${tableRows}</tbody></table></div>
           <div style="text-align:right;margin-top:8px;"><button class="btn sm" onclick="event.stopPropagation();currentSector=${_jsStr(sector)};switchTab('stocks')">查看完整明細 →</button></div>`;
@@ -1244,7 +1318,8 @@ function renderStocks() {
   let rows = stocks.map(s => ({ ...s, ...stockData[s.code] }));
   if (stockSearchQ) rows = rows.filter(s => s.code.includes(stockSearchQ) || (s.name || "").toUpperCase().includes(stockSearchQ));
   else rows = rows.filter(s => s.price != null);
-  if (stockNewHighOnly) rows = rows.filter(s => s.newHigh || s.newHighLive);
+  if (stockNewHighOnly) rows = rows.filter(s => s.newHigh || s.newHighLive || s.newHigh52w);
+  rows = rows.filter(passesRsFilter);
   rows.sort((a, b) => {
     if (stockSortKey === "code" || stockSortKey === "name") return stockSortDir * String(b[stockSortKey] || "").localeCompare(String(a[stockSortKey] || ""));
     return stockSortDir * (((b[stockSortKey] ?? -999) - (a[stockSortKey] ?? -999)));
@@ -1281,15 +1356,14 @@ function renderStocks() {
   const tbody = document.getElementById("stocksTbody");
   if (!tbody) return;
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="12" class="empty-state">找不到符合條件的標的</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="14" class="empty-state">找不到符合條件的標的</td></tr>`;
     return;
   }
   tbody.innerHTML = rows.map(s => {
     const usTags = STOCK_US[s.code] ? `<span class="tag tag-us">🇺🇸 ${_dEsc(STOCK_US[s.code])}</span>` : "";
     const pwrTag = STOCK_POWER_LAYER[s.code] ? `<span class="tag tag-pwr">${_dEsc(STOCK_POWER_LAYER[s.code])}</span>` : "";
     const dajiaTag = STOCK_DAJIA[s.code] ? `<span class="tag tag-dajia" title="${_dEsc(STOCK_DAJIA[s.code])}">🏆大甲型</span>` : "";
-    const newHighTag = s.newHigh ? `<span class="tag tag-newhigh" title="收盤價創近${s.newHighDays}日新高">🆕新高</span>`
-      : s.newHighLive ? `<span class="tag tag-newhigh-live" title="盤中突破近期高點">⚡盤中新高</span>` : "";
+    const newHighTag = highBadges(s);
     const growthTag = s.growthTag ? `<span class="tag tag-growth" title="毛利率${s.grossMargin}%・營益率${s.opMargin}%・近3月YoY ${s.rev3moYoy}%">🚀騰雲型</span>` : "";
     return `<tr>
       <td style="text-align:center;">${watchBtnHtml(s.code, s.market || "TWSE", s.name)}</td>
@@ -1299,6 +1373,8 @@ function renderStocks() {
       <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
       <td class="num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
       <td class="num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
+      <td class="num" style="text-align:right;" title="3個月報酬 ${s.ret3m != null ? s.ret3m + "%" : "-"}・${_dEsc(rsScopeHint())}">${rsCell(s.rs3)}</td>
+      <td class="num" style="text-align:right;" title="6個月報酬 ${s.ret6m != null ? s.ret6m + "%" : "-"}">${rsCell(s.rs6)}</td>
       <td class="num" style="text-align:right;">${s.amount?.toFixed(1) ?? "-"}</td>
       <td class="num" style="text-align:right;color:var(--text-secondary);">${s.per != null ? s.per.toFixed(1) : "-"}</td>
       <td class="num" style="text-align:right;color:var(--text-secondary);">${s.eps != null ? s.eps.toFixed(2) : "-"}</td>
@@ -1444,16 +1520,17 @@ window.applyWlSortToCustom = function() {
 };
 
 const WL_QUALITY_RANK = { "🟢業績股": 3, "🟡普通": 2, "🔴題材股": 1, "⚫虧損": 0 };
-const WL_SORT_LABELS = { code: "代號", price: "收盤價", pct1: "當日%", pct5: "5日%", pct10: "10日%", advice: "今日建議", amount: "成交金額", vsMarket10: "10日對比大盤", quality: "品質", days: "持有天數", entry: "成本", shares: "股數", pct: "市值占比", ret: "損益%" };
+const WL_SORT_LABELS = { code: "代號", price: "收盤價", pct1: "當日%", pct5: "5日%", pct10: "10日%", rs3: "RS 3個月", rs6: "RS 6個月", advice: "今日建議", amount: "成交金額", vsMarket10: "10日對比大盤", quality: "品質", days: "持有天數", entry: "成本", shares: "股數", pct: "市值占比", ret: "損益%" };
 
 function wlAdviceRank(code) {
   const s = stockData[code] || {}, hd = (window._t4_data || []).find(h => h.code === code);
   const hdDays = hd ? Math.floor((Date.now() - new Date(hd.date)) / 86400000) : null;
   const hdRet = hd ? ((s.price ?? hd.entry) - hd.entry) / hd.entry * 100 : null;
-  const label = getActionAdvice(s, hdRet, hdDays).label;
-  if (label === "加碼") return 5;
-  if (label === "部分停利") return 4;
-  if (label === "獲利了結") return 3;
+  const label = getActionAdvice(s, hdRet, hdDays, hd ? { code, date: hd.date, entry: hd.entry } : null).label;
+  if (label === "加碼") return 6;
+  if (label === "部分停利" || label === "移動停利") return 5;
+  if (label === "獲利了結") return 4;
+  if (label === "檢視出場") return 3;
   if (label === "不追高") return 2;
   if (label === "觀察") return 1;
   return 0;
@@ -1598,7 +1675,7 @@ function renderWatchlist() {
   if (!tbody) return;
   const currentList = watchlists[currentWatchGroup] || [];
   if (currentList.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="19" class="empty-state">分類【${_dEsc(currentWatchGroup)}】目前是空的</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="21" class="empty-state">分類【${_dEsc(currentWatchGroup)}】目前是空的</td></tr>`;
     return;
   }
   const totalHoldingsValue = holdingsTotalValue(currentList);
@@ -1618,9 +1695,10 @@ function renderWatchlist() {
     return { code, name, market, ...d };
   });
 
-  if (wlNewHighOnly) rows = rows.filter(s => s.newHigh || s.newHighLive);
+  if (wlNewHighOnly) rows = rows.filter(s => s.newHigh || s.newHighLive || s.newHigh52w);
+  rows = rows.filter(passesRsFilter);
   if (rows.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="19" class="empty-state">分類【${_dEsc(currentWatchGroup)}】裡目前沒有創新高的標的</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="21" class="empty-state">分類【${_dEsc(currentWatchGroup)}】裡目前沒有符合篩選的標的</td></tr>`;
     return;
   }
 
@@ -1629,15 +1707,14 @@ function renderWatchlist() {
   tbody.innerHTML = rows.map((s, idx) => {
     const wlUsTag = STOCK_US[s.code] ? `<span class="tag tag-us">🇺🇸 ${_dEsc(STOCK_US[s.code])}</span>` : "";
     const wlPwrTag = STOCK_POWER_LAYER[s.code] ? `<span class="tag tag-pwr">${_dEsc(STOCK_POWER_LAYER[s.code])}</span>` : "";
-    const wlNewHighTag = s.newHigh ? `<span class="tag tag-newhigh" title="收盤價創近${s.newHighDays}日新高">🆕新高</span>`
-      : s.newHighLive ? `<span class="tag tag-newhigh-live" title="盤中突破近期高點">⚡盤中新高</span>` : "";
+    const wlNewHighTag = highBadges(s);
     const wlGrowthTag = s.growthTag ? `<span class="tag tag-growth">🚀騰雲型</span>` : "";
     const hd = (window._t4_data || []).find(h => h.code === s.code);
     const hdDays = hd ? Math.floor((Date.now() - new Date(hd.date)) / 86400000) : null;
     const hdRet = hd ? ((s.price ?? hd.entry) - hd.entry) / hd.entry * 100 : null;
     const hdValue = hd && hd.shares ? (s.price ?? hd.entry) * hd.shares : null;
     const hdPct = hdValue != null && totalHoldingsValue > 0 ? hdValue / totalHoldingsValue * 100 : null;
-    const adv = getActionAdvice(s, hdRet, hdDays);
+    const adv = getActionAdvice(s, hdRet, hdDays, hd ? { code: s.code, date: hd.date, entry: hd.entry } : null);
     const daysOverdue = hdDays !== null && hdDays >= 21;
 
     const dragControls = isCustomOrder
@@ -1661,6 +1738,8 @@ function renderWatchlist() {
       <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
       <td class="wl-col-quote-ext num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
       <td class="wl-col-quote-ext num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
+      <td class="wl-col-quote-ext num" style="text-align:right;" title="3個月 ${s.ret3m != null ? s.ret3m + "%" : "-"}・${_dEsc(rsScopeHint())}">${rsCell(s.rs3)}</td>
+      <td class="wl-col-quote-ext num" style="text-align:right;" title="6個月 ${s.ret6m != null ? s.ret6m + "%" : "-"}">${rsCell(s.rs6)}</td>
       <td style="text-align:center;"><span class="advice-badge advice-${adv.cls}" title="${_dEsc(adv.reason)}">${adv.label}</span></td>
       <td class="wl-col-quote-ext num" style="text-align:right;">${s.amount?.toFixed(1) ?? "-"}</td>
       <td class="wl-col-quote-ext num" style="text-align:right;font-size:11.5px;" title="5日 / 10日 對比大盤(0050)">${wlVsCell(vsMarketPct(s.code, "pct5"))} <span style="color:var(--text-faint);">/</span> ${wlVsCell(vsMarketPct(s.code, "pct10"))}</td>

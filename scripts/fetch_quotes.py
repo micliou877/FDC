@@ -18,15 +18,18 @@ from pathlib import Path
 from datetime import datetime, timezone, timedelta
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from tech_rules import enrich_last, evaluate_breakout, percentile_against, percentile_ranks  # noqa: E402
+
 DATA_JS = ROOT / "assets" / "data.js"
 INDEX_HTML = ROOT / "index.html"
 OUTPUT = ROOT / "quotes.json"
+MARKET_RS = ROOT / "market_rs.json"
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-# 用 range=3mo（約 60 個交易日），同樣每檔只打一次請求就能一次算出精準的
-# pct1 / pct5 / pct10 / close5Ref / close10Ref / volTrend(5日/20日) / 60日新高 / 成交金額(億)，
-# 避免幾天沒手動按 FinMind 盤後更新時，5日/10日基準日漂移造成漲跌幅失真。
-CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&range=3mo"
+# range=2y：同一支請求同時算出 5/10 日漲跌、60 日新高、52 週新高、EMA20/60、
+# 3 個月與 6 個月報酬，以及整理突破。每檔仍然只打一次。
+CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&range=2y"
 
 
 def extract_codes():
@@ -62,12 +65,17 @@ def _fetch_market_chart(opener, code):
 
 
 def _extract_aligned_series(chart):
-    """從 Yahoo 3mo chart 整理出對齊今日報價的 (closes, volumes) 序列（由舊到新）。"""
+    """從 Yahoo chart 整理出對齊今日報價的序列（由舊到新）。
+
+    每根為 [date, close, volume, high, low]。
+    """
     meta = chart.get("meta") or {}
     timestamps = chart.get("timestamp") or []
     quote = ((chart.get("indicators") or {}).get("quote") or [{}])[0]
     raw_closes = quote.get("close") or []
     raw_vols = quote.get("volume") or []
+    raw_highs = quote.get("high") or []
+    raw_lows = quote.get("low") or []
 
     tz8 = timezone(timedelta(hours=8))
     bars = []
@@ -76,8 +84,17 @@ def _extract_aligned_series(chart):
             continue
         ts = timestamps[i] if i < len(timestamps) else None
         v = raw_vols[i] if i < len(raw_vols) else None
+        h = raw_highs[i] if i < len(raw_highs) else None
+        lo = raw_lows[i] if i < len(raw_lows) else None
         d_str = datetime.fromtimestamp(ts, tz=tz8).strftime("%Y-%m-%d") if ts else None
-        bars.append([d_str, float(c), float(v) if (v is not None and v >= 0) else 0.0])
+        close = float(c)
+        bars.append([
+            d_str,
+            close,
+            float(v) if (v is not None and v >= 0) else 0.0,
+            float(h) if (h is not None and h > 0) else close,
+            float(lo) if (lo is not None and lo > 0) else close,
+        ])
 
     reg_price = meta.get("regularMarketPrice")
     reg_vol = meta.get("regularMarketVolume")
@@ -88,8 +105,11 @@ def _extract_aligned_series(chart):
             bars[-1][1] = float(reg_price)
             if reg_vol is not None and reg_vol >= 0:
                 bars[-1][2] = float(reg_vol)
+            bars[-1][3] = max(bars[-1][3], float(reg_price))
+            bars[-1][4] = min(bars[-1][4], float(reg_price))
         elif not bars or (reg_date and bars[-1][0] != reg_date):
-            bars.append([reg_date, float(reg_price), float(reg_vol) if (reg_vol is not None and reg_vol >= 0) else 0.0])
+            px = float(reg_price)
+            bars.append([reg_date, px, float(reg_vol) if (reg_vol is not None and reg_vol >= 0) else 0.0, px, px])
 
     return bars
 
@@ -177,6 +197,14 @@ def parse_chart(code, market, chart):
 
     amount = round(price * volume / 1e8, 2) if volume else None
 
+    tech_bars = [
+        {"c": b[1], "v": b[2], "h": b[3] if len(b) > 3 else b[1], "l": b[4] if len(b) > 4 else b[1]}
+        for b in bars
+    ]
+    # 盤中量能還沒放大時，1.5 倍門檻自然不會過，不會把早盤半套成交量算成突破。
+    enriched = enrich_last(tech_bars)
+    brk = evaluate_breakout(tech_bars) if len(tech_bars) >= 80 else None
+
     return {
         "market": market,
         "price": round(price, 2),
@@ -191,6 +219,15 @@ def parse_chart(code, market, chart):
         "newHigh": new_high,
         "newHighDays": new_high_days,
         "asOfDate": bars[-1][0],
+        "ema20": enriched.get("ema20"),
+        "ema60": enriched.get("ema60"),
+        "ema60Up": enriched.get("ema60Up"),
+        "distEma20": enriched.get("distEma20"),
+        "ret3m": enriched.get("ret3m"),
+        "ret6m": enriched.get("ret6m"),
+        "high52w": enriched.get("high52w"),
+        "newHigh52w": enriched.get("newHigh52w"),
+        "brk": brk,
     }
 
 
@@ -270,7 +307,7 @@ def fetch_taiex(opener):
     並附 20/60 日均線給「大盤體溫」判斷多頭／盤整／空頭（用 6mo 確保有 60 根K棒）。"""
     chart = None
     try:
-        with opener.open(CHART_URL.format(symbol="%5ETWII").replace("range=3mo", "range=6mo"), timeout=15) as res:
+        with opener.open(CHART_URL.format(symbol="%5ETWII").replace("range=2y", "range=6mo"), timeout=15) as res:
             result = (json.loads(res.read().decode("utf-8")).get("chart") or {}).get("result") or []
             chart = result[0] if result else None
     except Exception:
@@ -296,6 +333,45 @@ def fetch_taiex(opener):
         "ma20": ma(20),
         "ma60": ma(60),
     }
+
+
+def _load_market_rs():
+    if not MARKET_RS.exists():
+        return None
+    try:
+        data = json.loads(MARKET_RS.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    if len(data.get("ret3m") or []) < 100 and len(data.get("ret6m") or []) < 100:
+        return None
+    return data
+
+
+def _attach_rs(quotes):
+    """把 3/6 個月報酬換成 1–99 百分位。有 market_rs.json 就對全市場，否則對本次股池。"""
+    market = _load_market_rs()
+    ret3 = {c: q.get("ret3m") for c, q in quotes.items() if c != "0050" and q.get("ret3m") is not None}
+    ret6 = {c: q.get("ret6m") for c, q in quotes.items() if c != "0050" and q.get("ret6m") is not None}
+    if market:
+        rs3 = percentile_against(market.get("ret3m") or [], ret3)
+        rs6 = percentile_against(market.get("ret6m") or [], ret6)
+        scope = "market"
+        as_of = market.get("asOf")
+        count = market.get("n3") or len(market.get("ret3m") or [])
+    else:
+        rs3 = percentile_ranks(ret3)
+        rs6 = percentile_ranks(ret6)
+        scope = "pool"
+        as_of = None
+        count = len(ret3)
+    for code, q in quotes.items():
+        if code == "0050":
+            continue
+        if code in rs3:
+            q["rs3"] = rs3[code]
+        if code in rs6:
+            q["rs6"] = rs6[code]
+    return scope, as_of, count
 
 
 def main():
@@ -324,12 +400,19 @@ def main():
     taiex = fetch_taiex(opener)
     print(f"TAIEX: {taiex['price']} ({taiex['date']} {taiex['time']})" if taiex else "TAIEX: 抓取失敗")
 
+    rs_scope, rs_asof, rs_count = _attach_rs(quotes)
+    brk_n = sum(1 for q in quotes.values() if q.get("brk"))
+    print(f"RS scope={rs_scope} n={rs_count} asOf={rs_asof} breakouts={brk_n}")
+
     tz8 = timezone(timedelta(hours=8))
     output = {
         "updated": datetime.now(tz8).strftime("%Y-%m-%d %H:%M:%S"),
         "quotes": quotes,
         "vixtwn": vixtwn,
         "taiex": taiex,
+        "rsScope": rs_scope,
+        "rsAsOf": rs_asof,
+        "rsCount": rs_count,
     }
     OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {len(quotes)} quotes to {OUTPUT}")
