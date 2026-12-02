@@ -1,5 +1,5 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-12-03.1";
+const APP_VERSION = "2026-12-03.2";
 // 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
 const TECH_RULES = {
   rsFilterMin: 80,
@@ -690,18 +690,33 @@ function loadData() {
 }
 
 // ==================== TradingView 連結與格式化 ====================
-function getTVLink(code, market) {
-  if (market === "US") {
-    const entry = GLOBAL_LIST.US.find(g => g.code === code);
+// www.tradingview.com 在 iOS Universal Links 的關聯網域裡；tw. 子網域通常不會把點擊交給 App。
+// 圖表網址用 ?symbol=交易所:代號，例如 https://www.tradingview.com/chart/?symbol=TPEX:6870
+function resolveTvSymbol(code, market) {
+  const live = stockData[code]?.market;
+  const kind = (market === "US" || market === "JP" || market === "KR") ? market
+    : ((market === "TWSE" || market === "TPEX") ? null
+      : ((live === "US" || live === "JP" || live === "KR") ? live : null));
+  if (kind === "US") {
+    const entry = (GLOBAL_LIST.US || []).find(g => g.code === code);
     const ex = entry?.ex || "NASDAQ";
-    return `https://tw.tradingview.com/chart/?symbol=${ex}:${code}`;
+    return { symbol: `${ex}:${code}`, ex, assumed: !entry?.ex };
   }
-  if (market === "JP") return `https://tw.tradingview.com/chart/?symbol=TSE:${code}`;
-  if (market === "KR") return `https://tw.tradingview.com/chart/?symbol=KRX:${code}`;
-  const liveMkt = stockData[code]?.market;
-  const liveEx = (liveMkt === "TWSE" || liveMkt === "TPEX") ? liveMkt : null;
-  const twEx = MANUAL_MARKETS[code] || liveEx || STOCK_EXCHANGE[code] || market || (TPEX_CODES.has(code) ? "TPEX" : "TWSE");
-  return `https://tw.tradingview.com/chart/?symbol=${twEx}:${code}`;
+  if (kind === "JP") return { symbol: `TSE:${code}`, ex: "TSE", assumed: false };
+  if (kind === "KR") return { symbol: `KRX:${code}`, ex: "KRX", assumed: false };
+
+  let ex = null;
+  if (MANUAL_MARKETS[code] === "TWSE" || MANUAL_MARKETS[code] === "TPEX") ex = MANUAL_MARKETS[code];
+  else if (live === "TWSE" || live === "TPEX") ex = live;
+  else if (STOCK_EXCHANGE[code] === "TWSE" || STOCK_EXCHANGE[code] === "TPEX") ex = STOCK_EXCHANGE[code];
+  else if (market === "TWSE" || market === "TPEX") ex = market;
+  else if (TPEX_CODES.has(code)) ex = "TPEX";
+  const assumed = !ex;
+  if (!ex) ex = "TWSE";
+  return { symbol: `${ex}:${code}`, ex, assumed };
+}
+function getTVLink(code, market) {
+  return `https://www.tradingview.com/chart/?symbol=${resolveTvSymbol(code, market).symbol}`;
 }
 
 function pctClass(pct) {

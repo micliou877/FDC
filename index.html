@@ -24,7 +24,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=2026-12-03.1">
+  <link rel="stylesheet" href="assets/styles.css?v=2026-12-03.2">
 </head>
 <body>
 
@@ -305,7 +305,7 @@
         <option value="KR">🇰🇷 韓股</option>
       </select>
       <select id="globalStockSelect" style="flex:2;font-weight:bold;"></select>
-      <button class="btn primary" id="openTvAppBtn">開啟圖表</button>
+      <a class="btn primary" id="openTvAppBtn" href="https://www.tradingview.com/chart/" rel="noopener">開啟圖表</a>
     </div>
     <div id="tvChartContainer" style="height:75vh;width:100%;border-radius:8px;overflow:hidden;background:#0f1419;"></div>
   </div>
@@ -406,6 +406,7 @@
           <tbody>
             <tr><td><strong>當日%</strong></td><td>當天收盤相對前一收盤的漲跌幅（%）</td></tr>
             <tr><td><strong>收件匣現價</strong></td><td>收件匣每一列的「現價」是 <code>quotes.json</code> 裡該股的 <code>price</code>（最新收盤），括號是當天漲跌 <code>pct1</code>。和持股、整理突破用同一份報價，不另外打外部 API。沒有價格時顯示「現價 —」。</td></tr>
+            <tr><td><strong>個股連結</strong></td><td>點名稱或代號開 TradingView 圖表：<code>https://www.tradingview.com/chart/?symbol=交易所:代號</code>。上市用 TWSE、上櫃用 TPEX，優先看 <code>quotes.json</code> 的 <code>market</code>，再看股池對照。對不上時先用 TWSE，滑鼠停上會寫「交易所未標」。電腦開新分頁；手機同一分頁，已安裝 TradingView App 時由系統交給 App。</td></tr>
             <tr><td><strong>5日%</strong></td><td>近 5 個交易日累計漲跌幅，反映短線趨勢</td></tr>
             <tr><td><strong>10日%</strong></td><td>近 10 個交易日累計漲跌幅，反映中短線動能</td></tr>
             <tr><td><strong>金額(億)</strong></td><td>成交金額，單位：新台幣億元</td></tr>
@@ -679,8 +680,8 @@
 <div id="toastContainer"></div>
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">↑</button>
 
-<script src="assets/data.js?v=2026-12-03.1"></script>
-<script src="assets/core.js?v=2026-12-03.1"></script>
-<script src="assets/views.js?v=2026-12-03.1"></script>
+<script src="assets/data.js?v=2026-12-03.2"></script>
+<script src="assets/core.js?v=2026-12-03.2"></script>
+<script src="assets/views.js?v=2026-12-03.2"></script>
 </body>
 </html>
