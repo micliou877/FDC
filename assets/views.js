@@ -738,6 +738,17 @@ function downloadBacktestJson() {
   showToast(report.ready ? `已下載回測 JSON（樣本 ${report.sampleDays} 天）` : report.note, report.ready ? "success" : "warn", 4000);
 }
 
+function mailInboxPriceHtml(s) {
+  const price = s && typeof s.price === "number" && isFinite(s.price) ? s.price : null;
+  if (price == null) {
+    return `<span class="mail-price" title="quotes.json 沒有這檔最新收盤價"><span class="mail-px-lbl">現價</span> <span class="flat-text">—</span></span>`;
+  }
+  const pct = s.pct1;
+  const hasPct = typeof pct === "number" && isFinite(pct);
+  const pctHtml = hasPct ? ` <span class="${pctClass(pct)}">(${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)</span>` : "";
+  return `<span class="mail-price" title="最新收盤價，與持股、整理突破同一份 quotes.json 的 price"><span class="mail-px-lbl">現價</span> ${price.toFixed(2)}${pctHtml}</span>`;
+}
+
 function buildMailInboxHtml(snapshot) {
   const { top20, prevRanks, scored } = snapshot;
   if (!top20.length) return "";
@@ -768,7 +779,8 @@ function buildMailInboxHtml(snapshot) {
         <a class="mail-sender-link" href="${tvLink}" target="_blank">
           <span class="mail-sender ${isUnread ? "unread" : ""}">${_dEsc(s.name)}<span class="mail-code">${_dEsc(s.code)}</span></span>
         </a>
-        ${newHighBadge}${growthBadge}
+        ${(newHighBadge || growthBadge) ? `<span class="mail-badges">${newHighBadge}${growthBadge}</span>` : ""}
+        ${mailInboxPriceHtml(s)}
         <span class="mail-subject ${isUnread ? "unread" : ""}">近10日 ${mailPct(s.pct10)}（5日 ${mailPct(s.pct5)}） <span class="mail-snippet">— ${mailRankChangeText(s.code, s.rank, prevRanks)}${sectors ? "・" + _dEsc(sectors) : ""}</span></span>
         ${scoreChip(s)}
         ${mailActionsHtml(s.code, s.name)}
