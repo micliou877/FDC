@@ -43,7 +43,7 @@ WORKERS = 6
 
 def pool_codes():
     text = DATA_JS.read_text(encoding="utf-8")
-    codes = sorted(set(re.findall(r'\{code:"(\d{4,6})"', text)))
+    codes = sorted(set(re.findall(r'\{code:"(\d{4,6}[A-Z]?)"', text)))
     return [c for c in codes if not c.startswith("00")]
 
 

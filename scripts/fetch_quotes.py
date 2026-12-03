@@ -35,9 +35,9 @@ CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval
 def extract_codes():
     src = DATA_JS if DATA_JS.exists() else INDEX_HTML
     text = src.read_text(encoding="utf-8")
-    codes = set(re.findall(r'\{code:"(\d{4,6})"', text))
+    codes = set(re.findall(r'\{code:"(\d{4,6}[A-Z]?)"', text))
     if not codes and src != INDEX_HTML and INDEX_HTML.exists():
-        codes = set(re.findall(r'\{code:"(\d{4,6})"', INDEX_HTML.read_text(encoding="utf-8")))
+        codes = set(re.findall(r'\{code:"(\d{4,6}[A-Z]?)"', INDEX_HTML.read_text(encoding="utf-8")))
     codes.add("0050")  # 大盤基準，前端用來算族群 vs 大盤強弱，沒有寫在 SECTORS 清單裡
     return sorted(codes)
 

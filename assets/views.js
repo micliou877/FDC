@@ -2357,8 +2357,9 @@ function diarySearchStock(query) {
   if (!dd) return;
   const q = query.trim();
   if (!q) { dd.style.display = "none"; return; }
-  const isCode = /^\d+$/.test(q);
-  const results = _diaryAllStocks().filter(s => isCode ? s.code.startsWith(q) : (s.code.startsWith(q) || s.name.includes(q))).slice(0, 12);
+  const qUp = q.toUpperCase();
+  const isCode = /^\d+[A-Z]?$/.test(qUp);
+  const results = _diaryAllStocks().filter(s => isCode ? s.code.startsWith(qUp) : (s.code.startsWith(qUp) || s.name.includes(q))).slice(0, 12);
   if (!results.length) { dd.style.display = "none"; return; }
   dd.innerHTML = results.map(s => `<div onclick="diarySelectStock('${_dEsc(s.code)}')" style="padding:7px 12px;cursor:pointer;font-size:12.5px;border-bottom:1px solid var(--border-subtle);display:flex;gap:8px;"><span style="color:var(--text-muted);font-family:monospace;">${_dEsc(s.code)}</span><span>${_dEsc(s.name)}</span></div>`).join("");
   dd.style.display = "block";
@@ -2374,7 +2375,7 @@ function diarySelectTopResult() {
   if (dd && dd.style.display !== "none") { const first = dd.querySelector("div"); if (first) { first.click(); return; } }
   const inp = document.getElementById("diaryStockIn");
   if (!inp || !diaryFormState) return;
-  const code = inp.value.trim().replace(/\D/g, "");
+  const code = inp.value.trim().toUpperCase().replace(/[^0-9A-Z]/g, "");
   if (!code || diaryFormState.stocks.includes(code)) { inp.value = ""; return; }
   _syncDiaryForm(); diaryFormState.stocks.push(code); renderDiary();
   setTimeout(() => document.getElementById("diaryStockIn")?.focus(), 30);

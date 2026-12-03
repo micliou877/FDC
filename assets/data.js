@@ -26,7 +26,7 @@ const SECTORS = {
   "23. 矽光子與CPO": [{code:"3363",name:"上詮"},{code:"6451",name:"訊芯-KY"},{code:"6271",name:"同欣電"},{code:"2330",name:"台積電"},{code:"3711",name:"日月光投控"},{code:"6223",name:"旺矽"},{code:"6515",name:"穎崴"},{code:"3583",name:"辛耘"},{code:"6187",name:"萬潤"},{code:"2345",name:"智邦"},{code:"3443",name:"創意"}],
   "24. 重電電網與儲能": [{code:"1519",name:"華城"},{code:"1503",name:"士電"},{code:"1513",name:"中興電"},{code:"1514",name:"亞力"},{code:"2371",name:"大同"},{code:"1504",name:"東元"},{code:"6282",name:"康舒"},{code:"1605",name:"華新"},{code:"1612",name:"宏泰"},{code:"1615",name:"大山"},{code:"1603",name:"華電"},{code:"1611",name:"中電"},{code:"1609",name:"大亞"},{code:"6244",name:"茂迪"}],
   "25. 消費復甦與電商": [{code:"2949",name:"欣新網"},{code:"8044",name:"網家-KY"},{code:"2723",name:"美食-KY"},{code:"2912",name:"統一超"},{code:"5903",name:"全家"},{code:"1216",name:"統一"},{code:"9921",name:"巨大"},{code:"9914",name:"美利達"},{code:"2731",name:"雄獅"},{code:"5706",name:"鳳凰"},{code:"2706",name:"第一店"},{code:"2929",name:"淘帝-KY"},{code:"2727",name:"王品"},{code:"2618",name:"長榮航"},{code:"2610",name:"華航"},{code:"1476",name:"儒鴻"},{code:"9910",name:"豐泰"},{code:"9904",name:"寶成"},{code:"1417",name:"嘉裕"},{code:"1409",name:"新纖"}],
-  "26. ETF權值股核心": [{code:"2330",name:"台積電"},{code:"2317",name:"鴻海"},{code:"2454",name:"聯發科"},{code:"6669",name:"緯穎"},{code:"2382",name:"廣達"},{code:"2308",name:"台達電"},{code:"2891",name:"中信金"},{code:"2881",name:"富邦金"},{code:"2412",name:"中華電"},{code:"2303",name:"聯電"},{code:"3231",name:"緯創"},{code:"3711",name:"日月光投控"},{code:"1303",name:"南亞"},{code:"1301",name:"台塑"},{code:"2882",name:"國泰金"},{code:"2002",name:"中鋼"},{code:"5871",name:"中租-KY"},{code:"3008",name:"大立光"},{code:"1216",name:"統一"},{code:"2207",name:"和泰車"},{code:"2603",name:"長榮"},{code:"2884",name:"玉山金"},{code:"2886",name:"兆豐金"}],
+  "26. ETF權值股核心": [{code:"00631L",name:"元大台灣50正2"},{code:"2330",name:"台積電"},{code:"2317",name:"鴻海"},{code:"2454",name:"聯發科"},{code:"6669",name:"緯穎"},{code:"2382",name:"廣達"},{code:"2308",name:"台達電"},{code:"2891",name:"中信金"},{code:"2881",name:"富邦金"},{code:"2412",name:"中華電"},{code:"2303",name:"聯電"},{code:"3231",name:"緯創"},{code:"3711",name:"日月光投控"},{code:"1303",name:"南亞"},{code:"1301",name:"台塑"},{code:"2882",name:"國泰金"},{code:"2002",name:"中鋼"},{code:"5871",name:"中租-KY"},{code:"3008",name:"大立光"},{code:"1216",name:"統一"},{code:"2207",name:"和泰車"},{code:"2603",name:"長榮"},{code:"2884",name:"玉山金"},{code:"2886",name:"兆豐金"}],
   "27. 功率半導體/第三代半導體": [
     {code:"5347",name:"世界先進"},{code:"3707",name:"漢磊"},{code:"3016",name:"嘉晶"},
     {code:"6488",name:"環球晶"},{code:"6182",name:"合晶"},
@@ -265,6 +265,7 @@ const TPEX_CODES = new Set([
 // 若發現錯誤直接修改此處即可。
 const STOCK_EXCHANGE = {
   // ── 上市 TWSE ─────────────────────────────────
+  "00631L":"TWSE",
   "1216":"TWSE","1301":"TWSE","1303":"TWSE","1409":"TWSE","1417":"TWSE",
   "1466":"TWSE","1476":"TWSE","1503":"TWSE","1504":"TWSE",
   "1513":"TWSE","1514":"TWSE","1519":"TWSE","1536":"TWSE","1560":"TWSE",

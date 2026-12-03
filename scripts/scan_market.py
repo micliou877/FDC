@@ -69,9 +69,9 @@ CODE_RE = re.compile(r"^\d{4,6}$")  # 排除ETF(00開頭常帶英文字母)/債�
 def extract_pool_codes():
     """FDC現有股池：優先從 assets/data.js 讀取，若回退舊版單檔則讀 index.html。"""
     src = DATA_JS if DATA_JS.exists() else INDEX_HTML
-    codes = set(re.findall(r'\{code:"(\d{4,6})"', src.read_text(encoding="utf-8")))
+    codes = set(re.findall(r'\{code:"(\d{4,6}[A-Z]?)"', src.read_text(encoding="utf-8")))
     if not codes and src != INDEX_HTML and INDEX_HTML.exists():
-        codes = set(re.findall(r'\{code:"(\d{4,6})"', INDEX_HTML.read_text(encoding="utf-8")))
+        codes = set(re.findall(r'\{code:"(\d{4,6}[A-Z]?)"', INDEX_HTML.read_text(encoding="utf-8")))
     return codes
 
 
