@@ -1658,7 +1658,9 @@ function renderWlHoldingsSummary() {
   const withShares = holdingsWithValue(codes).filter(h => h.value != null);
   const groups = holdingsGroupBreakdown(codes);
   const daily = holdingsDailyPct(codes);
-  const dailyHtml = daily ? `<span style="font-size:12.5px;">📈 持股今日綜合：<span class="num ${pctClass(daily.pct)}" style="font-weight:700;">${fmtPct(daily.pct)}</span> <span style="color:var(--text-muted);font-size:11.5px;">（${daily.count}檔）</span></span>` : "";
+  const mktPct1 = stockData["0050"] && typeof stockData["0050"].pct1 === "number" ? stockData["0050"].pct1 : null;
+  const mktHtml = mktPct1 != null ? ` <span style="color:var(--border-strong);margin:0 4px;">｜</span><span style="color:var(--text-muted);font-size:12px;">0050：</span><span class="num ${pctClass(mktPct1)}" style="font-weight:700;">${fmtPct(mktPct1)}</span>` : "";
+  const dailyHtml = daily ? `<span style="font-size:12.5px;">📈 持股今日綜合：<span class="num ${pctClass(daily.pct)}" style="font-weight:700;">${fmtPct(daily.pct)}</span> <span style="color:var(--text-muted);font-size:11.5px;">（${daily.count}檔）</span>${mktHtml}</span>` : "";
 
   const headerRow = `<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
     ${dailyHtml}

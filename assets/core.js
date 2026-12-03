@@ -1435,6 +1435,9 @@ async function fetchFinMindData() {
   if (btnTop) btnTop.disabled = true;
   progContainer.style.display = "block";
 
+  // 盤後更新時同步觸動 VIX 更新（若 quotes.json 尚未有今日 VIX 且有 GitHub Token，背景並行觸發 GitHub Actions 抓 TAIFEX VIX）
+  refreshVIX({ silent: true, vixOnly: true, skipIfToday: true });
+
   let successCount = 0;
   let rateLimitHit = false;
   for (let i = 0; i < fetchList.length; i++) {
@@ -1965,41 +1968,101 @@ async function triggerQuoteUpdate() {
   if (btnTop) btnTop.disabled = false;
 }
 
-async function refreshVIX() {
+function _todayTaipeiDateStr() {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  const m = Object.fromEntries(parts.map(p => [p.type, p.value]));
+  return `${m.year}-${m.month}-${m.day}`;
+}
+
+async function fetchVixSnapshotOnly() {
+  try {
+    const urls = [];
+    if (location.hostname === "localhost" || location.hostname === "127.0.0.1") urls.push(`quotes.json?t=${Date.now()}`);
+    urls.push(`${QUOTES_URL}?t=${Date.now()}`);
+    for (const url of urls) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) continue;
+        const json = await res.json();
+        if (!json) continue;
+        if (json.vixtwn) vixtwn = json.vixtwn;
+        if (json.taiex) taiex = json.taiex;
+        if (json.updated) liveQuoteTime = json.updated;
+        updateUI(false);
+        return json;
+      } catch (e) {}
+    }
+  } catch (e) {}
+  return null;
+}
+
+async function refreshVIX(opts = {}) {
+  const { silent = false, vixOnly = false, skipIfToday = false } = opts || {};
   if (vixRefreshing) return;
   vixRefreshing = true;
   renderStatusPills();
-  const ghToken = localStorage.getItem("gh_dispatch_token");
+
+  const pullFn = vixOnly ? fetchVixSnapshotOnly : fetchLiveQuotes;
+  const todayStr = _todayTaipeiDateStr();
+
+  // 先從 quotes.json 同步最新 VIX；若為盤後自動觸動且遠端已有今日 VIX，就直接完成不重複打 Actions
+  if (skipIfToday) {
+    await pullFn();
+    if (vixtwn && vixtwn.date === todayStr) {
+      saveLocalOnly();
+      vixRefreshing = false;
+      renderStatusPills();
+      return;
+    }
+  }
+
+  const ghToken = (document.getElementById("ghTriggerToken")?.value?.trim()) || localStorage.getItem("gh_dispatch_token");
   if (!ghToken) {
-    await fetchLiveQuotes();
+    if (!skipIfToday) await pullFn();
     saveLocalOnly();
     vixRefreshing = false;
     renderStatusPills();
-    showToast(vixtwn ? `VIX ${vixtwn.price}（${vixtwn.date} ${vixtwn.time}）` : "無 VIX 資料", "info");
+    if (!silent) showToast(vixtwn ? `VIX ${vixtwn.price}（${vixtwn.date} ${vixtwn.time}）` : "無 VIX 資料", "info");
     return;
   }
-  showToast("已觸發 GitHub Actions 更新 VIX，約需 90 秒...", "info");
+
+  if (!silent) showToast("已觸發 GitHub Actions 更新 VIX，約需 90 秒...", "info");
   try {
     const res = await fetch("https://api.github.com/repos/micliou877/FDC/actions/workflows/update-quotes.yml/dispatches", {
       method: "POST",
       headers: { "Authorization": `token ${ghToken}`, "Accept": "application/vnd.github.v3+json", "Content-Type": "application/json" },
       body: JSON.stringify({ ref: "main" })
     });
-    if (res.status !== 204) { vixRefreshing = false; renderStatusPills(); showToast(`VIX 觸發失敗 (HTTP ${res.status})`, "error"); return; }
-  } catch (e) { vixRefreshing = false; renderStatusPills(); showToast("VIX 觸發失敗（網路錯誤）", "error"); return; }
+    if (res.status !== 204) {
+      vixRefreshing = false; renderStatusPills();
+      if (!silent) showToast(`VIX 觸發失敗 (HTTP ${res.status})`, "error");
+      return;
+    }
+  } catch (e) {
+    vixRefreshing = false; renderStatusPills();
+    if (!silent) showToast("VIX 觸發失敗（網路錯誤）", "error");
+    return;
+  }
 
   const beforeTime = liveQuoteTime;
+  const beforeVixKey = vixtwn ? `${vixtwn.date}|${vixtwn.time}|${vixtwn.price}` : "";
   let attempts = 0;
   const pollVix = async () => {
     attempts++;
-    await fetchLiveQuotes();
-    if (liveQuoteTime !== beforeTime) {
+    await pullFn();
+    const curVixKey = vixtwn ? `${vixtwn.date}|${vixtwn.time}|${vixtwn.price}` : "";
+    if (liveQuoteTime !== beforeTime || (curVixKey && curVixKey !== beforeVixKey)) {
       saveLocalOnly(); vixRefreshing = false; renderStatusPills();
-      showToast(vixtwn ? `VIX 更新完成：${vixtwn.price}` : "報價更新完成", "success");
+      showToast(vixtwn ? `VIX 更新完成：${vixtwn.price}（${vixtwn.date}）` : "報價更新完成", "success");
       return;
     }
-    if (attempts < 10) setTimeout(pollVix, 15000);
-    else { vixRefreshing = false; renderStatusPills(); showToast("VIX 更新等待逾時", "warn"); }
+    if (attempts < 12) setTimeout(pollVix, 15000);
+    else {
+      vixRefreshing = false; renderStatusPills();
+      if (!silent) showToast("VIX 更新等待逾時", "warn");
+    }
   };
   setTimeout(pollVix, 80000);
 }

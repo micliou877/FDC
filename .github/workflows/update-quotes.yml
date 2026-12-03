@@ -148,11 +148,29 @@ jobs:
             # 迴圈模式：先抓一次，接著每 15 分鐘抓一次直到台北時間 13:50（UTC 05:50）之後，
             # 確保在 13:30 收盤加上 Yahoo 約 15 分鐘延遲後至少會抓到最終收盤價一次。
             END_EPOCH=$(date -u -d "$(date -u +%Y-%m-%d) 05:50:00" +%s)
+            # TAIFEX 盤中不發布當日 VIX 檔，通常在期權 13:45 收盤後約 14:05~14:35 才會上架。
+            # 13:50 抓完收盤股價後，若 quotes.json 的 vixtwn.date 還不是今天，再續追到 14:40（UTC 06:40），
+            # 一抓到今日 VIX 就立刻結束，確保每天盤後 VIX 會自動更新。
+            VIX_END_EPOCH=$(date -u -d "$(date -u +%Y-%m-%d) 06:40:00" +%s)
+            has_today_vix() {
+              python3 -c 'import json; from datetime import datetime, timezone, timedelta; d = json.load(open("quotes.json", encoding="utf-8")); today = datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d"); raise SystemExit(0 if (d.get("vixtwn") or {}).get("date") == today else 1)'
+            }
+
             python scripts/fetch_quotes.py || echo "[warn] initial fetch failed, continuing loop"
             commit_and_push || echo "[warn] initial push failed, continuing loop"
             while [ "$(date -u +%s)" -lt "$END_EPOCH" ]; do
               sleep 900
               python scripts/fetch_quotes.py || echo "[warn] fetch failed at $(date -u), retrying next cycle"
               commit_and_push || echo "[warn] push failed at $(date -u), retrying next cycle"
+            done
+            while [ "$(date -u +%s)" -lt "$VIX_END_EPOCH" ]; do
+              if has_today_vix; then
+                echo "Today's VIX already captured; exiting loop."
+                break
+              fi
+              echo "Waiting for TAIFEX today's VIX file (retry in 15 min)..."
+              sleep 900
+              python scripts/fetch_quotes.py || echo "[warn] post-close VIX fetch failed at $(date -u)"
+              commit_and_push || echo "[warn] post-close VIX push failed at $(date -u)"
             done
           fi
