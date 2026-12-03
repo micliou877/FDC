@@ -394,7 +394,7 @@ window.renderQuickSearchResults = function() {
     const d = stockData[m.code];
     const groups = getWatchGroupsOf(m.code);
     const mktTag = isTW ? "" : `<span class="tag tag-us" style="margin:0 0 0 6px;">${_dEsc(m.market)}</span>`;
-    const priceHtml = d?.price != null ? `<span class="qs-price num">${d.price.toFixed(2)} <span class="${pctClass(d.pct1)}">${fmtPct(d.pct1)}</span></span>` : "";
+    const priceHtml = d?.price != null ? `<span class="qs-price num">${d.price.toFixed(2)} <span class="${pctClass(d.pct1)}">${fmtPct(d.pct1)}</span>${isTW ? " " + peBadgeHtml(d) : ""}</span>` : (isTW ? peBadgeHtml(d || {}) : "");
     const wlTags = groups.length ? `<div style="margin-top:2px;">${groups.map(g => `<span class="tag tag-dajia" style="font-size:10px;">${_dEsc(g)}</span>`).join("")}</div>` : "";
     return `
       <div class="qs-item ${idx === _qsActiveIdx ? "active" : ""}">
@@ -763,6 +763,27 @@ function fmtRatio(n) {
   const v = Number(n);
   if (!isFinite(v)) return null;
   return v.toFixed(2).replace(/\.?0+$/, "");
+}
+function peText(v) {
+  const t = v != null ? fmtRatio(v) : null;
+  return t != null ? `PE ${t}` : "PE —";
+}
+function pbText(v) {
+  const t = v != null ? fmtRatio(v) : null;
+  return t != null ? t : "—";
+}
+function dyText(v) {
+  const t = v != null ? fmtRatio(v) : null;
+  return t != null ? `${t}%` : "—";
+}
+function compareNumNullsLast(av, bv, dir) {
+  const aMissing = av == null || !isFinite(Number(av));
+  const bMissing = bv == null || !isFinite(Number(bv));
+  if (aMissing || bMissing) {
+    if (aMissing && bMissing) return 0;
+    return aMissing ? 1 : -1;
+  }
+  return dir * (Number(bv) - Number(av));
 }
 function peBadgeHtml(s) {
   const pe = s && s.pe != null ? fmtRatio(s.pe) : null;
@@ -1306,7 +1327,11 @@ function renderRanking() {
       const sectorStocks = (SECTORS[sector] || [])
         .filter(st => stockData[st.code] && passesRsFilter({ ...st, ...stockData[st.code] }))
         .map(st => ({ ...st, ...stockData[st.code] }))
-        .sort((a, b) => rankingExpandSort.dir * ((b[rankingExpandSort.key] || 0) - (a[rankingExpandSort.key] || 0)));
+        .sort((a, b) => {
+          const key = rankingExpandSort.key;
+          if (key === "pe" || key === "pb" || key === "dy") return compareNumNullsLast(a[key], b[key], rankingExpandSort.dir);
+          return rankingExpandSort.dir * ((b[key] || 0) - (a[key] || 0));
+        });
       const panel = document.createElement("div");
       panel.className = "expand-panel";
       if (sectorStocks.length === 0) {
@@ -1322,6 +1347,9 @@ function renderRanking() {
             <td><a href="${getTVLink(st.code, st.market)}" ${tvAttrs(st.code, st.market)} style="font-weight:700;" onclick="event.stopPropagation()">${_dEsc(st.code)}</a></td>
             <td><a href="${getTVLink(st.code, st.market)}" ${tvAttrs(st.code, st.market)} style="color:var(--text-primary);font-weight:600;" onclick="event.stopPropagation()">${_dEsc(st.name)}</a> ${dajiaBadge}${highBadges(st)}</td>
             <td class="num" style="text-align:right;">${st.price?.toFixed(2) ?? "-"}</td>
+            <td class="num" style="text-align:right;">${peText(st.pe)}</td>
+            <td class="num" style="text-align:right;">${pbText(st.pb)}</td>
+            <td class="num" style="text-align:right;">${dyText(st.dy)}</td>
             <td class="num ${pctClass(st.pct10)}" style="text-align:right;">${fmtPct(st.pct10)}</td>
             <td class="num ${pctClass(st.pct5)}" style="text-align:right;">${fmtPct(st.pct5)}</td>
             <td class="num ${pctClass(st.pct1)}" style="text-align:right;">${fmtPct(st.pct1)}</td>
@@ -1337,7 +1365,7 @@ function renderRanking() {
         panel.innerHTML = `${usLine}<div class="table-wrap"><table class="stocks-table">
           <thead><tr>
             <th style="width:44px;text-align:center;cursor:default;">自選</th><th style="cursor:default;">代號</th><th style="cursor:default;">名稱</th>
-            ${sortTh("price", "股價")}${sortTh("pct10", "10日%")}${sortTh("pct5", "5日%")}${sortTh("pct1", "今日%")}${sortTh("rs3", "RS3")}${sortTh("rs6", "RS6")}${sortTh("amount", "成交(億)")}${sortTh("per", "PER")}${sortTh("eps", "EPS")}
+            ${sortTh("price", "股價")}${sortTh("pe", "本益比")}${sortTh("pb", "PB")}${sortTh("dy", "殖利率")}${sortTh("pct10", "10日%")}${sortTh("pct5", "5日%")}${sortTh("pct1", "今日%")}${sortTh("rs3", "RS3")}${sortTh("rs6", "RS6")}${sortTh("amount", "成交(億)")}${sortTh("per", "PER")}${sortTh("eps", "EPS")}
             <th style="text-align:center;cursor:default;">品質</th><th style="width:40px;text-align:center;cursor:default;">作業</th>
           </tr></thead><tbody>${tableRows}</tbody></table></div>
           <div style="text-align:right;margin-top:8px;"><button class="btn sm" onclick="event.stopPropagation();currentSector=${_jsStr(sector)};switchTab('stocks')">查看完整明細 →</button></div>`;
@@ -1386,6 +1414,7 @@ function renderStocks() {
   rows = rows.filter(passesRsFilter);
   rows.sort((a, b) => {
     if (stockSortKey === "code" || stockSortKey === "name") return stockSortDir * String(b[stockSortKey] || "").localeCompare(String(a[stockSortKey] || ""));
+    if (stockSortKey === "pe" || stockSortKey === "pb" || stockSortKey === "dy") return compareNumNullsLast(a[stockSortKey], b[stockSortKey], stockSortDir);
     return stockSortDir * (((b[stockSortKey] ?? -999) - (a[stockSortKey] ?? -999)));
   });
 
@@ -1420,7 +1449,7 @@ function renderStocks() {
   const tbody = document.getElementById("stocksTbody");
   if (!tbody) return;
   if (!rows.length) {
-    tbody.innerHTML = `<tr><td colspan="14" class="empty-state">找不到符合條件的標的</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="17" class="empty-state">找不到符合條件的標的</td></tr>`;
     return;
   }
   tbody.innerHTML = rows.map(s => {
@@ -1434,13 +1463,16 @@ function renderStocks() {
       <td><a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:700;">${_dEsc(s.code)}</a></td>
       <td class="wrap-cell"><a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:700;color:var(--text-primary);">${_dEsc(s.name)}</a><br>${(STOCK_SECTORS_MAP[s.code] || []).map(t => `<span class="tag" onclick="goToSector(${_jsStr(t)},event)">${_dEsc(t)}</span>`).join("")}${usTags}${pwrTag}${dajiaTag}${newHighTag}${growthTag}</td>
       <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
+      <td class="num" style="text-align:right;">${peText(s.pe)}</td>
+      <td class="num" style="text-align:right;">${pbText(s.pb)}</td>
+      <td class="num" style="text-align:right;">${dyText(s.dy)}</td>
       <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
       <td class="num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
       <td class="num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
       <td class="num" style="text-align:right;" title="3個月報酬 ${s.ret3m != null ? s.ret3m + "%" : "-"}・${_dEsc(rsScopeHint())}">${rsCell(s.rs3)}</td>
       <td class="num" style="text-align:right;" title="6個月報酬 ${s.ret6m != null ? s.ret6m + "%" : "-"}">${rsCell(s.rs6)}</td>
-      <td class="num" style="text-align:right;">${s.amount?.toFixed(1) ?? "-"}</td>
-      <td class="num" style="text-align:right;color:var(--text-secondary);">${s.per != null ? s.per.toFixed(1) : "-"}</td>
+      <td class="num m-hide" style="text-align:right;">${s.amount?.toFixed(1) ?? "-"}</td>
+      <td class="num m-hide" style="text-align:right;color:var(--text-secondary);">${s.per != null ? s.per.toFixed(1) : "-"}</td>
       <td class="num" style="text-align:right;color:var(--text-secondary);">${s.eps != null ? s.eps.toFixed(2) : "-"}</td>
       <td style="text-align:center;" title="${s.yoy != null ? "月營收YoY: " + s.yoy + "%" : ""}">${s.qualityTag ?? "-"}</td>
       <td style="text-align:center;"><span class="plan-add-btn" onclick="addToDailyPlan('${_dEsc(s.code)}',${_jsStr(s.name)})" title="加入今日作業清單">＋</span></td>
@@ -1459,7 +1491,8 @@ window.handleSearch = function() {
   resDiv.innerHTML = matches.slice(0, 12).map(m => {
     const isTW = m.market !== "US" && m.market !== "JP" && m.market !== "KR";
     const marketTag = isTW ? "" : `<span class="tag tag-us" style="margin:0 0 0 6px;">${_dEsc(m.market)}</span>`;
-    const priceHtml = stockData[m.code]?.price != null ? `<span class="qs-price num">${stockData[m.code].price.toFixed(2)}</span>` : "";
+    const d = stockData[m.code];
+    const priceHtml = d?.price != null ? `<span class="qs-price num">${d.price.toFixed(2)}${isTW ? " " + peBadgeHtml(d) : ""}</span>` : (isTW ? peBadgeHtml(d || {}) : "");
     return `
       <div class="qs-item" style="margin-bottom:6px;">
         <a class="qs-main" href="${getTVLink(m.code, m.market)}" ${tvAttrs(m.code, m.market)}>
