@@ -886,8 +886,8 @@ function buildMailThreadsHtml(snapshot) {
   return `<details class="mailbox"><summary class="mailbox-head"><span class="mb-title">🔔 更新（族群題材串）</span><span class="mb-chev">▸</span><span class="mb-count">${themes.length}</span></summary>${threadRows}</details>`;
 }
 
-window._ss = { lk: "vsMarket10", ld: -1, rk: "pct1", rd: -1, tk: "pct10", td: -1, vk: "pct10", vd: -1, pk: "pct10", pd: -1, bk: "pct5", bd: -1, zk: "pct5", zd: -1, wk: "pct10", wd: -1, qk: "pct10", qd: -1, ck: "priorGain", cd: -1 };
-let stratSubTab = "longs"; // 'longs' | 'top' | 'pullback' | 'consol' | 'reversal' | 'rotation' | 'breakout' | 'quality' | 'tv'
+window._ss = { lk: "vsMarket10", ld: -1, rk: "pct1", rd: -1, tk: "pct10", td: -1, vk: "pct10", vd: -1, pk: "pct10", pd: -1, bk: "pct5", bd: -1, zk: "pct5", zd: -1, wk: "pct10", wd: -1, qk: "pct10", qd: -1, ck: "priorGain", cd: -1, mk: "pct10", md: -1 };
+let stratSubTab = "longs"; // 'longs' | 'top' | 'pullback' | 'consol' | 'addsetup' | 'reversal' | 'rotation' | 'breakout' | 'quality' | 'tv'
 window.setStratSubTab = function(t) { stratSubTab = t; renderStrategy(); };
 window.sortStrat = function(t, k) {
   if (window._ss[t + "k"] === k) window._ss[t + "d"] *= -1;
@@ -958,6 +958,7 @@ function renderStrategy() {
   const pullbacks = sortBy(uniqByCode(allSectorStocks.filter(s => passesRsFilter(s) && (s.pct10 ?? -999) >= 5 && (s.pct5 ?? 999) >= -4 && (s.pct5 ?? 999) <= 1 && (s.pct1 ?? -999) >= -0.5 && (s.volTrend ?? 99) < 1.0 && (s.amount ?? 0) >= 1)), "w").slice(0, 20);
   // 質優動能：PER ≤ 25，或高成長救援閥門（PER ≤ 45 且近 3 月／最新營收 YoY ≥ 20%）
   const qualityMomentum = sortBy(uniqByCode(allSectorStocks.filter(s => passesRsFilter(s) && (s.eps ?? 0) > 0 && s.per != null && (s.per <= 25 || (s.per <= 45 && (s.rev3moYoy ?? s.yoy ?? 0) >= 20)) && (s.pct10 ?? -999) >= 3 && (s.pct5 ?? -999) > 0 && (s.volTrend ?? 0) >= 1.0 && (s.amount ?? 0) >= 1)), "q").slice(0, 20);
+  const addSetups = sortBy(uniqByCode(allSectorStocks.filter(s => passesRsFilter(s) && passesAddSetup(s))), "m");
   // 整理突破：只看報價腳本寫入的 brk，不看品質標籤
   const consol = sortBy(uniqByCode(allSectorStocks.filter(s => s.brk && s.brk.baseHigh != null && passesRsFilter(s)).map(s => ({
     ...s,
@@ -1041,13 +1042,14 @@ function renderStrategy() {
       <th style="width:44px;text-align:center;cursor:default;">自選</th>
       ${th(tKey, "code", "代號", "left")}${th(tKey, "name", "名稱", "left")}<th style="cursor:default;">族群</th>
       ${opts.showSignal ? `<th style="text-align:right;cursor:default;">訊號</th>` : ""}
-      ${th(tKey, "price", "股價")}
+      ${th(tKey, "price", opts.priceWithPct ? "現價" : "股價")}
       ${opts.showFund ? `${th(tKey, "per", "PER")}${th(tKey, "eps", "EPS")}` : ""}
-      ${th(tKey, "pct10", "10日%")}${th(tKey, "pct5", "5日%")}${th(tKey, "pct1", "今日%")}
+      ${th(tKey, "pct10", "10日%")}${th(tKey, "pct5", "5日%")}${opts.priceWithPct ? "" : th(tKey, "pct1", "今日%")}
       ${opts.showRs ? `${th(tKey, "rs3", "RS3")}${th(tKey, "rs6", "RS6")}` : ""}
       ${opts.showBreakout ? `${th(tKey, "baseHigh", "基底高")}${th(tKey, "baseLow", "基底低")}${th(tKey, "distEma20", "距EMA20")}${th(tKey, "volRatio", "量比")}` : ""}
-      ${opts.showAmount ? th(tKey, "amount", "成交(億)") : th(tKey, "volTrend", "量能")}
-      ${!opts.showFund ? `<th style="text-align:center;cursor:default;">品質</th>` : ""}
+      ${opts.volAsMultiple ? th(tKey, "volTrend", "量能倍數") : (opts.showAmount ? th(tKey, "amount", "成交(億)") : th(tKey, "volTrend", "量能"))}
+      ${opts.showStatus ? `<th style="text-align:center;cursor:default;">狀態</th>` : ""}
+      ${!opts.showFund && !opts.hideQuality ? `<th style="text-align:center;cursor:default;">品質</th>` : ""}
       <th style="text-align:center;cursor:default;">操作</th>
     </tr></thead><tbody>
       ${rows.map(s => {
@@ -1058,15 +1060,16 @@ function renderStrategy() {
           <td><a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="color:var(--text-primary);">${_dEsc(s.name)}</a> ${highBadges(s)}</td>
           <td><span class="tag tag-muted" onclick="goToSector(${_jsStr(s.sectorLabel)},event)">${_dEsc(s.sectorLabel)}</span></td>
           ${opts.showSignal ? `<td style="text-align:right;">${sig}</td>` : ""}
-          <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
+          <td class="num" style="text-align:right;">${s.price != null && isFinite(Number(s.price)) ? Number(s.price).toFixed(2) : "—"}${opts.priceWithPct && s.pct1 != null && isFinite(Number(s.pct1)) ? ` <span class="${pctClass(s.pct1)}">(${s.pct1 >= 0 ? "+" : ""}${Number(s.pct1).toFixed(1)}%)</span>` : ""}</td>
           ${opts.showFund ? `<td class="num" style="text-align:right;color:var(--text-secondary);">${s.per?.toFixed(1) ?? "-"}</td><td class="num" style="text-align:right;color:var(--text-secondary);">${s.eps?.toFixed(2) ?? "-"}</td>` : ""}
           <td class="num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
           <td class="num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
-          <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
+          ${opts.priceWithPct ? "" : `<td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>`}
           ${opts.showRs ? `<td class="num" style="text-align:right;" title="3個月 ${s.ret3m != null ? s.ret3m + "%" : "-"}">${rsCell(s.rs3)}</td><td class="num" style="text-align:right;" title="6個月 ${s.ret6m != null ? s.ret6m + "%" : "-"}">${rsCell(s.rs6)}</td>` : ""}
           ${opts.showBreakout ? `<td class="num" style="text-align:right;" title="突破參考／進場">${s.baseHigh?.toFixed(2) ?? "-"}</td><td class="num" style="text-align:right;" title="建議停損">${s.baseLow?.toFixed(2) ?? "-"}</td><td class="num ${pctClass(s.distEma20)}" style="text-align:right;">${s.distEma20 != null ? (s.distEma20 > 0 ? "+" : "") + s.distEma20.toFixed(1) + "%" : "-"}</td><td class="num" style="text-align:right;">${s.volRatio?.toFixed(2) ?? "-"}x</td>` : ""}
-          <td class="num" style="text-align:right;">${opts.showAmount ? (s.amount?.toFixed(1) ?? "-") : volTrendBadge(s.volTrend)}</td>
-          ${!opts.showFund ? `<td style="text-align:center;" title="${stockData[s.code]?.yoy != null ? "YoY: " + stockData[s.code].yoy + "%" : ""}">${stockData[s.code]?.qualityTag ?? "-"}</td>` : ""}
+          <td class="num" style="text-align:right;">${opts.volAsMultiple ? (s.volTrend != null ? Number(s.volTrend).toFixed(2) + "x" : "—") : (opts.showAmount ? (s.amount?.toFixed(1) ?? "-") : volTrendBadge(s.volTrend))}</td>
+          ${opts.showStatus ? (() => { const adv = getActionAdvice(s, null); return `<td style="text-align:center;"><span class="advice-badge advice-${adv.cls}" title="${_dEsc(adv.reason)}">${adv.label}</span></td>`; })() : ""}
+          ${!opts.showFund && !opts.hideQuality ? `<td style="text-align:center;" title="${stockData[s.code]?.yoy != null ? "YoY: " + stockData[s.code].yoy + "%" : ""}">${stockData[s.code]?.qualityTag ?? "-"}</td>` : ""}
           <td style="text-align:center;white-space:nowrap;">
             <a class="tv-btn" href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)}>圖↗</a>
             <span class="plan-add-btn" onclick="addToDailyPlan('${_dEsc(s.code)}',${_jsStr(s.name)})" title="加入今日作業清單">＋</span>
@@ -1079,6 +1082,7 @@ function renderStrategy() {
   const subTabDefs = [
     { id: "longs", label: "🚀 推薦族群", cnt: longs.length, hint: "中位數vs大盤>+2%・5日↑・量能≥1.1x・≥3檔且半數上漲" },
     { id: "top", label: "⭐ 精選個股", cnt: Math.min(topStocks.length, 9), hint: "前3強勢族群・10日排序・5日仍正・成交≥1億" },
+    { id: "addsetup", label: "🟢 加碼條件", cnt: addSetups.length, hint: `10日≥3%・5日續強(>0)・量能≥1.0x・今日>-2%且未過熱(今日<${TECH_RULES.maxDayChangePct}%、5日<20%)｜加權低於60日均線時狀態改觀察` },
     { id: "pullback", label: "🎯 拉回承接", cnt: pullbacks.length, hint: "10日≥+5%・5日-4%~+1%・量縮<1.0x・成交≥1億" },
     { id: "consol", label: "🚀 整理突破", cnt: consol.length, hint: `前段≥+${TECH_RULES.priorGainPct}%・基底5–20日回撤≤15%且量縮・收盤突破＋量≥${TECH_RULES.breakoutVolMult}x・距EMA20≤${TECH_RULES.maxAboveEma20Pct}%・今日<${TECH_RULES.maxDayChangePct}%・收盤>EMA20>EMA60・成交≥${TECH_RULES.minTurnoverYi}億｜不看品質` },
     { id: "rotation", label: "⚡ 族群輪動", cnt: rotations.length, hint: "族群10日落後但5日轉強>+1%・量能≥1.15x" },
@@ -1104,6 +1108,17 @@ function renderStrategy() {
         </div>`;
   } else if (stratSubTab === "top") {
     subBodyHtml = renderStockSubTable(topStocks.slice(0, 9), "t", { showAmount: true });
+  } else if (stratSubTab === "addsetup") {
+    const addNote = marketRiskOff()
+      ? `<p style="font-size:12px;color:var(--text-secondary);margin:0 0 8px;">加權指數低於 60 日均線，這份清單的狀態是「觀察」，不開新倉。條件與今日建議的加碼相同。</p>`
+      : `<p style="font-size:12px;color:var(--text-secondary);margin:0 0 8px;">條件與今日建議的「加碼」相同。點名稱或代號開 TradingView。</p>`;
+    subBodyHtml = addNote + renderStockSubTable(addSetups, "m", {
+      priceWithPct: true,
+      volAsMultiple: true,
+      showStatus: true,
+      hideQuality: true,
+      emptyText: "目前沒有同時滿足 10日≥3%、5日續強、量能≥1.0x 且未過熱的個股"
+    });
   } else if (stratSubTab === "pullback") {
     subBodyHtml = renderStockSubTable(pullbacks, "w", { emptyText: "目前無「強勢股健康拉回」的個股" });
   } else if (stratSubTab === "consol") {
