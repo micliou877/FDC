@@ -24,7 +24,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=2026-12-03.4">
+  <link rel="stylesheet" href="assets/styles.css?v=2026-12-03.5">
 </head>
 <body>
 
@@ -178,6 +178,7 @@
           <option value="amount">成交金額</option>
           <option value="rs3">RS 3個月</option>
           <option value="rs6">RS 6個月</option>
+          <option value="pe">本益比</option>
         </select>
         <input type="text" id="stockSearchInput" placeholder="搜尋代號或名稱" style="min-width:150px;" oninput="stockSearchQ=this.value.trim().toUpperCase();renderStocks()">
         <label class="filter-chip" style="margin:0;">
@@ -197,13 +198,16 @@
             <th data-sort="code">代號 ↕</th>
             <th data-sort="name">公司 / 族群標籤 ↕</th>
             <th data-sort="price" style="text-align:right">收盤 ↕</th>
+            <th data-sort="pe" style="text-align:right" title="證交所／櫃買本益比，只顯示。沒有數字（虧損或 ETF）排在最後">本益比 ↕</th>
+            <th data-sort="pb" style="text-align:right" title="股價淨值比">PB ↕</th>
+            <th data-sort="dy" style="text-align:right" title="殖利率">殖利率 ↕</th>
             <th data-sort="pct1" style="text-align:right">當日% ↕</th>
             <th data-sort="pct5" style="text-align:right">5日% ↕</th>
             <th data-sort="pct10" style="text-align:right">10日% ↕</th>
             <th data-sort="rs3" style="text-align:right" title="3 個月報酬在母體裡的百分位，1–99">RS3 ↕</th>
             <th data-sort="rs6" style="text-align:right" title="6 個月報酬在母體裡的百分位，1–99">RS6 ↕</th>
-            <th data-sort="amount" style="text-align:right">金額(億) ↕</th>
-            <th data-sort="per" style="text-align:right">PER ↕</th>
+            <th class="m-hide" data-sort="amount" style="text-align:right">金額(億) ↕</th>
+            <th class="m-hide" data-sort="per" style="text-align:right" title="基本面更新後的本益比，和上面的「本益比」不是同一份資料">PER ↕</th>
             <th data-sort="eps" style="text-align:right">EPS ↕</th>
             <th style="text-align:center;cursor:default;">品質</th>
             <th style="width:42px;text-align:center;cursor:default;">作業</th>
@@ -522,7 +526,7 @@
 
     <div class="data-panel sec-anchor accent-cyan" id="sop-lists">
       <h3 style="color:var(--cyan)">🧭「今日精選」清單怎麼用</h3>
-      <p>今日精選頁除了原有的精選個股／起漲候選／TV 觀察清單，另有四套互補邏輯，各自對應不同的進場情境。共通原則：<strong>入選只是候選，仍要到 TradingView 確認 EMA20/60 買進條件才進場。</strong>加權指數低於 60 日均線時，頁首會出紅條，今日建議不再給「加碼」。現價旁的 PE 來自證交所與櫃買每日本益比，只顯示、不參與篩選；虧損或沒有數字顯示 PE —。</p>
+      <p>今日精選頁除了原有的精選個股／起漲候選／TV 觀察清單，另有四套互補邏輯，各自對應不同的進場情境。共通原則：<strong>入選只是候選，仍要到 TradingView 確認 EMA20/60 買進條件才進場。</strong>加權指數低於 60 日均線時，頁首會出紅條，今日建議不再給「加碼」。現價旁的 PE，以及明細表的本益比欄，都來自證交所與櫃買每日本益比，只顯示、不參與篩選；虧損或沒有數字顯示 PE —。</p>
       <table class="doc-table theme-cyan">
         <thead><tr><th style="width:130px">清單</th><th>篩選條件</th><th>用途與注意</th></tr></thead>
         <tbody>
@@ -681,8 +685,8 @@
 <div id="toastContainer"></div>
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">↑</button>
 
-<script src="assets/data.js?v=2026-12-03.4"></script>
-<script src="assets/core.js?v=2026-12-03.4"></script>
-<script src="assets/views.js?v=2026-12-03.4"></script>
+<script src="assets/data.js?v=2026-12-03.5"></script>
+<script src="assets/core.js?v=2026-12-03.5"></script>
+<script src="assets/views.js?v=2026-12-03.5"></script>
 </body>
 </html>
