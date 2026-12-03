@@ -2,9 +2,14 @@ name: Update US stock quotes
 
 on:
   schedule:
-    # 每個美股交易日收盤後跑一次(UTC 22:00 = 台北隔天06:00，美股收盤約UTC 20:00-21:00後留緩衝)。
-    # 只有一天一次，不像台股報價每15分鐘那種高頻排程，GitHub對低頻排程的準時性可靠得多。
+    # 美股收盤後更新。UTC 22:00 = 台北隔天 06:00。
+    # 冬令 16:30 紐約 = 21:30 UTC，夏令 16:30 紐約 = 20:30 UTC，22:00 之後兩者都已收盤；夏令收盤更早，仍然足夠。
+    # GitHub schedule 不保證準時，所以同一交易日再於 22:30、23:00、23:30 UTC（台北 06:30/07:00/07:30）試一次。
+    # 若已有一筆在最近一次週一至週五紐約 16:30 之後成功的 run，這些備援會跳過。
     - cron: "0 22 * * 1-5"
+    - cron: "30 22 * * 1-5"
+    - cron: "0 23 * * 1-5"
+    - cron: "30 23 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
@@ -15,7 +20,7 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - name: Skip redundant schedule backup if already updated recently
+      - name: Skip schedule if a post-close success already ran
         id: guard
         env:
           GH_TOKEN: ${{ github.token }}
@@ -27,7 +32,43 @@ jobs:
           fi
           python3 - <<'PY'
           import json, os, subprocess
-          from datetime import datetime, timezone, timedelta
+          from datetime import datetime, timedelta, timezone
+          from zoneinfo import ZoneInfo
+
+          NY = ZoneInfo("America/New_York")
+
+          def last_weekday_close(now):
+              """Most recent Mon-Fri 16:30 America/New_York at or before now.
+
+              16:30 covers both EST and EDT. Weekends roll back to Friday.
+              A time before today's 16:30 rolls back to the previous weekday.
+              """
+              now_ny = now.astimezone(NY)
+              day = now_ny.date()
+              for _ in range(10):
+                  if day.weekday() < 5:
+                      close = datetime(day.year, day.month, day.day, 16, 30, tzinfo=NY)
+                      if close <= now_ny:
+                          return close
+                  day -= timedelta(days=1)
+              raise RuntimeError("no weekday 16:30 found")
+
+          def post_close_success(runs, now, my_id):
+              """Success run created at or after the latest weekday 16:30 NY, else None."""
+              close = last_weekday_close(now)
+              for r in runs:
+                  if r.get("id") == my_id or r.get("conclusion") != "success":
+                      continue
+                  created = r.get("created_at") or ""
+                  try:
+                      dt = datetime.fromisoformat(created.replace("Z", "+00:00"))
+                  except Exception:
+                      continue
+                  if dt.tzinfo is None:
+                      dt = dt.replace(tzinfo=timezone.utc)
+                  if dt >= close:
+                      return r, close
+              return None, close
 
           repo = os.environ["GITHUB_REPOSITORY"]
           my_id = int(os.environ["GITHUB_RUN_ID"])
@@ -44,20 +85,16 @@ jobs:
                   f.write("skip=false\n")
               raise SystemExit(0)
 
-          cutoff = datetime.now(timezone.utc) - timedelta(hours=12)
-          for r in runs:
-              if r.get("id") == my_id or r.get("conclusion") != "success":
-                  continue
-              updated = r.get("updated_at") or ""
-              try:
-                  dt = datetime.fromisoformat(updated.replace("Z", "+00:00"))
-              except Exception:
-                  continue
-              if dt >= cutoff:
-                  print(f"US quotes already updated at {updated} (run {r['id']}); skipping backup schedule.")
-                  with open(out_path, "a", encoding="utf-8") as f:
-                      f.write("skip=true\n")
-                  raise SystemExit(0)
+          hit, close = post_close_success(runs, datetime.now(timezone.utc), my_id)
+          if hit:
+              created = hit.get("created_at")
+              print(
+                  f"US quotes already updated after {close.isoformat()} "
+                  f"(run {hit['id']} created {created}); skipping backup schedule."
+              )
+              with open(out_path, "a", encoding="utf-8") as f:
+                  f.write("skip=true\n")
+              raise SystemExit(0)
 
           with open(out_path, "a", encoding="utf-8") as f:
               f.write("skip=false\n")
