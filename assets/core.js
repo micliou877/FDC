@@ -1,5 +1,5 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-12-03.2";
+const APP_VERSION = "2026-12-03.3";
 // 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
 const TECH_RULES = {
   rsFilterMin: 80,
@@ -812,6 +812,13 @@ function breakoutStopForHolding(code, entry, holdDate) {
   }
   return rec.baseLow;
 }
+function isShortTermHot(s) {
+  return (s.pct1 != null && s.pct1 >= TECH_RULES.maxDayChangePct) || (s.pct5 != null && s.pct5 >= 20);
+}
+function passesAddSetup(s) {
+  if (!s || s.pct5 == null || s.pct10 == null || isShortTermHot(s)) return false;
+  return s.pct10 >= 3 && s.pct5 > 0 && (s.pct1 ?? 0) > -2 && (s.volTrend ?? 1) >= 1.0;
+}
 function downgradeIfRiskOff(advice) {
   if (advice.label === "加碼" && marketRiskOff()) {
     const px = Math.round(taiex.price).toLocaleString();
@@ -860,11 +867,11 @@ function getActionAdvice(s, hdRet, hdDays = null, hold = null) {
   if (holding && loadExitMode() !== "ema20" && hdRet >= TECH_RULES.partialTakePct) {
     return { label: "部分停利", cls: "profit", reason: `持有獲利達 +${hdRet.toFixed(1)}%（≥${TECH_RULES.partialTakePct}%），建議考慮分批獲利了結` };
   }
-  if ((s.pct1 != null && s.pct1 >= 7) || (s.pct5 != null && s.pct5 >= 20)) {
-    const why = s.pct1 >= 7 ? `當日已大漲 +${s.pct1.toFixed(1)}%` : `近5日已急漲 +${s.pct5.toFixed(1)}%`;
+  if (isShortTermHot(s)) {
+    const why = s.pct1 >= TECH_RULES.maxDayChangePct ? `當日已大漲 +${s.pct1.toFixed(1)}%` : `近5日已急漲 +${s.pct5.toFixed(1)}%`;
     return { label: "不追高", cls: "overheat", reason: `${why}，短線乖離過大（遵守不追高紀律，等拉回確認支撐）` };
   }
-  if (s.pct10 >= 3 && s.pct5 > 0 && (s.pct1 ?? 0) > -2 && (s.volTrend ?? 1) >= 1.0) {
+  if (passesAddSetup(s)) {
     return downgradeIfRiskOff({ label: "加碼", cls: "buy", reason: "10日趨勢強、5日動能延續、量能未萎縮且未過熱" });
   }
   if (s.pct5 < 0) {
@@ -1147,8 +1154,8 @@ function saveAdviceBacktestHistory(history) {
 function getPureAdviceLabel(s) {
   if (s.pct5 == null || s.pct10 == null) return null;
   if ((s.pct1 != null && s.pct1 <= -5) || (s.pct5 < 0 && s.pct10 < 0)) return "減碼";
-  if ((s.pct1 != null && s.pct1 >= 7) || (s.pct5 != null && s.pct5 >= 20)) return "不追高";
-  if (s.pct10 >= 3 && s.pct5 > 0 && (s.pct1 ?? 0) > -2 && (s.volTrend ?? 1) >= 1.0) return marketRiskOff() ? "觀察" : "加碼";
+  if (isShortTermHot(s)) return "不追高";
+  if (passesAddSetup(s)) return marketRiskOff() ? "觀察" : "加碼";
   return "觀察";
 }
 function saveAdviceBacktestSnapshot(date) {
