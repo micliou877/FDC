@@ -266,9 +266,11 @@ window.openWatchPopover = function(btnEl, meta) {
   _watchPopCtx = meta;
   const code = meta.code;
   const displayName = STOCK_NAMES[code] || US_STOCK_NAMES[code] || meta.name || stockMeta[code]?.name || code;
+  const q = stockData[code] || {};
   const groupKeys = Object.keys(watchlists);
   pop.innerHTML = `
     <div class="wp-title">⭐ 管理關注：${_dEsc(code)} ${_dEsc(displayName)}</div>
+    <div class="wp-pe">${peText(q.pe)}${q.pb != null ? ` · PB ${pbText(q.pb)}` : ""}${q.dy != null ? ` · 殖利率 ${dyText(q.dy)}` : ""}</div>
     ${groupKeys.map((g, idx) => {
       const checked = (watchlists[g] || []).includes(code);
       return `<label class="wp-item">
@@ -1618,7 +1620,7 @@ window.applyWlSortToCustom = function() {
 };
 
 const WL_QUALITY_RANK = { "🟢業績股": 3, "🟡普通": 2, "🔴題材股": 1, "⚫虧損": 0 };
-const WL_SORT_LABELS = { code: "代號", price: "收盤價", pct1: "當日%", pct5: "5日%", pct10: "10日%", rs3: "RS 3個月", rs6: "RS 6個月", advice: "今日建議", amount: "成交金額", vsMarket10: "10日對比大盤", quality: "品質", days: "持有天數", entry: "成本", shares: "股數", pct: "市值占比", ret: "損益%" };
+const WL_SORT_LABELS = { code: "代號", price: "收盤價", pe: "本益比", pct1: "當日%", pct5: "5日%", pct10: "10日%", rs3: "RS 3個月", rs6: "RS 6個月", advice: "今日建議", amount: "成交金額", vsMarket10: "10日對比大盤", quality: "品質", days: "持有天數", entry: "成本", shares: "股數", pct: "市值占比", ret: "損益%" };
 
 function wlAdviceRank(code) {
   const s = stockData[code] || {}, hd = (window._t4_data || []).find(h => h.code === code);
@@ -1655,6 +1657,7 @@ function getSortedWatchlistCodes() {
   if (wlSortKey === "custom") return list;
   const k = wlSortKey, d = wlSortDir;
   if (k === "code") return list.sort((a, b) => d * b.localeCompare(a));
+  if (k === "pe") return list.sort((a, b) => compareNumNullsLast(wlSortValue(a, k), wlSortValue(b, k), d));
   return list.sort((a, b) => d * ((wlSortValue(b, k) ?? -99999) - (wlSortValue(a, k) ?? -99999)));
 }
 
@@ -1775,7 +1778,7 @@ function renderWatchlist() {
   if (!tbody) return;
   const currentList = watchlists[currentWatchGroup] || [];
   if (currentList.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="21" class="empty-state">分類【${_dEsc(currentWatchGroup)}】目前是空的</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="22" class="empty-state">分類【${_dEsc(currentWatchGroup)}】目前是空的</td></tr>`;
     return;
   }
   const totalHoldingsValue = holdingsTotalValue(currentList);
@@ -1798,7 +1801,7 @@ function renderWatchlist() {
   if (wlNewHighOnly) rows = rows.filter(s => s.newHigh || s.newHighLive || s.newHigh52w);
   rows = rows.filter(passesRsFilter);
   if (rows.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="21" class="empty-state">分類【${_dEsc(currentWatchGroup)}】裡目前沒有符合篩選的標的</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="22" class="empty-state">分類【${_dEsc(currentWatchGroup)}】裡目前沒有符合篩選的標的</td></tr>`;
     return;
   }
 
@@ -1834,7 +1837,8 @@ function renderWatchlist() {
         <a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:600;color:var(--text-primary);margin-left:5px;">${_dEsc(s.name)}</a><br>
         ${(STOCK_SECTORS_MAP[s.code] || []).map(t => sectorTagHtml(t, sectorColorMap)).join("")}${wlUsTag}${wlPwrTag}${wlNewHighTag}${wlGrowthTag}
       </td>
-      <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"} ${peBadgeHtml(s)}</td>
+      <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
+      <td class="num wl-pe" style="text-align:right;" title="${_dEsc([s.pb != null ? "PB " + pbText(s.pb) : "", s.dy != null ? "殖利率 " + dyText(s.dy) : ""].filter(Boolean).join("・") || "沒有本益比")}">${peText(s.pe)}</td>
       <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
       <td class="wl-col-quote-ext num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
       <td class="wl-col-quote-ext num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
