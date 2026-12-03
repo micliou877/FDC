@@ -15,8 +15,8 @@ const SECTORS = {
   "12. 廠務工程": [{code:"2404",name:"漢唐"},{code:"6139",name:"亞翔"},{code:"6196",name:"帆宣"},{code:"6691",name:"洋基工程"},{code:"5536",name:"聖暉*"},{code:"6667",name:"信紘科"},{code:"7703",name:"銳澤"},{code:"3402",name:"漢科"},{code:"6788",name:"華景電"},{code:"2221",name:"大甲"}],
   "13. 半導體設備": [{code:"3131",name:"弘塑"},{code:"3583",name:"辛耘"},{code:"6187",name:"萬潤"},{code:"2467",name:"志聖"},{code:"5443",name:"均豪"},{code:"6640",name:"均華"},{code:"3413",name:"京鼎"},{code:"7769",name:"鴻勁"},{code:"6223",name:"旺矽"},{code:"2360",name:"致茂"},{code:"3680",name:"家登"},{code:"1560",name:"中砂"},{code:"3551",name:"世禾"},{code:"3167",name:"大量"},{code:"6739",name:"竹陞科"},{code:"4749",name:"新應材"},{code:"4772",name:"台特化"},{code:"8028",name:"昇陽半"},{code:"5285",name:"界霖"},{code:"3030",name:"德律"}],
   "14. 面板與螢幕": [{code:"2409",name:"友達"},{code:"3481",name:"群創"},{code:"6147",name:"頎邦"},{code:"2489",name:"瑞軒"},{code:"3673",name:"TPK-KY"},{code:"8069",name:"元太"},{code:"6116",name:"彩晶"},{code:"3527",name:"聚積"}],
-  "15. 資安概念股": [{code:"6690",name:"安碁資訊"},{code:"2471",name:"資通"},{code:"4953",name:"緯軟"},{code:"3558",name:"神準"},{code:"6561",name:"是方"},{code:"6245",name:"立端"}],
-  "16. AI軟體與雲端": [{code:"6214",name:"精誠"},{code:"6811",name:"宏碁資訊"},{code:"6689",name:"伊雲谷"},{code:"3029",name:"零壹"},{code:"6112",name:"邁達特"},{code:"2480",name:"敦陽科"},{code:"2453",name:"凌群"},{code:"8099",name:"大世科"},{code:"6870",name:"騰雲"}],
+  "15. 資安概念股": [{code:"6690",name:"安碁資訊"},{code:"4953",name:"緯軟"},{code:"3558",name:"神準"},{code:"6561",name:"是方"},{code:"6245",name:"立端"}],
+  "16. AI軟體與雲端": [{code:"6214",name:"精誠"},{code:"6811",name:"宏碁資訊"},{code:"6689",name:"伊雲谷"},{code:"3029",name:"零壹"},{code:"6112",name:"邁達特"},{code:"2480",name:"敦陽科"},{code:"2471",name:"資通"},{code:"2453",name:"凌群"},{code:"8099",name:"大世科"},{code:"6870",name:"騰雲"}],
   "17. 工業電腦與邊緣AI": [{code:"2395",name:"研華"},{code:"6414",name:"樺漢"},{code:"6166",name:"凌華"},{code:"8234",name:"新漢"},{code:"3088",name:"艾訊"},{code:"3005",name:"神基"},{code:"6680",name:"鑫創電子"},{code:"6206",name:"飛捷"},{code:"3479",name:"安勤"},{code:"8114",name:"振樺電"},{code:"3564",name:"其陽"},{code:"6416",name:"瑞祺電通"},{code:"8050",name:"廣積"},{code:"3022",name:"威強電"},{code:"2397",name:"友通"},{code:"3416",name:"融程電"},{code:"5258",name:"虹堡"},{code:"3594",name:"磐儀"},{code:"6570",name:"維田"},{code:"5474",name:"聰泰"},{code:"6569",name:"醫揚"}],
   "18. 軍工與低空經濟": [{code:"2634",name:"漢翔"},{code:"2645",name:"長榮航太"},{code:"2630",name:"亞航"},{code:"8033",name:"雷虎"},{code:"3718",name:"中光電投控"},{code:"7719",name:"碳基"},{code:"2429",name:"銘旺科"},{code:"6753",name:"龍德造船"},{code:"2208",name:"台船"},{code:"2644",name:"中信造船"},{code:"5222",name:"全訊"},{code:"6829",name:"千附精密"},{code:"4541",name:"晟田"},{code:"8222",name:"寶一"}],
   "19. 機器人與人形機器人": [{code:"2049",name:"上銀"},{code:"4576",name:"大銀微系統"},{code:"1597",name:"直得"},{code:"4540",name:"全球傳動"},{code:"1536",name:"和大"},{code:"1590",name:"亞德客-KY"},{code:"2233",name:"宇隆"},{code:"7750",name:"新代"},{code:"4585",name:"達明"},{code:"6188",name:"廣明"},{code:"8374",name:"羅昇"},{code:"2464",name:"盟立"},{code:"2359",name:"所羅門"}],
@@ -46,7 +46,7 @@ const SECTORS = {
     // B. 邊緣 AI 軟體/平台/應用（工業電腦硬體歸於族群 17，避免重複）
     {code:"6870",name:"騰雲"},{code:"2359",name:"所羅門"},{code:"6214",name:"精誠"},
     {code:"6811",name:"宏碁資訊"},{code:"6689",name:"伊雲谷"},{code:"2480",name:"敦陽科"},
-    {code:"2453",name:"凌群"},{code:"6112",name:"邁達特"},
+    {code:"2453",name:"凌群"},{code:"2471",name:"資通"},{code:"6112",name:"邁達特"},
     // C. 智慧家居/AIoT 網通
     {code:"3596",name:"智易"},{code:"6285",name:"啟碁"}
   ],
@@ -364,7 +364,7 @@ const SECTOR_US = {
   "12. 廠務工程":                "AECOM / JCI",
   "13. 半導體設備":              "KLAC★ / LRCX★ / KEYS★ / AMAT / ASML",
   "14. 面板與螢幕":              "日韓為主：LGD / Samsung / Sony",
-  "15. 資安概念股":              "PANW / CRWD / FTNT / ZS / OKTA",
+  "15. 資安概念股":              "PANW / CRWD / FTNT / ZS",
   "16. AI軟體與雲端":            "MSFT / GOOGL / AMZN / META / CRM / ORCL",
   "17. 工業電腦與邊緣AI":         "NVDA(Jetson) / AMBA / QCOM",
   "18. 軍工與低空經濟":           "LMT / RTX / AVAV / KTOS / PLTR",
@@ -415,13 +415,13 @@ const STOCK_US = {
   "5443":"AMAT","6640":"AMAT","3413":"AMAT","7769":"KEYS★/TER",
   "6223":"KLAC★","2360":"KEYS/TER","3680":"ASML/AMAT","1560":"AMAT",
   // 族群15 資安
-  "6690":"PANW/CRWD","2471":"OKTA","4953":"PANW","3558":"PANW/FTNT",
+  "6690":"PANW/CRWD","4953":"PANW","3558":"PANW/FTNT",
   "6561":"EQIX","6245":"PANW",
   // 族群13 半導體設備
   "5285":"AMAT/ENTG", // 界霖（半導體耗材）
   // 族群16 AI軟體雲端
   "6214":"CRM/MSFT","6811":"MSFT","6689":"AMZN/GOOGL/MSFT",
-  "3029":"MSFT/ORCL","6112":"MSFT","2480":"ORCL/MSFT","2453":"ORCL","8099":"MSFT",
+  "3029":"MSFT/ORCL","6112":"MSFT","2480":"ORCL/MSFT","2471":"ORCL/MSFT","2453":"ORCL","8099":"MSFT",
   // 族群17 工業電腦
   "2395":"NVDA(Jetson)/AMBA","6414":"NVDA/MSFT","6166":"NVDA(Isaac)",
   "8234":"NVDA(Jetson)","3088":"NVDA","3005":"GOOGL(Edge TPU)",
