@@ -81,12 +81,46 @@ def test_percentiles():
     assert against["y"] == 1
 
 
+def test_valuations_keep_previous_when_source_fails():
+    from fetch_quotes import _apply_valuations, _parse_ratio
+
+    assert _parse_ratio("") is None
+    assert _parse_ratio("23.51") == 23.51
+    assert _parse_ratio("0") is None
+    assert _parse_ratio("0", allow_zero=True) == 0
+    assert _parse_ratio("-1") is None
+
+    fresh = {
+        "2330": {"pe": 23.51, "pb": 8.56, "dy": 0.95, "src": "twse"},
+        "8299": {"pe": None, "pb": 3.28, "dy": 1.31, "src": "tpex"},
+    }
+    prev = {"2330": {"pe": 20}, "8299": {"pe": 9.0, "pb": 1.0, "dy": 2.0}, "0050": {"pe": 12}}
+
+    both_down = {"2330": {"market": "TWSE", "price": 1}, "8299": {"market": "TPEX"}, "0050": {"market": "TWSE"}}
+    _apply_valuations(both_down, fresh, prev, False, False)
+    assert both_down["2330"]["pe"] == 20 and both_down["2330"]["price"] == 1
+    assert both_down["8299"]["pe"] == 9.0
+    assert both_down["0050"]["pe"] == 12
+
+    twse_only = {"2330": {"market": "TWSE"}, "8299": {"market": "TPEX"}, "0050": {"market": "TWSE"}}
+    _apply_valuations(twse_only, fresh, prev, True, False)
+    assert twse_only["2330"]["pe"] == 23.51
+    assert twse_only["8299"]["pe"] == 9.0
+    assert twse_only["0050"]["pe"] is None
+
+    tpex_only = {"8299": {"market": "TPEX"}}
+    _apply_valuations(tpex_only, fresh, prev, False, True)
+    assert tpex_only["8299"]["pe"] is None
+    assert tpex_only["8299"]["pb"] == 3.28
+
+
 def main():
     test_accepts_clean_pattern()
     test_rejects_chase()
     test_rejects_thin_volume()
     test_rejects_no_break()
     test_percentiles()
+    test_valuations_keep_previous_when_source_fails()
     print("tech_rules tests ok")
 
 

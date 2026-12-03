@@ -8,6 +8,9 @@
 另外從 wantgoo.com 抓取台灣 VIX（臺指選擇權波動率指數），存入 vixtwn 欄位。
 TAIFEX/mis.taifex.com.tw 頁面全為 JS 動態載入，無公開 REST API，
 wantgoo.com 的 /index/vixtwn 為 server-rendered HTML，可直接用 regex 解析。
+
+本益比、股價淨值比、殖利率來自證交所與櫃買的公開 OpenAPI，寫進每檔的 pe / pb / dy。
+任一端失敗就保留 quotes.json 裡上一筆，不中斷報價更新。空字串（虧損公司）寫成 null。
 """
 import json
 import re
@@ -30,6 +33,8 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 # range=2y：同一支請求同時算出 5/10 日漲跌、60 日新高、52 週新高、EMA20/60、
 # 3 個月與 6 個月報酬，以及整理突破。每檔仍然只打一次。
 CHART_URL = "https://query1.finance.yahoo.com/v8/finance/chart/{symbol}?interval=1d&range=2y"
+TWSE_VAL_URL = "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
+TPEX_VAL_URL = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_peratio_analysis"
 
 
 def extract_codes():
@@ -335,6 +340,102 @@ def fetch_taiex(opener):
     }
 
 
+def _parse_ratio(raw, allow_zero=False):
+    """公開 API 的比率是字串。空字串、橫線、無法解析或負值都當成沒有資料。"""
+    if raw is None:
+        return None
+    text = str(raw).strip().replace(",", "")
+    if not text or text in {"-", "—", "N/A", "n/a", "null", "None", "NaN"}:
+        return None
+    try:
+        value = float(text)
+    except ValueError:
+        return None
+    if value != value or value < 0 or (value == 0 and not allow_zero):
+        return None
+    return round(value, 2)
+
+
+def _ingest_valuation_rows(rows, src, code_key, pe_key, dy_key, pb_key, fresh):
+    n = 0
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        code = str(row.get(code_key) or "").strip()
+        if not code:
+            continue
+        fresh[code] = {
+            "pe": _parse_ratio(row.get(pe_key), allow_zero=False),
+            "dy": _parse_ratio(row.get(dy_key), allow_zero=True),
+            "pb": _parse_ratio(row.get(pb_key), allow_zero=True),
+            "src": src,
+        }
+        n += 1
+    return n
+
+
+def _fetch_valuation_source(opener, url, src, code_key, pe_key, dy_key, pb_key, fresh):
+    try:
+        with opener.open(url, timeout=25) as res:
+            data = json.loads(res.read().decode("utf-8"))
+    except Exception as e:
+        print(f"valuations {src} failed: {e}", file=sys.stderr)
+        return False
+    if not isinstance(data, list) or len(data) < 100:
+        print(f"valuations {src} unexpected payload", file=sys.stderr)
+        return False
+    n = _ingest_valuation_rows(data, src, code_key, pe_key, dy_key, pb_key, fresh)
+    print(f"valuations {src}: {n} rows")
+    return n >= 100
+
+
+def fetch_valuations(opener):
+    """回傳 (code -> {pe, pb, dy, src}, twse_ok, tpex_ok)。失敗的那一端不會清掉舊值。"""
+    fresh = {}
+    twse_ok = _fetch_valuation_source(
+        opener, TWSE_VAL_URL, "twse", "Code", "PEratio", "DividendYield", "PBratio", fresh
+    )
+    tpex_ok = _fetch_valuation_source(
+        opener, TPEX_VAL_URL, "tpex", "SecuritiesCompanyCode", "PriceEarningRatio", "YieldRatio", "PriceBookRatio", fresh
+    )
+    return fresh, twse_ok, tpex_ok
+
+
+def _apply_valuations(quotes, fresh, prev, twse_ok, tpex_ok):
+    """成功的交易所用新值（含 null）；失敗的交易所沿用 prev。"""
+    for code, q in quotes.items():
+        market = q.get("market")
+        if market == "TPEX":
+            src, ok = "tpex", tpex_ok
+        elif market == "TWSE":
+            src, ok = "twse", twse_ok
+        else:
+            src, ok = None, twse_ok or tpex_ok
+        got = fresh.get(code) if isinstance(fresh, dict) else None
+        if ok and got and (src is None or got.get("src") == src):
+            q["pe"], q["pb"], q["dy"] = got.get("pe"), got.get("pb"), got.get("dy")
+        elif ok:
+            q["pe"] = q["pb"] = q["dy"] = None
+        else:
+            old = prev.get(code) if isinstance(prev, dict) else None
+            old = old if isinstance(old, dict) else {}
+            q["pe"] = old.get("pe")
+            q["pb"] = old.get("pb")
+            q["dy"] = old.get("dy")
+    return quotes
+
+
+def _load_prev_quotes():
+    if not OUTPUT.exists():
+        return {}
+    try:
+        data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    quotes = data.get("quotes") if isinstance(data, dict) else None
+    return quotes if isinstance(quotes, dict) else {}
+
+
 def _load_market_rs():
     if not MARKET_RS.exists():
         return None
@@ -403,6 +504,12 @@ def main():
     rs_scope, rs_asof, rs_count = _attach_rs(quotes)
     brk_n = sum(1 for q in quotes.values() if q.get("brk"))
     print(f"RS scope={rs_scope} n={rs_count} asOf={rs_asof} breakouts={brk_n}")
+
+    prev_quotes = _load_prev_quotes()
+    fresh_vals, twse_ok, tpex_ok = fetch_valuations(opener)
+    _apply_valuations(quotes, fresh_vals, prev_quotes, twse_ok, tpex_ok)
+    with_pe = sum(1 for q in quotes.values() if isinstance(q.get("pe"), (int, float)))
+    print(f"PE: twse_ok={twse_ok} tpex_ok={tpex_ok} with_pe={with_pe}/{len(quotes)}")
 
     tz8 = timezone(timedelta(hours=8))
     output = {

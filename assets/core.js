@@ -1,5 +1,5 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-12-03.3";
+const APP_VERSION = "2026-12-03.4";
 // 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
 const TECH_RULES = {
   rsFilterMin: 80,
@@ -1386,6 +1386,7 @@ function computeGain10Snapshot(persist = false) {
     .map(([code, d]) => ({
       code, name: STOCK_NAMES[code] || stockMeta[code]?.name || code,
       price: d.price, pct10: d.pct10, pct5: d.pct5, pct1: d.pct1, market: d.market,
+      pe: d.pe ?? null, pb: d.pb ?? null, dy: d.dy ?? null,
       close5Ref: d.close5Ref, close10Ref: d.close10Ref, newHigh: d.newHigh, newHighDays: d.newHighDays, newHigh52w: d.newHigh52w,
       newHighLive: d.newHighLive, growthTag: d.growthTag, grossMargin: d.grossMargin, opMargin: d.opMargin,
       nonOpRatio: d.nonOpRatio, rev3moYoy: d.rev3moYoy, eps: d.eps
@@ -1588,7 +1589,10 @@ async function fetchLiveQuotes() {
         rs6: q.rs6 ?? prev.rs6 ?? null,
         high52w: q.high52w ?? prev.high52w ?? null,
         newHigh52w: q.newHigh52w != null ? Boolean(q.newHigh52w) : (prev.newHigh52w || false),
-        brk: q.brk !== undefined ? q.brk : (prev.brk || null)
+        brk: q.brk !== undefined ? q.brk : (prev.brk || null),
+        pe: q.pe !== undefined ? q.pe : (prev.pe ?? null),
+        pb: q.pb !== undefined ? q.pb : (prev.pb ?? null),
+        dy: q.dy !== undefined ? q.dy : (prev.dy ?? null)
       };
       if (q.brk) noteBreakoutLevel(code, q.brk, q.asOfDate);
     });

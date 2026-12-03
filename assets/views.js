@@ -759,15 +759,31 @@ function tvAttrs(code, market) {
   return open + "rel=\"noopener\"" + title;
 }
 
+function fmtRatio(n) {
+  const v = Number(n);
+  if (!isFinite(v)) return null;
+  return v.toFixed(2).replace(/\.?0+$/, "");
+}
+function peBadgeHtml(s) {
+  const pe = s && s.pe != null ? fmtRatio(s.pe) : null;
+  const bits = [];
+  const pb = s && s.pb != null ? fmtRatio(s.pb) : null;
+  const dy = s && s.dy != null ? fmtRatio(s.dy) : null;
+  if (pb != null) bits.push(`股價淨值比 ${pb}`);
+  if (dy != null) bits.push(`殖利率 ${dy}%`);
+  const tip = bits.length ? bits.join("・") : "證交所／櫃買本益比。虧損或沒有資料顯示 —";
+  return `<span class="pe-tag" title="${_dEsc(tip)}">${pe != null ? `PE ${pe}` : "PE —"}</span>`;
+}
 function mailInboxPriceHtml(s) {
   const price = s && typeof s.price === "number" && isFinite(s.price) ? s.price : null;
+  const pe = peBadgeHtml(s);
   if (price == null) {
-    return `<span class="mail-price" title="quotes.json 沒有這檔最新收盤價"><span class="mail-px-lbl">現價</span> <span class="flat-text">—</span></span>`;
+    return `<span class="mail-price" title="quotes.json 沒有這檔最新收盤價"><span class="mail-px-lbl">現價</span> <span class="flat-text">—</span> ${pe}</span>`;
   }
   const pct = s.pct1;
   const hasPct = typeof pct === "number" && isFinite(pct);
   const pctHtml = hasPct ? ` <span class="${pctClass(pct)}">(${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)</span>` : "";
-  return `<span class="mail-price" title="最新收盤價，與持股、整理突破同一份 quotes.json 的 price"><span class="mail-px-lbl">現價</span> ${price.toFixed(2)}${pctHtml}</span>`;
+  return `<span class="mail-price" title="最新收盤價，與持股、整理突破同一份 quotes.json 的 price"><span class="mail-px-lbl">現價</span> ${price.toFixed(2)}${pctHtml} ${pe}</span>`;
 }
 
 function buildMailInboxHtml(snapshot) {
@@ -1060,7 +1076,7 @@ function renderStrategy() {
           <td><a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="color:var(--text-primary);">${_dEsc(s.name)}</a> ${highBadges(s)}</td>
           <td><span class="tag tag-muted" onclick="goToSector(${_jsStr(s.sectorLabel)},event)">${_dEsc(s.sectorLabel)}</span></td>
           ${opts.showSignal ? `<td style="text-align:right;">${sig}</td>` : ""}
-          <td class="num" style="text-align:right;">${s.price != null && isFinite(Number(s.price)) ? Number(s.price).toFixed(2) : "—"}${opts.priceWithPct && s.pct1 != null && isFinite(Number(s.pct1)) ? ` <span class="${pctClass(s.pct1)}">(${s.pct1 >= 0 ? "+" : ""}${Number(s.pct1).toFixed(1)}%)</span>` : ""}</td>
+          <td class="num" style="text-align:right;">${s.price != null && isFinite(Number(s.price)) ? Number(s.price).toFixed(2) : "—"}${opts.priceWithPct && s.pct1 != null && isFinite(Number(s.pct1)) ? ` <span class="${pctClass(s.pct1)}">(${s.pct1 >= 0 ? "+" : ""}${Number(s.pct1).toFixed(1)}%)</span>` : ""} ${peBadgeHtml(s)}</td>
           ${opts.showFund ? `<td class="num" style="text-align:right;color:var(--text-secondary);">${s.per?.toFixed(1) ?? "-"}</td><td class="num" style="text-align:right;color:var(--text-secondary);">${s.eps?.toFixed(2) ?? "-"}</td>` : ""}
           <td class="num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
           <td class="num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
@@ -1785,7 +1801,7 @@ function renderWatchlist() {
         <a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:600;color:var(--text-primary);margin-left:5px;">${_dEsc(s.name)}</a><br>
         ${(STOCK_SECTORS_MAP[s.code] || []).map(t => sectorTagHtml(t, sectorColorMap)).join("")}${wlUsTag}${wlPwrTag}${wlNewHighTag}${wlGrowthTag}
       </td>
-      <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
+      <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"} ${peBadgeHtml(s)}</td>
       <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
       <td class="wl-col-quote-ext num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
       <td class="wl-col-quote-ext num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
