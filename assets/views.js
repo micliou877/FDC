@@ -2052,6 +2052,13 @@ function matchTwSectorForUs(usSector) {
   return Object.keys(SECTORS).find(k => k.includes(clean.slice(0, 3))) || null;
 }
 
+function usPeCell(s) {
+  if (s.quality === "⚫虧損" || s.quality === "🚀高成長(未獲利)") {
+    return `<span style="font-size:11px;color:var(--text-muted);">虧損</span>`;
+  }
+  if (s.per == null || !isFinite(Number(s.per))) return "-";
+  return peText(s.per);
+}
 function computeUsRanking() {
   if (!usStocksData || !usStocksData.stocks) return { ranked: [] };
   const p = US_SCORE_PARAMS;
@@ -2101,17 +2108,18 @@ function renderUsRanking() {
   const k = usRankSortKey, d = usRankSortDir;
   const sorted = [...ranked].sort((a, b) => {
     if (k === "code" || k === "name") return d === 1 ? String(b[k] || "").localeCompare(String(a[k] || "")) : String(a[k] || "").localeCompare(String(b[k] || ""));
+    if (k === "per") return compareNumNullsLast(a.per, b.per, d);
     return d === 1 ? (b[k] ?? -Infinity) - (a[k] ?? -Infinity) : (a[k] ?? -Infinity) - (b[k] ?? -Infinity);
   });
   const th = (key, label, align = "right") => `<th class="${usRankSortKey === key ? "sort-active" : ""}" onclick="sortUsRanking('${key}')" style="text-align:${align};">${label}${usRankSortKey === key ? (usRankSortDir === 1 ? " ▼" : " ▲") : ""}</th>`;
   el.innerHTML = `
     <div class="data-panel">
       <h3 style="margin-bottom:4px;">📊 美股漲幅排行＋評分</h3>
-      <p style="font-size:11.5px;margin-bottom:8px;">名次分(位階+MA)＋加速度分，點擊欄位標題切換排序。</p>
+      <p style="font-size:11.5px;margin-bottom:8px;">名次分(位階+MA)＋加速度分，點擊欄位標題切換排序。本益比＝Yahoo 近四季(trailing)。</p>
       <div class="table-wrap"><table class="stocks-table">
         <thead><tr>
           ${th("rank", "排名", "left")}${th("code", "代號", "left")}${th("name", "名稱", "left")}
-          ${th("price", "收盤")}${th("pct1", "今日%")}${th("pct5", "5日%")}${th("pct10", "10日%")}
+          ${th("price", "收盤")}${th("per", "本益比")}${th("pct1", "今日%")}${th("pct5", "5日%")}${th("pct10", "10日%")}
           ${th("rankMa", "名次(MA)")}${th("accelScore", "加速度")}${th("total", "總分")}
           <th style="text-align:center;cursor:default;">自選</th>
         </tr></thead>
@@ -2120,6 +2128,7 @@ function renderUsRanking() {
           <td style="font-weight:700;">${s.held ? "⭐" : ""}<a href="${getTVLink(s.code, "US")}" ${tvAttrs(s.code, "US")}>${_dEsc(s.code)}</a></td>
           <td><a href="${getTVLink(s.code, "US")}" ${tvAttrs(s.code, "US")} style="color:var(--text-primary);">${_dEsc(s.name)}</a></td>
           <td class="num" style="text-align:right;">${s.price ?? "-"}</td>
+          <td class="num" style="text-align:right;">${usPeCell(s)}</td>
           <td class="num ${pctClass(s.pct1)}" style="text-align:right;">${fmtPct(s.pct1)}</td>
           <td class="num ${pctClass(s.pct5)}" style="text-align:right;">${fmtPct(s.pct5)}</td>
           <td class="num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
