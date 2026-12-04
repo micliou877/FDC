@@ -158,7 +158,7 @@ const GLOBAL_LIST = {
     {code:"AAPL",  ex:"NASDAQ", name:"Apple 蘋果 (手機/邊緣AI)"},
     {code:"AMZN",  ex:"NASDAQ", name:"Amazon 亞馬遜 (雲端/電商)"},
     {code:"LMT",   ex:"NYSE",   name:"Lockheed Martin (軍工)"},
-    {code:"IFX",   ex:"XETRA",  name:"Infineon 英飛凌 (功率半導體龍頭/NVIDIA 800V合作)"},
+    {code:"IFX",   ex:"XETR",   name:"Infineon 英飛凌 (功率半導體龍頭/NVIDIA 800V合作)"},
     {code:"STM",   ex:"NYSE",   name:"STMicroelectronics ST微電子 (SiC IDM)"},
     {code:"ON",    ex:"NASDAQ", name:"ON Semiconductor 安森美 (車用功率)"},
     {code:"MPWR",  ex:"NASDAQ", name:"Monolithic Power Systems (AI電源IC)"},
@@ -197,6 +197,41 @@ const GLOBAL_LIST = {
   ],
   "JP": [{code:"6857",name:"Advantest (AI測試機)"},{code:"8035",name:"Tokyo Electron (半導體設備)"},{code:"6981",name:"Murata 村田 (被動元件)"},{code:"6146",name:"Disco (晶圓切割)"},{code:"6594",name:"Nidec (馬達/機器人)"}],
   "KR": [{code:"005930",name:"Samsung 三星 (記憶體/代工)"},{code:"000660",name:"SK Hynix (HBM龍頭)"}]
+};
+
+// 美股代號 → TradingView 交易所。由 TradingView symbol search 對過（2026-12-04）。
+// 只收「代號完全相同」的美國上市/ETF/ADR；沒有對上的不要猜 NASDAQ。
+// NMS/NGM/NCM→NASDAQ、NYQ→NYSE、ASE/Arca ETF→AMEX、PNK→OTC。IFX 在 Xetra，前綴是 XETR。
+const US_EXCHANGE = {
+  // NASDAQ
+  "AAPL":"NASDAQ","ADI":"NASDAQ","AMAT":"NASDAQ","AMBA":"NASDAQ","AMD":"NASDAQ","AMKR":"NASDAQ",
+  "AMZN":"NASDAQ","ARM":"NASDAQ","ASML":"NASDAQ","ASTS":"NASDAQ","AVAV":"NASDAQ","AVGO":"NASDAQ",
+  "AVT":"NASDAQ","BIDU":"NASDAQ","BILI":"NASDAQ","BLDP":"NASDAQ","CEG":"NASDAQ","COST":"NASDAQ",
+  "CRWD":"NASDAQ","DDOG":"NASDAQ","EH":"NASDAQ","ENTG":"NASDAQ","EQIX":"NASDAQ","FLEX":"NASDAQ",
+  "FSLR":"NASDAQ","FTNT":"NASDAQ","FUTU":"NASDAQ","GOOGL":"NASDAQ","GRAB":"NASDAQ","INTC":"NASDAQ",
+  "ISRG":"NASDAQ","JD":"NASDAQ","KLAC":"NASDAQ","KTOS":"NASDAQ","LI":"NASDAQ","LITE":"NASDAQ",
+  "LRCX":"NASDAQ","LUNR":"NASDAQ","MBLY":"NASDAQ","MCHP":"NASDAQ","MELI":"NASDAQ","META":"NASDAQ",
+  "MPWR":"NASDAQ","MRVL":"NASDAQ","MSFT":"NASDAQ","MU":"NASDAQ","NFLX":"NASDAQ","NTES":"NASDAQ",
+  "NVDA":"NASDAQ","NVTS":"NASDAQ","NXPI":"NASDAQ","ON":"NASDAQ","PANW":"NASDAQ","PDD":"NASDAQ",
+  "PLTR":"NASDAQ","PLUG":"NASDAQ","POWI":"NASDAQ","QCOM":"NASDAQ","QQQ":"NASDAQ","RKLB":"NASDAQ",
+  "SBUX":"NASDAQ","SMCI":"NASDAQ","SMH":"NASDAQ","SNDK":"NASDAQ","SOXX":"NASDAQ","SPCX":"NASDAQ",
+  "TER":"NASDAQ","TIGR":"NASDAQ","TSLA":"NASDAQ","TXN":"NASDAQ","WDC":"NASDAQ","WMT":"NASDAQ",
+  "ZS":"NASDAQ",
+  // NYSE
+  "ACHR":"NYSE","ANET":"NYSE","ARW":"NYSE","BA":"NYSE","BABA":"NYSE","BE":"NYSE",
+  "CIEN":"NYSE","COHR":"NYSE","CRM":"NYSE","DELL":"NYSE","ETN":"NYSE","GD":"NYSE",
+  "GEV":"NYSE","GLW":"NYSE","HPE":"NYSE","HPQ":"NYSE","IONQ":"NYSE","JBL":"NYSE",
+  "JCI":"NYSE","JOBY":"NYSE","JPM":"NYSE","KEYS":"NYSE","LMT":"NYSE","NET":"NYSE",
+  "NIO":"NYSE","NKE":"NYSE","NOW":"NYSE","ORCL":"NYSE","PL":"NYSE","PWR":"NYSE",
+  "RDW":"NYSE","RTX":"NYSE","SE":"NYSE","SNOW":"NYSE","SONY":"NYSE","STM":"NYSE",
+  "TSM":"NYSE","V":"NYSE","VRT":"NYSE","VSH":"NYSE","VST":"NYSE","WOLF":"NYSE",
+  "XPEV":"NYSE",
+  // AMEX
+  "SPY":"AMEX",
+  // OTC
+  "LILMF":"OTC",
+  // XETR
+  "IFX":"XETR"
 };
 
 // 上櫃 (TPEX) 股票代碼對照表，用於無 FinMind 資料時產生正確連結
