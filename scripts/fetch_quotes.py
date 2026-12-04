@@ -27,6 +27,7 @@ from tech_rules import enrich_last, evaluate_breakout, percentile_against, perce
 DATA_JS = ROOT / "assets" / "data.js"
 INDEX_HTML = ROOT / "index.html"
 OUTPUT = ROOT / "quotes.json"
+BREAKOUT_LOG = ROOT / "breakout_log.json"
 MARKET_RS = ROOT / "market_rs.json"
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
@@ -475,6 +476,59 @@ def _attach_rs(quotes):
     return scope, as_of, count
 
 
+def merge_breakout_log(existing, quotes, now_tpe):
+    """把目前 quotes 裡 brk.baseHigh 有值的台股代號追加進紀錄。
+
+    前端「整理突破」只看這個欄位，不另外重算。已有的代號保留第一次的 since，
+    不符合的也不刪。回傳 (新文件, 這次新加入的代號)。
+    """
+    stocks = {}
+    if isinstance(existing, dict):
+        raw = existing.get("stocks") or {}
+        if isinstance(raw, dict):
+            for code, rec in raw.items():
+                if not isinstance(code, str) or not code.isdigit():
+                    continue
+                since = rec.get("since") if isinstance(rec, dict) else None
+                if since:
+                    stocks[code] = {"since": str(since)}
+    stamp = now_tpe.strftime("%Y-%m-%d %H:%M")
+    added = []
+    for code, quote in quotes.items():
+        if not str(code).isdigit():
+            continue
+        brk = quote.get("brk") if isinstance(quote, dict) else None
+        if not isinstance(brk, dict) or brk.get("baseHigh") is None:
+            continue
+        if code in stocks:
+            continue
+        stocks[code] = {"since": stamp}
+        added.append(code)
+    kept_updated = existing.get("updated") if isinstance(existing, dict) else None
+    doc = {
+        "updated": stamp if added or not kept_updated else kept_updated,
+        "stocks": dict(sorted(stocks.items())),
+    }
+    return doc, added
+
+
+def update_breakout_log(quotes, now_tpe=None):
+    """有新代號才覆寫檔案，避免每次報價都產生一次無變化的 commit。"""
+    now_tpe = now_tpe or datetime.now(timezone(timedelta(hours=8)))
+    existing = {}
+    if BREAKOUT_LOG.exists():
+        try:
+            existing = json.loads(BREAKOUT_LOG.read_text(encoding="utf-8"))
+        except Exception as e:
+            print(f"breakout_log 讀取失敗，改以空紀錄繼續：{e}", file=sys.stderr)
+            existing = {}
+    doc, added = merge_breakout_log(existing, quotes, now_tpe)
+    if added or not BREAKOUT_LOG.exists():
+        BREAKOUT_LOG.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"breakout_log: +{len(added)} total={len(doc['stocks'])}" + (f" new={','.join(added)}" if added else ""))
+    return added
+
+
 def main():
     codes = extract_codes()
     if not codes:
@@ -523,6 +577,7 @@ def main():
     }
     OUTPUT.write_text(json.dumps(output, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {len(quotes)} quotes to {OUTPUT}")
+    update_breakout_log(quotes, datetime.now(tz8))
 
 
 if __name__ == "__main__":

@@ -294,6 +294,7 @@ window.openWatchPopover = function(btnEl, meta) {
 const BREAKOUT_WATCH_GROUP = "整理突破";
 const BRK_SEEN_KEY = "fdc_brk_seen_v1";
 const BRK_AUTO_KEY = "fdc_brk_auto_added_v1";
+const BRK_LOG_APPLIED_KEY = "fdc_brk_log_applied_v1";
 
 function currentBreakoutCodes() {
   return Object.keys(stockData).filter(code => {
@@ -334,6 +335,48 @@ function syncBreakoutWatchlist() {
   if (added.length) {
     watchlistsTs = Date.now();
     try { localStorage.setItem(BRK_AUTO_KEY, JSON.stringify(stamps)); } catch (e) {}
+    saveData();
+    markTabsDirty();
+  }
+  if (!added.length && !kept.length) return;
+  const brief = codes => codes.length > 8 ? `${codes.slice(0, 8).join("、")} 等 ${codes.length} 檔` : codes.join("、");
+  const parts = [];
+  if (added.length) parts.push(`已加入 ${added.length} 檔到關注・整理突破（${brief(added)}）`);
+  if (kept.length) parts.push(`${brief(kept)} 已在其他關注分類，沒有移動`);
+  showToast(parts.join("；"), added.length ? "success" : "info", 4500);
+}
+
+function mergeBreakoutLog(log) {
+  const stocks = log && log.stocks;
+  if (!stocks || typeof stocks !== "object") return;
+  let applied = {};
+  try { applied = JSON.parse(localStorage.getItem(BRK_LOG_APPLIED_KEY) || "{}") || {}; } catch (e) { applied = {}; }
+  let stamps = {};
+  try { stamps = JSON.parse(localStorage.getItem(BRK_AUTO_KEY) || "{}") || {}; } catch (e) { stamps = {}; }
+  const added = [];
+  const kept = [];
+  let watchChanged = false;
+  Object.keys(stocks).sort().forEach(code => {
+    if (!/^\d+$/.test(code)) return;
+    const since = stocks[code] && stocks[code].since;
+    if (!since || applied[code] === since) return;
+    const groups = getWatchGroupsOf(code);
+    applied[code] = since;
+    if (groups.includes(BREAKOUT_WATCH_GROUP)) {
+      if (!stamps[code]) stamps[code] = since;
+      return;
+    }
+    if (groups.length) { kept.push(code); return; }
+    if (!Array.isArray(watchlists[BREAKOUT_WATCH_GROUP])) watchlists[BREAKOUT_WATCH_GROUP] = [];
+    watchlists[BREAKOUT_WATCH_GROUP].push(code);
+    if (!stamps[code]) stamps[code] = since;
+    added.push(code);
+    watchChanged = true;
+  });
+  try { localStorage.setItem(BRK_LOG_APPLIED_KEY, JSON.stringify(applied)); } catch (e) {}
+  try { localStorage.setItem(BRK_AUTO_KEY, JSON.stringify(stamps)); } catch (e) {}
+  if (watchChanged) {
+    watchlistsTs = Date.now();
     saveData();
     markTabsDirty();
   }
