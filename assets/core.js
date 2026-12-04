@@ -1,5 +1,5 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-12-04.3";
+const APP_VERSION = "2026-12-04.4";
 // 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
 const TECH_RULES = {
   rsFilterMin: 80,
@@ -1541,6 +1541,21 @@ async function fetchFinMindData() {
   setTimeout(() => { progContainer.style.display = "none"; statusEl.textContent = ""; }, 5000);
 }
 
+async function fetchBreakoutLog() {
+  const urls = [];
+  if (location.hostname === "localhost" || location.hostname === "127.0.0.1") urls.push(`breakout_log.json?t=${Date.now()}`);
+  urls.push(`https://raw.githubusercontent.com/micliou877/FDC/main/breakout_log.json?t=${Date.now()}`);
+  for (const url of urls) {
+    try {
+      const res = await fetch(url);
+      if (!res.ok) continue;
+      const parsed = await res.json();
+      if (parsed && parsed.stocks) return parsed;
+    } catch (e) {}
+  }
+  return null;
+}
+
 async function fetchLiveQuotes() {
   try {
     const urls = [];
@@ -1604,6 +1619,8 @@ async function fetchLiveQuotes() {
     if (json.taiex) taiex = json.taiex;
     liveQuoteTime = json.updated;
     if (typeof syncBreakoutWatchlist === "function") syncBreakoutWatchlist();
+    const breakoutLog = await fetchBreakoutLog();
+    if (breakoutLog && typeof mergeBreakoutLog === "function") mergeBreakoutLog(breakoutLog);
     updateUI(true);
   } catch (e) { console.error("即時報價更新失敗", e); }
 }
