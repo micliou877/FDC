@@ -114,6 +114,85 @@ def test_valuations_keep_previous_when_source_fails():
     assert tpex_only["8299"]["pb"] == 3.28
 
 
+def test_market_scan_breakout_and_guard():
+    from datetime import datetime, timezone, timedelta
+    import scan_market as sm
+
+    snap = {
+        "2330": {"name": "台積電", "market": "TWSE", "close": 100, "volume": 2_000_000, "pct1": 1.2, "asOfDate": "2026-12-03"},
+        "2303": {"name": "聯電", "market": "TWSE", "close": 50, "volume": 3_000_000, "pct1": 3.0, "asOfDate": "2026-12-03"},
+        "2454": {"name": "聯發科", "market": "TWSE", "close": 80, "volume": 2_000_000, "pct1": 7.0, "asOfDate": "2026-12-03"},
+        "2317": {"name": "鴻海", "market": "TWSE", "close": 10, "volume": 1000, "pct1": 1.0, "asOfDate": "2026-12-03"},
+        "3037": {"name": "欣興", "market": "TWSE", "close": 40, "volume": 4_000_000, "pct1": 2.0, "asOfDate": "2026-12-03"},
+        "6669": {"name": "緯穎", "market": "TWSE", "close": 40, "volume": 4_000_000, "pct1": 2.0, "asOfDate": "2026-12-03"},
+        "3711": {"name": "日月光投控", "market": "TWSE", "close": 40, "volume": 4_000_000, "pct1": None, "asOfDate": "2026-12-03"},
+        "2408": {"name": "南亞科", "market": "TWSE", "close": 40, "volume": 4_000_000, "pct1": 6.9, "asOfDate": "2026-12-03"},
+    }
+    assert sm.select_breakout_candidates(snap, {"2330"}) == ["2303", "3037", "6669", "2408"]
+
+    good = build_pattern()
+    good[-1]["d"] = "2026-12-03"
+    chase = build_pattern()
+    chase[-1] = bar(chase[-2]["c"] * 1.09, 3_200_000)
+    chase[-1]["d"] = "2026-12-03"
+
+    def fetch(code, _today):
+        if code == "2303":
+            raise RuntimeError("yahoo down")
+        if code == "3037":
+            return None
+        if code == "2408":
+            return chase
+        if code == "6669":
+            return good
+        raise AssertionError(code)
+
+    found = sm.collect_breakout_movers(["2303", "3037", "6669", "2408"], snap, fetch)
+    assert [m["code"] for m in found] == ["6669"]
+    assert found[0]["signals"] == ["整理突破"]
+    assert found[0]["name"] == "緯穎"
+
+    movers = [
+        {"code": "6190", "name": "萬泰科", "signals": ["大漲/接近漲停"], "pct1": 10},
+        {"code": "6669", "name": "緯穎", "signals": ["創35日新高"], "pct1": 2},
+    ]
+    sm.merge_breakout_movers(movers, found)
+    assert movers[0]["signals"] == ["大漲/接近漲停"]
+    assert movers[1]["signals"] == ["創35日新高", "整理突破"]
+    sm.merge_breakout_movers(movers, found)
+    assert movers[1]["signals"].count("整理突破") == 1
+    assert len(movers) == 2
+
+    fresh = sm.collect_breakout_movers(["2409"], {
+        "2409": {"name": "新股", "market": "TPEX", "close": 20, "volume": 6_000_000, "pct1": 1, "asOfDate": "2026-12-03"},
+    }, lambda code, today: good)
+    sm.merge_breakout_movers(movers, fresh)
+    assert [m["code"] for m in movers] == ["6190", "6669", "2409"]
+    assert movers[2]["signals"] == ["整理突破"]
+
+    stale = [dict(item) for item in good]
+    stale[-1]["d"] = "2026-12-02"
+    assert sm.collect_breakout_movers(["6669"], snap, lambda code, today: stale) == []
+
+    tz = timezone(timedelta(hours=8))
+    afternoon = datetime(2026, 12, 4, 14, 45, tzinfo=tz)
+    morning = datetime(2026, 12, 4, 10, 30, tzinfo=tz)
+    late = datetime(2026, 12, 4, 17, 30, tzinfo=tz)
+    mismatch = {"twseDate": "2026-12-04", "tpexDate": "2026-12-03", "date": "TWSE 2026-12-04／TPEX 2026-12-03"}
+    aligned = {"twseDate": "2026-12-04", "tpexDate": "2026-12-04", "date": "2026-12-04"}
+    prev = {"date": "2026-12-03"}
+    assert sm.scan_covers_latest_session(mismatch, afternoon) is False
+    assert sm.scan_covers_latest_session(aligned, afternoon) is True
+    assert sm.scan_covers_latest_session(prev, morning) is True
+    assert sm.scan_covers_latest_session(prev, afternoon) is False
+    assert sm.should_skip_scheduled_scan("workflow_dispatch", aligned, afternoon, 5) is False
+    assert sm.should_skip_scheduled_scan("schedule", aligned, afternoon, 0) is True
+    assert sm.should_skip_scheduled_scan("schedule", mismatch, afternoon, 1) is True
+    assert sm.should_skip_scheduled_scan("schedule", mismatch, datetime(2026, 12, 4, 14, 0, tzinfo=tz), 0) is False
+    assert sm.should_skip_scheduled_scan("schedule", mismatch, late, 3) is False
+    assert sm.should_skip_scheduled_scan("schedule", aligned, late, 3) is True
+
+
 def main():
     test_accepts_clean_pattern()
     test_rejects_chase()
@@ -121,6 +200,7 @@ def main():
     test_rejects_no_break()
     test_percentiles()
     test_valuations_keep_previous_when_source_fails()
+    test_market_scan_breakout_and_guard()
     print("tech_rules tests ok")
 
 
