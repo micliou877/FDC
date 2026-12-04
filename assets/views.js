@@ -291,6 +291,60 @@ window.openWatchPopover = function(btnEl, meta) {
   pop.style.top = top + "px";
 };
 
+const BREAKOUT_WATCH_GROUP = "整理突破";
+const BRK_SEEN_KEY = "fdc_brk_seen_v1";
+const BRK_AUTO_KEY = "fdc_brk_auto_added_v1";
+
+function currentBreakoutCodes() {
+  return Object.keys(stockData).filter(code => {
+    const brk = stockData[code]?.brk;
+    return brk && brk.baseHigh != null;
+  }).sort();
+}
+function breakoutAutoAddedAt(code) {
+  try {
+    const all = JSON.parse(localStorage.getItem(BRK_AUTO_KEY) || "{}");
+    return all && all[code] ? String(all[code]) : "";
+  } catch (e) { return ""; }
+}
+function syncBreakoutWatchlist() {
+  const current = currentBreakoutCodes();
+  let seen = null;
+  try { seen = JSON.parse(localStorage.getItem(BRK_SEEN_KEY) || "null"); } catch (e) { seen = null; }
+  const prev = new Set(Array.isArray(seen) ? seen : []);
+  const entered = Array.isArray(seen) ? current.filter(code => !prev.has(code)) : current;
+  try { localStorage.setItem(BRK_SEEN_KEY, JSON.stringify(current)); } catch (e) {}
+  if (!entered.length) return;
+
+  const added = [];
+  const kept = [];
+  let stamps = {};
+  try { stamps = JSON.parse(localStorage.getItem(BRK_AUTO_KEY) || "{}") || {}; } catch (e) { stamps = {}; }
+  const now = new Date();
+  const stamp = now.toLocaleString("sv-SE", { timeZone: "Asia/Taipei", hour12: false }).slice(0, 16);
+  entered.forEach(code => {
+    const groups = getWatchGroupsOf(code);
+    if (groups.includes(BREAKOUT_WATCH_GROUP)) return;
+    if (groups.length) { kept.push(code); return; }
+    if (!Array.isArray(watchlists[BREAKOUT_WATCH_GROUP])) watchlists[BREAKOUT_WATCH_GROUP] = [];
+    watchlists[BREAKOUT_WATCH_GROUP].push(code);
+    stamps[code] = stamp;
+    added.push(code);
+  });
+  if (added.length) {
+    watchlistsTs = Date.now();
+    try { localStorage.setItem(BRK_AUTO_KEY, JSON.stringify(stamps)); } catch (e) {}
+    saveData();
+    markTabsDirty();
+  }
+  if (!added.length && !kept.length) return;
+  const brief = codes => codes.length > 8 ? `${codes.slice(0, 8).join("、")} 等 ${codes.length} 檔` : codes.join("、");
+  const parts = [];
+  if (added.length) parts.push(`已加入 ${added.length} 檔到關注・整理突破（${brief(added)}）`);
+  if (kept.length) parts.push(`${brief(kept)} 已在其他關注分類，沒有移動`);
+  showToast(parts.join("；"), added.length ? "success" : "info", 4500);
+}
+
 function closeWatchPopover() {
   const pop = document.getElementById("watchPopover");
   if (pop) pop.classList.remove("open");
@@ -1839,7 +1893,7 @@ function renderWatchlist() {
       <td class="col-sticky wrap-cell">
         <a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:700;">${_dEsc(s.code)}</a>
         <a href="${getTVLink(s.code, s.market)}" ${tvAttrs(s.code, s.market)} style="font-weight:600;color:var(--text-primary);margin-left:5px;">${_dEsc(s.name)}</a><br>
-        ${(STOCK_SECTORS_MAP[s.code] || []).map(t => sectorTagHtml(t, sectorColorMap)).join("")}${wlUsTag}${wlPwrTag}${wlNewHighTag}${wlGrowthTag}
+        ${(STOCK_SECTORS_MAP[s.code] || []).map(t => sectorTagHtml(t, sectorColorMap)).join("")}${wlUsTag}${wlPwrTag}${wlNewHighTag}${wlGrowthTag}${breakoutAutoAddedAt(s.code) && (watchlists[BREAKOUT_WATCH_GROUP] || []).includes(s.code) ? `<span class="tag tag-muted" title="盤中報價更新時自動加入「整理突破」，沒有改動備註">自動 ${_dEsc(breakoutAutoAddedAt(s.code))}</span>` : ""}
       </td>
       <td class="num" style="text-align:right;">${s.price?.toFixed(2) ?? "-"}</td>
       <td class="num wl-pe" style="text-align:right;" title="${_dEsc([s.pb != null ? "PB " + pbText(s.pb) : "", s.dy != null ? "殖利率 " + dyText(s.dy) : ""].filter(Boolean).join("・") || "沒有本益比")}">${peText(s.pe)}</td>
