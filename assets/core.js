@@ -1,5 +1,5 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-12-04.2";
+const APP_VERSION = "2026-12-04.3";
 // 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
 const TECH_RULES = {
   rsFilterMin: 80,
@@ -1603,6 +1603,7 @@ async function fetchLiveQuotes() {
     if (json.vixtwn) vixtwn = json.vixtwn;
     if (json.taiex) taiex = json.taiex;
     liveQuoteTime = json.updated;
+    if (typeof syncBreakoutWatchlist === "function") syncBreakoutWatchlist();
     updateUI(true);
   } catch (e) { console.error("即時報價更新失敗", e); }
 }
