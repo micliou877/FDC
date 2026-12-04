@@ -30,6 +30,9 @@ import json
 import re
 import subprocess
 import sys
+import threading
+import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
@@ -64,6 +67,12 @@ PCT10_GAIN_THRESHOLD = 25.0         # 近10日累積漲幅（%）門檻
 VOL_RATIO_SUSTAINED_THRESHOLD = 1.5 # 近5日/10日均量 ÷ 近20日均量，達到這個倍數算「持續放量」(非單日爆量)
 
 CODE_RE = re.compile(r"^\d{4,6}$")  # 排除ETF(00開頭常帶英文字母)/債券等非一般股票代碼
+
+# 股池外整理突破：跟股池報價共用 tech_rules.evaluate_breakout，不另寫門檻。
+# Yahoo 一次只放兩條連線，而且每發一個請求至少隔 0.3 秒，避免全市場候選一起打出去被擋。
+BREAKOUT_SIGNAL = "整理突破"
+YAHOO_WORKERS = 2
+YAHOO_MIN_INTERVAL = 0.3
 
 
 def extract_pool_codes():
@@ -319,6 +328,205 @@ def compute_signals(code, today, history_dates, history):
     return signals
 
 
+def latest_closed_session(now_tpe):
+    """最近一個已收盤的平日。13:30 前算前一個平日，週末往回撥。不含國定假日。"""
+    day = now_tpe.date()
+
+    def prev_weekday(value):
+        value = value - timedelta(days=1)
+        while value.weekday() >= 5:
+            value -= timedelta(days=1)
+        return value
+
+    if day.weekday() >= 5 or (now_tpe.hour * 60 + now_tpe.minute) < 13 * 60 + 30:
+        return prev_weekday(day)
+    return day
+
+
+def scan_covers_latest_session(doc, now_tpe):
+    """兩邊日期都等於最近一個已收盤交易日，才算這次掃描完成。"""
+    if not isinstance(doc, dict):
+        return False
+    twse = doc.get("twseDate")
+    tpex = doc.get("tpexDate")
+    if not twse or not tpex:
+        text = str(doc.get("date") or "")
+        if "TWSE" in text and "TPEX" in text:
+            return False
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+            twse = tpex = text
+        else:
+            return False
+    return twse == tpex == latest_closed_session(now_tpe).isoformat()
+
+
+def should_skip_scheduled_scan(event_name, doc, now_tpe, early_hits):
+    """排程才會跳過。資料還沒補齊時，17:00 之後的補跑時段不因稍早的成功而跳過。
+
+    early_hits：今天 13:30 之後、且早於 17:00 的成功或進行中掃描次數。
+    """
+    if event_name != "schedule":
+        return False
+    if scan_covers_latest_session(doc, now_tpe):
+        return True
+    late = now_tpe.replace(hour=17, minute=0, second=0, microsecond=0)
+    if now_tpe >= late:
+        return False
+    return early_hits > 0
+
+
+def select_breakout_candidates(snapshot, pool_codes):
+    """股池外、成交金額達整理突破門檻、漲幅低於 7% 的代號。"""
+    from tech_rules import BREAKOUT
+
+    picked = []
+    for code, today in snapshot.items():
+        if code in pool_codes or not str(code).isdigit():
+            continue
+        close = today.get("close") or 0
+        volume = today.get("volume") or 0
+        pct = today.get("pct1")
+        if close * volume < BREAKOUT["min_turnover"]:
+            continue
+        if pct is None or pct / 100 >= BREAKOUT["max_day_change"]:
+            continue
+        picked.append(code)
+    return picked
+
+
+def bars_for_session(bars, as_of):
+    """找出官方報表日那一根的位置。Yahoo 沒有該日就不判定。"""
+    if not bars or not as_of:
+        return None
+    for i, bar in enumerate(bars):
+        if bar.get("d") == as_of:
+            return i
+    return None
+
+
+def collect_breakout_movers(candidates, snapshot, fetch_bars):
+    """對候選呼叫與股池相同的 evaluate_breakout。單檔失敗就略過，不中斷掃描。"""
+    from tech_rules import evaluate_breakout
+
+    found = []
+    for code in candidates:
+        today = snapshot.get(code) or {}
+        try:
+            bars = fetch_bars(code, today)
+        except Exception as e:
+            print(f"整理突破：{code} 抓 Yahoo 失敗，這次不標記（{e}）", file=sys.stderr)
+            continue
+        if not bars:
+            print(f"整理突破：{code} 沒有日 K，這次不標記", file=sys.stderr)
+            continue
+        end = bars_for_session(bars, today.get("asOfDate"))
+        if end is None:
+            print(f"整理突破：{code} 的日 K 沒有 {today.get('asOfDate')}，這次不標記", file=sys.stderr)
+            continue
+        try:
+            sig = evaluate_breakout(bars, end=end)
+        except Exception as e:
+            print(f"整理突破：{code} 判定失敗，這次不標記（{e}）", file=sys.stderr)
+            continue
+        if not isinstance(sig, dict) or sig.get("baseHigh") is None:
+            continue
+        amount_yi = round(((today.get("close") or 0) * (today.get("volume") or 0)) / 1e8, 2)
+        found.append({
+            "code": code,
+            "name": today.get("name"),
+            "market": today.get("market"),
+            "close": today.get("close"),
+            "pct1": today.get("pct1"),
+            "volume": today.get("volume"),
+            "amount": amount_yi,
+            "signals": [BREAKOUT_SIGNAL],
+        })
+    return found
+
+
+def merge_breakout_movers(movers, breakouts):
+    """已在異動清單的只追加訊號，不改原本的訊號；清單外的才新增一列。"""
+    by_code = {m["code"]: m for m in movers}
+    for extra in breakouts:
+        current = by_code.get(extra["code"])
+        if current is None:
+            movers.append(extra)
+            by_code[extra["code"]] = extra
+            continue
+        signals = current.setdefault("signals", [])
+        if BREAKOUT_SIGNAL not in signals:
+            signals.append(BREAKOUT_SIGNAL)
+    return movers
+
+
+class _YahooGate:
+    def __init__(self, interval):
+        self.interval = interval
+        self.lock = threading.Lock()
+        self.next_at = 0.0
+
+    def wait(self):
+        with self.lock:
+            now = time.monotonic()
+            delay = self.next_at - now
+            if delay < 0:
+                delay = 0.0
+            self.next_at = max(now, self.next_at) + self.interval
+        if delay:
+            time.sleep(delay)
+
+
+def _yahoo_bars(opener, code, market, gate):
+    from fetch_quotes import _extract_aligned_series, fetch_chart
+
+    suffix = ".TW" if market == "TWSE" else ".TWO"
+    other = ".TWO" if suffix == ".TW" else ".TW"
+    chart = None
+    for symbol in (f"{code}{suffix}", f"{code}{other}"):
+        gate.wait()
+        try:
+            chart = fetch_chart(opener, symbol)
+        except Exception:
+            chart = None
+        if chart:
+            break
+    if not chart:
+        return None
+    series = _extract_aligned_series(chart)
+    return [{"d": b[0], "c": b[1], "v": b[2], "h": b[3], "l": b[4]} for b in series]
+
+
+def fetch_breakout_bars(candidates, snapshot):
+    """依候選的市場先打對應的 Yahoo 後綴。回傳 {code: bars 或丟出的例外已在內部吞掉}。"""
+    import urllib.request
+
+    if not candidates:
+        return {}
+    gate = _YahooGate(YAHOO_MIN_INTERVAL)
+    local = threading.local()
+
+    def opener():
+        if not hasattr(local, "opener"):
+            item = urllib.request.build_opener()
+            item.addheaders = [("User-Agent", UA)]
+            local.opener = item
+        return local.opener
+
+    def one(code):
+        today = snapshot.get(code) or {}
+        try:
+            return code, _yahoo_bars(opener(), code, today.get("market"), gate)
+        except Exception as e:
+            print(f"整理突破：{code} 抓 Yahoo 失敗，這次不標記（{e}）", file=sys.stderr)
+            return code, None
+
+    found = {}
+    with ThreadPoolExecutor(max_workers=YAHOO_WORKERS) as pool:
+        for code, bars in pool.map(one, candidates):
+            found[code] = bars
+    return found
+
+
 def main():
     # Windows主控台預設用cp950(Big5)編碼，印某些Unicode標點(如全形間隔號)會直接crash；
     # GitHub Actions的Linux runner預設是UTF-8不受影響，這裡強制UTF-8純粹是為了本機也能正常測試。
@@ -358,6 +566,21 @@ def main():
                 "amount": amount_yi,
                 "signals": signals,
             })
+
+    candidates = select_breakout_candidates(today_snapshot, pool_codes)
+    print(f"整理突破候選（股池外、成交金額≥1億、漲幅<7%）：{len(candidates)} 檔")
+    try:
+        bars_by_code = fetch_breakout_bars(candidates, today_snapshot)
+    except Exception as e:
+        print(f"整理突破：Yahoo 整批失敗，這次不標記（{e}）", file=sys.stderr)
+        bars_by_code = {}
+
+    def _bars_for(code, _today):
+        return bars_by_code.get(code)
+
+    breakouts = collect_breakout_movers(candidates, today_snapshot, _bars_for)
+    merge_breakout_movers(movers, breakouts)
+    print(f"整理突破：{len(breakouts)} 檔")
     movers.sort(key=lambda m: m.get("pct1") or 0, reverse=True)
 
     # 兩邊報表日期不一致時(常見：其中一邊還沒換日)，誠實標出各自的日期，不要假裝兩邊都是「今天」
@@ -372,6 +595,8 @@ def main():
         # 腳本實際執行完成的時間戳：TWSE/TPEX資料沒有新交易日之前，同一天內重跑date/movers
         # 內容都會是一樣的，前端靠「有沒有新資料」來判斷觸發有沒有成功的話，重跑結果沒變
         # 時會誤判成「一直沒完成」，所以另外存一個每次執行一定會變的時間戳給前端比對用。
+        "twseDate": twse_date,
+        "tpexDate": tpex_date,
         "scannedAt": datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M:%S"),
         "historyDaysAvailable": n,
         "criteria": {

@@ -2338,6 +2338,23 @@ function sortMarketScan(key) {
 }
 function setMarketScanMarket(m) { marketScanMarketFilter = m; renderMarketScan(); }
 function setMarketScanSignal(s) { marketScanSignalFilter = marketScanSignalFilter === s ? "ALL" : s; renderMarketScan(); }
+function setMarketScanBreakoutOnly(on) { marketScanBreakoutOnly = on; renderMarketScan(); }
+
+function marketScanSessionNote(data) {
+  if (!data) return "";
+  const scanned = String(data.scannedAt || "");
+  const m = scanned.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}):(\d{2})/);
+  if (!m) return "";
+  const y = Number(m[1].slice(0, 4)), mo = Number(m[1].slice(5, 7)), d = Number(m[1].slice(8, 10));
+  const minutes = Number(m[2]) * 60 + Number(m[3]);
+  const weekday = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
+  if (weekday === 0 || weekday === 6 || minutes >= 13 * 60 + 30) return "";
+  const today = m[1];
+  if (data.twseDate && data.tpexDate) {
+    if (data.twseDate === today && data.tpexDate === today) return "";
+  } else if (data.date === today) return "";
+  return "盤中執行，資料為上一交易日收盤";
+}
 
 function renderMarketScan() {
   const tableEl = document.getElementById("marketScanTable");
@@ -2346,7 +2363,8 @@ function renderMarketScan() {
   const filtersEl = document.getElementById("marketScanFilters");
   if (!marketScanData || !tableEl) return;
 
-  if (headerDateEl) headerDateEl.textContent = ` ・股價日期：${marketScanData.date || "-"}`;
+  const sessionNote = marketScanSessionNote(marketScanData);
+  if (headerDateEl) headerDateEl.textContent = ` ・股價日期：${marketScanData.date || "-"}${sessionNote ? "・" + sessionNote : ""}`;
   if (metaEl) {
     const d = marketScanData;
     const pending = Object.entries(d.signalReadiness || {}).filter(([, r]) => !r).map(([l]) => l);
@@ -2355,6 +2373,8 @@ function renderMarketScan() {
   }
 
   const allMovers = marketScanData.movers || [];
+  const isBreakout = m => (m.signals || []).includes("整理突破");
+  const breakoutCount = allMovers.filter(isBreakout).length;
   // 統計訊號分類（取每個訊號前綴如「大漲」「爆量」「創60日新高」「連漲」「近5日」「近10日」「持續放量」）
   const signalKeyOf = sig => sig.split(/[(:（\s+\d]/)[0] || sig;
   const sigCounts = {};
@@ -2374,8 +2394,9 @@ function renderMarketScan() {
         </div>
       </div>
       <div class="chip-row">
-        <button class="filter-chip ${marketScanSignalFilter === "ALL" ? "active" : ""}" onclick="setMarketScanSignal('ALL')">全部訊號</button>
-        ${Object.entries(sigCounts).sort((a, b) => b[1] - a[1]).map(([k, cnt]) =>
+        <button class="filter-chip ${marketScanSignalFilter === "ALL" && !marketScanBreakoutOnly ? "active" : ""}" onclick="setMarketScanSignal('ALL');setMarketScanBreakoutOnly(false)">全部訊號</button>
+        <button class="filter-chip ${marketScanBreakoutOnly ? "active" : ""}" onclick="setMarketScanBreakoutOnly(!marketScanBreakoutOnly)">只看整理突破<span class="cnt">${breakoutCount}</span></button>
+        ${Object.entries(sigCounts).filter(([k]) => k !== "整理突破").sort((a, b) => b[1] - a[1]).map(([k, cnt]) =>
           `<button class="filter-chip ${marketScanSignalFilter === k ? "active" : ""}" onclick="setMarketScanSignal(${_jsStr(k)})">${_dEsc(k)}<span class="cnt">${cnt}</span></button>`
         ).join("")}
       </div>`;
@@ -2383,6 +2404,7 @@ function renderMarketScan() {
 
   let filtered = allMovers;
   if (marketScanMarketFilter !== "ALL") filtered = filtered.filter(m => m.market === marketScanMarketFilter);
+  if (marketScanBreakoutOnly) filtered = filtered.filter(isBreakout);
   if (marketScanSignalFilter !== "ALL") filtered = filtered.filter(m => (m.signals || []).some(sig => signalKeyOf(sig) === marketScanSignalFilter));
   if (marketScanSearchQ) filtered = filtered.filter(m => m.code.includes(marketScanSearchQ) || (m.name || "").toUpperCase().includes(marketScanSearchQ));
 

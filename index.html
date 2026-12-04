@@ -24,7 +24,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=2026-12-04.4">
+  <link rel="stylesheet" href="assets/styles.css?v=2026-12-04.5">
 </head>
 <body>
 
@@ -344,7 +344,7 @@
         <h3 style="margin:0;">🔍 黑馬掃描（股池外異動股）<span id="marketScanHeaderDate" style="font-size:12px;font-weight:400;color:var(--text-secondary);"></span></h3>
         <div style="display:flex;gap:6px;">
           <button class="btn sm" onclick="loadMarketScan(true)" title="重抓 market_scan.json">🔄 重新整理</button>
-          <button class="btn primary sm" id="triggerScanBtn" onclick="triggerMarketScan()" title="觸發 GitHub Actions 重新掃描全市場，約需 1 分鐘">🚀 立即掃描</button>
+          <button class="btn primary sm" id="triggerScanBtn" onclick="triggerMarketScan()" title="觸發 GitHub Actions 重新掃描全市場，約需數分鐘">🚀 立即掃描</button>
         </div>
       </div>
       <p style="margin:6px 0 6px;">每天收盤後掃描 TWSE/TPEX 全市場（成交金額 ≥ 3,000 萬），找出不在 FDC 族群股池裡的多方異動股（單日噴出：大漲≥8%／收紅爆量≥2x／創60日新高；持續動能：連漲≥5天／5日≥15%／10日≥25%／價漲放量≥1.5x）。<span id="marketScanMeta"></span></p>
@@ -686,8 +686,8 @@
 <div id="toastContainer"></div>
 <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">↑</button>
 
-<script src="assets/data.js?v=2026-12-04.4"></script>
-<script src="assets/core.js?v=2026-12-04.4"></script>
-<script src="assets/views.js?v=2026-12-04.4"></script>
+<script src="assets/data.js?v=2026-12-04.5"></script>
+<script src="assets/core.js?v=2026-12-04.5"></script>
+<script src="assets/views.js?v=2026-12-04.5"></script>
 </body>
 </html>

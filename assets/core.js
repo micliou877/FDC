@@ -1,5 +1,5 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-12-04.4";
+const APP_VERSION = "2026-12-04.5";
 // 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
 const TECH_RULES = {
   rsFilterMin: 80,
@@ -2191,6 +2191,7 @@ let marketScanSortDir = 1;
 let marketScanSearchQ = "";
 let marketScanMarketFilter = "ALL"; // ALL | TWSE | TPEX
 let marketScanSignalFilter = "ALL";
+let marketScanBreakoutOnly = false;
 
 async function loadMarketScan(forceRefresh) {
   const tableEl = document.getElementById("marketScanTable");
@@ -2223,21 +2224,22 @@ async function triggerMarketScan() {
     if (res.status !== 204) { showMsg(`觸發失敗（HTTP ${res.status}）`, "var(--up)"); btn.disabled = false; return; }
   } catch (e) { showMsg("觸發失敗（網路錯誤）", "var(--up)"); btn.disabled = false; return; }
   const before = marketScanData ? marketScanData.scannedAt : null, startTime = Date.now();
-  showMsg("✅ 已觸發！掃描中，約需 1 分鐘...", "var(--down)");
+  showMsg("✅ 已觸發！掃描中，約需數分鐘...", "var(--down)");
   let attempts = 0;
   const poll = async () => {
     attempts++;
     await loadMarketScan(true);
     if (marketScanData?.scannedAt && marketScanData.scannedAt !== before) {
       const elapsed = Math.floor((Date.now() - startTime) / 1000);
-      showMsg(`🎉 完成！（${elapsed} 秒）資料日期：${marketScanData.date}`, "var(--down)");
+      const sessionNote = typeof marketScanSessionNote === "function" ? marketScanSessionNote(marketScanData) : "";
+      showMsg(`🎉 完成！（${elapsed} 秒）資料日期：${marketScanData.date}${sessionNote ? "・" + sessionNote : ""}`, "var(--down)");
       showToast("黑馬掃描完成", "success");
       btn.disabled = false;
       return;
     }
     const elapsed = Math.floor((Date.now() - startTime) / 1000);
     showMsg(`等候中，已 ${elapsed} 秒（第 ${attempts} 次確認）...`, "var(--text-secondary)");
-    if (attempts < 10) setTimeout(poll, 10000);
+    if (attempts < 24) setTimeout(poll, 15000);
     else { showMsg("等待逾時，請稍後按「重新整理」", "var(--up)"); btn.disabled = false; }
   };
   setTimeout(poll, 20000);
