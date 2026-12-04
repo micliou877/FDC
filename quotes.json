@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04 14:29:59",
+ "updated": "2026-12-04 14:35:29",
  "quotes": {
   "0050": {
    "market": "TWSE",
@@ -8757,29 +8757,29 @@
   },
   "7719": {
    "market": "TPEX",
-   "price": 33.7,
-   "pct1": -4.53,
-   "pct5": -1.46,
-   "pct10": 4.01,
+   "price": 32.7,
+   "pct1": -7.37,
+   "pct5": -4.39,
+   "pct10": 0.93,
    "amount": 0.06,
-   "volTrend": 0.608,
+   "volTrend": 0.613,
    "close5Ref": 34.2,
    "close10Ref": 32.4,
    "priorHigh": 50.1,
    "newHigh": false,
    "newHighDays": 60,
    "asOfDate": "2026-12-04",
-   "ema20": 35.6272,
-   "ema60": 40.2343,
+   "ema20": 35.532,
+   "ema60": 40.2015,
    "ema60Up": false,
-   "distEma20": -5.41,
-   "ret3m": -33.66,
-   "ret6m": -16.06,
+   "distEma20": -7.97,
+   "ret3m": -35.63,
+   "ret6m": -18.56,
    "high52w": 65.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 9,
-   "rs6": 54,
+   "rs3": 8,
+   "rs6": 50,
    "pe": null,
    "pb": null,
    "dy": null
@@ -9685,10 +9685,10 @@
   }
  },
  "vixtwn": {
-  "price": 42.01,
-  "pct1": -1.06,
+  "price": 42.77,
+  "pct1": 7.03,
   "prev_close": null,
-  "date": "2026-12-02",
+  "date": "2026-12-04",
   "time": "13:45"
  },
  "taiex": {
