@@ -1,5 +1,5 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-12-03.7";
+const APP_VERSION = "2026-12-04.1";
 // 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
 const TECH_RULES = {
   rsFilterMin: 80,
@@ -699,8 +699,9 @@ function resolveTvSymbol(code, market) {
       : ((live === "US" || live === "JP" || live === "KR") ? live : null));
   if (kind === "US") {
     const entry = (GLOBAL_LIST.US || []).find(g => g.code === code);
-    const ex = entry?.ex || "NASDAQ";
-    return { symbol: `${ex}:${code}`, ex, assumed: !entry?.ex };
+    const ex = US_EXCHANGE[code] || entry?.ex || "";
+    if (!ex) return { symbol: code, ex: "", assumed: true };
+    return { symbol: `${ex}:${code}`, ex, assumed: false };
   }
   if (kind === "JP") return { symbol: `TSE:${code}`, ex: "TSE", assumed: false };
   if (kind === "KR") return { symbol: `KRX:${code}`, ex: "KRX", assumed: false };

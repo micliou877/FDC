@@ -755,7 +755,11 @@ function tvAttrs(code, market) {
   let title = "";
   if (code != null) {
     const r = resolveTvSymbol(code, market);
-    if (r.assumed) title = ` title="交易所未標，先用 ${r.ex === "TWSE" ? "上市 TWSE" : r.ex}"`;
+    if (r.assumed) {
+      title = r.ex
+        ? ` title="交易所未標，先用 ${r.ex === "TWSE" ? "上市 TWSE" : r.ex}"`
+        : ` title="交易所未標，交由 TradingView 解析"`;
+    }
   }
   const open = isHandheldLink() ? "" : "target=\"_blank\" ";
   return open + "rel=\"noopener\"" + title;
@@ -2479,7 +2483,12 @@ function initGlobalPanel() {
   const marketSel = document.getElementById("globalMarketSelect"), stockSel = document.getElementById("globalStockSelect");
   marketSel.onchange = () => {
     const list = GLOBAL_LIST[marketSel.value];
-    stockSel.innerHTML = list.map(item => `<option value="${item.ex ? `${item.ex}:${item.code}` : `${marketSel.value === "JP" ? "TSE" : "KRX"}:${item.code}`}">${_dEsc(item.name)}</option>`).join("");
+    stockSel.innerHTML = list.map(item => {
+      const symbol = marketSel.value === "US"
+        ? resolveTvSymbol(item.code, "US").symbol
+        : (item.ex ? `${item.ex}:${item.code}` : `${marketSel.value === "JP" ? "TSE" : "KRX"}:${item.code}`);
+      return `<option value="${symbol}">${_dEsc(item.name)}</option>`;
+    }).join("");
     updateGlobalChart();
   };
   stockSel.onchange = updateGlobalChart;
