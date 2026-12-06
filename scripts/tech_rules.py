@@ -55,6 +55,98 @@ def ema_series(values, n):
     return out
 
 
+def wilder_atr(highs, lows, closes, n=14):
+    """Wilder ATR。前 n 根是 None，第 n 根（0-based index n）用前 n 個真實波幅的平均當種子。"""
+    length = len(closes)
+    out = [None] * length
+    if n <= 0 or length <= n:
+        return out
+    trs = [None]
+    for i in range(1, length):
+        high = highs[i] if highs[i] is not None else closes[i]
+        low = lows[i] if lows[i] is not None else closes[i]
+        prev = closes[i - 1]
+        trs.append(max(high - low, abs(high - prev), abs(low - prev)))
+    seed = sum(trs[1:n + 1]) / n
+    out[n] = seed
+    for i in range(n + 1, length):
+        out[i] = (out[i - 1] * (n - 1) + trs[i]) / n
+    return out
+
+
+def simplify_tier(closes, ema20, ema60, atr, atr_mult=0.75):
+    """化繁為簡日線部位。回傳 (tier, exit_price)。
+
+    2X：收盤 > EMA20 且 EMA20 > EMA60。
+    1X：收盤 < EMA20，而且還沒出場。
+    0：收盤連續兩根低於 EMA60 − atr_mult×ATR。
+    收盤站上 EMA20、但 EMA20 尚未站上 EMA60 時沒有對應檔位，tier 為 None。
+    """
+    i = len(closes) - 1
+    if i < 1:
+        return None, None
+
+    def exit_hit(j):
+        if j < 0 or ema60[j] is None or atr[j] is None or closes[j] is None:
+            return None
+        line = ema60[j] - atr_mult * atr[j]
+        return closes[j] < line, line
+
+    cur = exit_hit(i)
+    prev = exit_hit(i - 1)
+    if cur is None:
+        return None, None
+    exited, line = cur
+    if exited and prev and prev[0]:
+        return "0", line
+    if ema20[i] is None or ema60[i] is None:
+        return None, line
+    close = closes[i]
+    if close > ema20[i] and ema20[i] > ema60[i]:
+        return "2X", line
+    if close < ema20[i]:
+        return "1X", line
+    return None, line
+
+
+def inbox_bar_flags(highs, lows, closes, volumes):
+    """美股收件匣用的日線標記。資料不夠的欄位維持 None，不猜。"""
+    n = len(closes)
+    if n == 0:
+        return {}
+    e20 = ema_series(closes, 20)
+    e60 = ema_series(closes, 60)
+    atr = wilder_atr(highs, lows, closes, 14)
+    tier, exit_px = simplify_tier(closes, e20, e60, atr)
+    new20 = None
+    if n > 20 and all(h is not None for h in highs[-21:-1]):
+        new20 = closes[-1] > max(highs[-21:-1])
+    new52 = None
+    if n > 200:
+        window = highs[-(252 + 1):-1] if n > 252 else highs[:-1]
+        if len(window) >= 200 and all(h is not None for h in window):
+            new52 = closes[-1] > max(window)
+    vol_flag = None
+    vol_ratio = None
+    if n > 20 and volumes[-1] is not None and all(v is not None for v in volumes[-21:-1]):
+        avg = sum(volumes[-21:-1]) / 20
+        if avg > 0:
+            vol_ratio = volumes[-1] / avg
+            vol_flag = volumes[-1] >= 2 * avg
+    last = n - 1
+    return {
+        "tier": tier,
+        "exitPrice": round(exit_px, 4) if exit_px is not None else None,
+        "ema20": round(e20[last], 4) if e20[last] is not None else None,
+        "ema60": round(e60[last], 4) if e60[last] is not None else None,
+        "atr14": round(atr[last], 4) if atr[last] is not None else None,
+        "newHigh20": new20,
+        "newHigh52w": new52,
+        "volSpike": vol_flag,
+        "volRatio": round(vol_ratio, 3) if vol_ratio is not None else None,
+    }
+
+
 def _mean_vol(bars):
     if not bars:
         return 0.0

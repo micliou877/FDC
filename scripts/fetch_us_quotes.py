@@ -15,6 +15,9 @@ from datetime import datetime, timezone, timedelta
 
 import yfinance as yf
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tech_rules import inbox_bar_flags  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "us_stocks.json"
 
@@ -105,10 +108,25 @@ def r2(v, digits=2):
     return round(v, digits) if isinstance(v, (int, float)) else None
 
 
+def _aligned_bars(hist, closes):
+    """跟有效收盤同一列的高、低、量。缺值用收盤價或 None，不另造數字。"""
+    idx = closes.index
+    highs, lows, volumes = [], [], []
+    for ts in idx:
+        close = float(closes.loc[ts])
+        high = hist["High"].loc[ts] if "High" in hist else None
+        low = hist["Low"].loc[ts] if "Low" in hist else None
+        vol = hist["Volume"].loc[ts] if "Volume" in hist else None
+        highs.append(float(high) if high == high and high is not None else close)
+        lows.append(float(low) if low == low and low is not None else close)
+        volumes.append(float(vol) if vol == vol and vol is not None else None)
+    return highs, lows, volumes
+
+
 def fetch_one(symbol):
     try:
         t = yf.Ticker(symbol)
-        hist = t.history(period="1mo")
+        hist = t.history(period="2y")
         closes = hist["Close"].dropna()
         if len(closes) < 2:
             print(f"fetch failed for {symbol} (insufficient history)", file=sys.stderr)
@@ -122,6 +140,8 @@ def fetch_one(symbol):
         # 跟台股FDC同一套公式，欄位命名也刻意一致方便前端共用邏輯。
         close5_ref = float(closes.iloc[-6]) if len(closes) >= 6 else None
         close10_ref = float(closes.iloc[-11]) if len(closes) >= 11 else None
+        highs, lows, volumes = _aligned_bars(hist, closes)
+        flags = inbox_bar_flags(highs, lows, [float(c) for c in closes.tolist()], volumes)
 
         info = t.info or {}
         per = info.get("trailingPE")
@@ -140,6 +160,15 @@ def fetch_one(symbol):
             "revenueGrowth": r2(rev_growth, 4),
             "quality": classify_us_quality(eps, per, rev_growth, op_margin),
             "earningsSource": check_earnings_source_us(op_margin),
+            "ema20": flags.get("ema20"),
+            "ema60": flags.get("ema60"),
+            "atr14": flags.get("atr14"),
+            "exitPrice": flags.get("exitPrice"),
+            "tier": flags.get("tier"),
+            "newHigh20": flags.get("newHigh20"),
+            "newHigh52w": flags.get("newHigh52w"),
+            "volSpike": flags.get("volSpike"),
+            "volRatio": flags.get("volRatio"),
         }
     except Exception as e:
         print(f"fetch failed for {symbol}: {e}", file=sys.stderr)
@@ -147,11 +176,20 @@ def fetch_one(symbol):
 
 
 def main():
+    prev = {}
+    if OUTPUT.exists():
+        try:
+            prev = json.loads(OUTPUT.read_text(encoding="utf-8")).get("stocks") or {}
+        except Exception:
+            prev = {}
     stocks = {}
     for symbol, (sector, held) in US_STOCKS.items():
         data = fetch_one(symbol)
         if data:
             stocks[symbol] = {"sector": sector, "held": held, **data}
+        elif symbol in prev:
+            print(f"keep previous snapshot for {symbol}", file=sys.stderr)
+            stocks[symbol] = prev[symbol]
         time.sleep(0.8)  # 避免觸發 Yahoo 限流
 
     leading = {}

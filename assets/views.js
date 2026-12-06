@@ -2238,6 +2238,66 @@ function renderUsRanking() {
     </div>`;
 }
 
+function computeUsInbox() {
+  if (!usStocksData || !usStocksData.stocks) return [];
+  return Object.entries(usStocksData.stocks)
+    .filter(([, s]) => s && typeof s.pct10 === "number" && isFinite(s.pct10))
+    .map(([code, s]) => ({ code, name: US_STOCK_NAMES[code] || code, ...s }))
+    .sort((a, b) => b.pct10 - a.pct10)
+    .slice(0, 20)
+    .map((s, i) => ({ ...s, rank: i + 1 }));
+}
+function renderUsInbox() {
+  const el = document.getElementById("usInbox");
+  if (!el) return;
+  const top = computeUsInbox();
+  if (!top.length) { el.innerHTML = ""; return; }
+  const tierHtml = s => {
+    if (s.tier === "2X") return `<span class="tag tag-growth" title="收盤高於 EMA20，且 EMA20 高於 EMA60">2X</span>`;
+    if (s.tier === "1X") return `<span class="tag" title="收盤低於 EMA20，尚未連續兩日跌破出場價">1X</span>`;
+    if (s.tier === "0") return `<span class="tag tag-dajia" title="連續兩日收盤低於 EMA60 − 0.75×ATR">0</span>`;
+    if (s.ema20 == null) return `<span class="tag tag-muted" title="均線資料不足">—</span>`;
+    return `<span class="tag tag-muted" title="收盤在 EMA20 之上，但 EMA20 尚未高於 EMA60">—</span>`;
+  };
+  const highHtml = s => {
+    const tags = [];
+    if (s.newHigh20) tags.push(`<span class="tag" title="收盤高於前 20 個交易日最高價">20日</span>`);
+    if (s.newHigh52w) tags.push(`<span class="tag tag-growth" title="收盤高於前 252 個交易日最高價">52週</span>`);
+    return tags.length ? tags.join(" ") : `<span class="tag tag-muted">—</span>`;
+  };
+  const volHtml = s => s.volSpike
+    ? `<span class="tag tag-dajia" title="今日量是前 20 日均量的 ${s.volRatio != null ? Number(s.volRatio).toFixed(1) : "2"} 倍">≥2x</span>`
+    : `<span class="tag tag-muted">${s.volSpike === false ? "—" : "—"}</span>`;
+  const rows = top.map(s => `<tr>
+    <td class="num">${s.rank}</td>
+    <td style="font-weight:700;"><a href="${getTVLink(s.code, "US")}" ${tvAttrs(s.code, "US")}>${_dEsc(s.code)}</a></td>
+    <td class="wrap-cell"><a href="${getTVLink(s.code, "US")}" ${tvAttrs(s.code, "US")} style="color:var(--text-primary);font-weight:700;">${_dEsc(s.name)}</a><div style="font-size:11px;color:var(--text-muted);">${_dEsc(s.sector || "")}</div></td>
+    <td class="num" style="text-align:right;">${s.price != null ? Number(s.price).toFixed(2) : "—"}</td>
+    <td class="num ${pctClass(s.pct10)}" style="text-align:right;">${fmtPct(s.pct10)}</td>
+    <td style="text-align:center;">${tierHtml(s)}</td>
+    <td class="num" style="text-align:right;" title="EMA60 − 0.75×ATR(14)">${s.exitPrice != null ? Number(s.exitPrice).toFixed(2) : "—"}</td>
+    <td style="text-align:center;white-space:nowrap;">${highHtml(s)}</td>
+    <td style="text-align:center;">${volHtml(s)}</td>
+  </tr>`).join("");
+  el.innerHTML = `
+    <details class="mailbox" ${usInboxOpen ? "open" : ""} ontoggle="usInboxOpen=this.open">
+      <summary class="mailbox-head">
+        <span class="mb-title">🇺🇸 美股收件匣（10日強勢動能榜）</span>
+        <span class="mb-chev">▸</span><span class="mb-count">${top.length}</span>
+      </summary>
+      <p style="font-size:11.5px;color:var(--text-secondary);margin:8px 12px;">10日%＝最新收盤相對 10 個交易日前收盤，由高到低取前 20 檔，股池與這頁美股相同。化繁為簡：2X＝收盤&gt;EMA20 且 EMA20&gt;EMA60；1X＝收盤&lt;EMA20 且尚未出場；0＝連續兩日收盤低於出場價。出場價＝EMA60 − 0.75×ATR(14)。20日新高＝收盤高於前 20 日最高價，52週另標。≥2x＝今日量至少是前 20 日均量的 2 倍。</p>
+      <div class="table-wrap"><table class="stocks-table">
+        <thead><tr>
+          <th>名次</th><th>代號</th><th>名稱 / 族群</th>
+          <th style="text-align:right;">收盤</th><th style="text-align:right;">10日%</th>
+          <th style="text-align:center;">化繁為簡</th><th style="text-align:right;">出場價</th>
+          <th style="text-align:center;">新高</th><th style="text-align:center;">量能</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+    </details>`;
+}
+
 function renderUsStocks() {
   const tableEl = document.getElementById("usStocksTable");
   const leadingEl = document.getElementById("usStocksLeading");
@@ -2268,6 +2328,7 @@ function renderUsStocks() {
       </div>`;
   }
 
+  renderUsInbox();
   renderUsRanking();
 
   const stocks = filterUsStockEntries(Object.entries(usStocksData.stocks || {})).map(([code, s]) => ({ code, name: US_STOCK_NAMES[code] || code, ...s }));

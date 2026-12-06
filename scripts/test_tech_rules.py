@@ -8,9 +8,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from tech_rules import (  # noqa: E402
     BREAKOUT,
+    ema_series,
     evaluate_breakout,
+    inbox_bar_flags,
     percentile_against,
     percentile_ranks,
+    simplify_tier,
+    wilder_atr,
 )
 
 
@@ -193,6 +197,55 @@ def test_market_scan_breakout_and_guard():
     assert sm.should_skip_scheduled_scan("schedule", aligned, late, 3) is True
 
 
+def test_simplify_tier_and_inbox_flags():
+    # 緩步上漲，讓 EMA20 在 EMA60 之上，收盤也在 EMA20 之上。
+    closes = [100.0]
+    for _ in range(79):
+        closes.append(round(closes[-1] * 1.004, 4))
+    highs = [c * 1.01 for c in closes]
+    lows = [c * 0.99 for c in closes]
+    volumes = [1_000_000.0] * len(closes)
+    e20 = ema_series(closes, 20)
+    e60 = ema_series(closes, 60)
+    atr = wilder_atr(highs, lows, closes, 14)
+    tier, line = simplify_tier(closes, e20, e60, atr)
+    assert tier == "2X", tier
+    assert line == e60[-1] - 0.75 * atr[-1]
+
+    # 最後一根收到 EMA20 之下，但還高於出場價，維持 1X。
+    pulled = closes[:]
+    pulled[-1] = e20[-1] * 0.99
+    assert pulled[-1] > e60[-1] - 0.75 * atr[-1]
+    tier, _line = simplify_tier(pulled, ema_series(pulled, 20), ema_series(pulled, 60), wilder_atr([c * 1.005 for c in pulled], [c * 0.995 for c in pulled], pulled, 14))
+    assert tier == "1X", tier
+
+    # 連續兩根收在出場價之下才是 0；只跌破一根仍是 1X。
+    crashed = closes[:]
+    crashed[-1] = 1.0
+    one = simplify_tier(crashed, ema_series(crashed, 20), ema_series(crashed, 60), wilder_atr(highs, lows, crashed, 14))[0]
+    assert one == "1X", one
+    crashed[-2] = 1.0
+    two = simplify_tier(crashed, ema_series(crashed, 20), ema_series(crashed, 60), wilder_atr(highs, [0.5] * len(crashed), crashed, 14))[0]
+    assert two == "0", two
+
+    flags = inbox_bar_flags(highs, lows, closes, volumes)
+    assert flags["tier"] == "2X"
+    assert flags["volSpike"] is False
+    spiked = volumes[:]
+    spiked[-1] = 2_500_000
+    assert inbox_bar_flags(highs, lows, closes, spiked)["volSpike"] is True
+    breakout_closes = closes[:]
+    breakout_highs = highs[:]
+    breakout_closes[-1] = max(highs[-21:-1]) + 1
+    breakout_highs[-1] = breakout_closes[-1]
+    assert inbox_bar_flags(breakout_highs, lows, breakout_closes, volumes)["newHigh20"] is True
+    flat_highs = highs[:]
+    flat_closes = closes[:]
+    flat_closes[-1] = max(flat_highs[-21:-1])
+    flat_highs[-1] = flat_closes[-1]
+    assert inbox_bar_flags(flat_highs, lows, flat_closes, volumes)["newHigh20"] is False
+
+
 def main():
     test_accepts_clean_pattern()
     test_rejects_chase()
@@ -201,6 +254,7 @@ def main():
     test_percentiles()
     test_valuations_keep_previous_when_source_fails()
     test_market_scan_breakout_and_guard()
+    test_simplify_tier_and_inbox_flags()
     print("tech_rules tests ok")
 
 
