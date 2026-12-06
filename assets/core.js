@@ -1,5 +1,5 @@
 // ==================== FDC Core: State, Cloud Sync, Fetchers & Calculations ====================
-const APP_VERSION = "2026-12-04.5";
+const APP_VERSION = "2026-12-06.1";
 // 與 scripts/tech_rules.py 的 BREAKOUT / EXIT / RS_FILTER_MIN 保持一致。信號本體在報價腳本計算。
 const TECH_RULES = {
   rsFilterMin: 80,
@@ -2104,6 +2104,7 @@ let usSearchQ = "";
 let usExpandedSectors = new Set();
 let usSectorSortKey = "pct10";
 let usRankSortKey = "total";
+let usInboxOpen = true;
 let usRankSortDir = 1;
 
 const US_GAIN_HISTORY_KEY = "fdc_us_gain10_rank_history_v1";
