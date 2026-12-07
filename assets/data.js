@@ -205,7 +205,7 @@ const GLOBAL_LIST = {
 const US_EXCHANGE = {
   // NASDAQ
   "AAPL":"NASDAQ","ADI":"NASDAQ","AMAT":"NASDAQ","AMBA":"NASDAQ","AMD":"NASDAQ","AMKR":"NASDAQ",
-  "AMZN":"NASDAQ","ARM":"NASDAQ","ASML":"NASDAQ","ASTS":"NASDAQ","AVAV":"NASDAQ","AVGO":"NASDAQ",
+  "AMZN":"NASDAQ","ANT":"NASDAQ","ARM":"NASDAQ","ASML":"NASDAQ","ASTS":"NASDAQ","AVAV":"NASDAQ","AVGO":"NASDAQ",
   "AVT":"NASDAQ","BIDU":"NASDAQ","BILI":"NASDAQ","BLDP":"NASDAQ","CEG":"NASDAQ","COST":"NASDAQ",
   "CRWD":"NASDAQ","DDOG":"NASDAQ","EH":"NASDAQ","ENTG":"NASDAQ","EQIX":"NASDAQ","FLEX":"NASDAQ",
   "FSLR":"NASDAQ","FTNT":"NASDAQ","FUTU":"NASDAQ","GOOGL":"NASDAQ","GRAB":"NASDAQ","INTC":"NASDAQ",
@@ -553,6 +553,7 @@ const US_STOCK_NAMES = {
   INTC: "Intel", GOOGL: "Alphabet 谷歌", AAPL: "Apple", FLEX: "Flex 偉創力",
   NOW: "ServiceNow", NET: "Cloudflare",
   ASTS: "AST SpaceMobile", RKLB: "Rocket Lab", SPCX: "SpaceX",
+  ANT: "Anthropic (Claude AI模型)",
   PL: "Planet Labs", LUNR: "Intuitive Machines", RDW: "Redwire", KTOS: "Kratos",
   LILMF: "Lilium", JOBY: "Joby Aviation", ACHR: "Archer Aviation", EH: "EHang",
   PLUG: "Plug Power", BE: "Bloom Energy", BLDP: "Ballard Power",

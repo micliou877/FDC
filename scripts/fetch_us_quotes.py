@@ -47,7 +47,8 @@ US_STOCKS = {
     "TSLA": ("19 機器人", True), "NXPI": ("22 車用自駕", False), "QCOM": ("20 AI手機", False),
     "AAPL": ("20 AI手機", True),  # 果鏈
     "PLTR": ("16 AI軟體", True), "PANW": ("15 資安", False), "CRWD": ("15 資安", False),
-    "MSFT": ("16 AI軟體", True), "NOW": ("16 AI軟體", True), "NET": ("15 資安", True),
+    "MSFT": ("16 AI軟體", True), "NOW": ("16 AI軟體", True), "ANT": ("16 AI軟體", True),
+    "NET": ("15 資安", True),
     "AVAV": ("18 軍工無人機", False), "LMT": ("18 軍工無人機", False),
 
     # ── 純美股獨立題材（台股沒有對應）──
@@ -105,7 +106,11 @@ def check_earnings_source_us(op_margin):
 
 
 def r2(v, digits=2):
-    return round(v, digits) if isinstance(v, (int, float)) else None
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return None
+    if v != v or v in (float("inf"), float("-inf")):
+        return None
+    return round(float(v), digits)
 
 
 def _aligned_bars(hist, closes):

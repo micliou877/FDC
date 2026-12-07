@@ -2256,18 +2256,23 @@ function renderUsInbox() {
     if (s.tier === "2X") return `<span class="tag tag-growth" title="收盤高於 EMA20，且 EMA20 高於 EMA60">2X</span>`;
     if (s.tier === "1X") return `<span class="tag" title="收盤低於 EMA20，尚未連續兩日跌破出場價">1X</span>`;
     if (s.tier === "0") return `<span class="tag tag-dajia" title="連續兩日收盤低於 EMA60 − 0.75×ATR">0</span>`;
-    if (s.ema20 == null) return `<span class="tag tag-muted" title="均線資料不足">—</span>`;
+    if (s.ema60 == null || s.atr14 == null) return `<span class="tag tag-muted" title="上市天數不夠，EMA60 或 ATR 還算不出來">資料不足</span>`;
+    if (s.ema20 == null) return `<span class="tag tag-muted" title="均線資料不足">資料不足</span>`;
     return `<span class="tag tag-muted" title="收盤在 EMA20 之上，但 EMA20 尚未高於 EMA60">—</span>`;
   };
   const highHtml = s => {
+    if (s.newHigh20 == null && s.newHigh52w == null) return `<span class="tag tag-muted" title="歷史不足 20 個交易日，52 週新高也不標">資料不足</span>`;
     const tags = [];
     if (s.newHigh20) tags.push(`<span class="tag" title="收盤高於前 20 個交易日最高價">20日</span>`);
     if (s.newHigh52w) tags.push(`<span class="tag tag-growth" title="收盤高於前 252 個交易日最高價">52週</span>`);
     return tags.length ? tags.join(" ") : `<span class="tag tag-muted">—</span>`;
   };
-  const volHtml = s => s.volSpike
-    ? `<span class="tag tag-dajia" title="今日量是前 20 日均量的 ${s.volRatio != null ? Number(s.volRatio).toFixed(1) : "2"} 倍">≥2x</span>`
-    : `<span class="tag tag-muted">${s.volSpike === false ? "—" : "—"}</span>`;
+  const volHtml = s => {
+    if (s.volSpike == null) return `<span class="tag tag-muted" title="歷史不足 20 個交易日，無法比對均量">資料不足</span>`;
+    return s.volSpike
+      ? `<span class="tag tag-dajia" title="今日量是前 20 日均量的 ${s.volRatio != null ? Number(s.volRatio).toFixed(1) : "2"} 倍">≥2x</span>`
+      : `<span class="tag tag-muted">—</span>`;
+  };
   const rows = top.map(s => `<tr>
     <td class="num">${s.rank}</td>
     <td style="font-weight:700;"><a href="${getTVLink(s.code, "US")}" ${tvAttrs(s.code, "US")}>${_dEsc(s.code)}</a></td>
