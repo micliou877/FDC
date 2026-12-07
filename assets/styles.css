@@ -805,6 +805,13 @@ button.btn.xs { padding: 2px 7px; font-size: 11px; }
 .watch-btn:hover { border-color: var(--accent); color: var(--text-primary); }
 .watch-btn.in-watch { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); font-weight: 600; }
 .watch-btn .w-cnt { font-size: 10px; opacity: 0.85; }
+#usInbox .watch-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  font-size: 18px;
+  justify-content: center;
+}
 
 .tv-btn {
   display: inline-block;

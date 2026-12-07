@@ -2283,6 +2283,7 @@ function renderUsInbox() {
     <td class="num" style="text-align:right;" title="EMA60 − 0.75×ATR(14)">${s.exitPrice != null ? Number(s.exitPrice).toFixed(2) : "—"}</td>
     <td style="text-align:center;white-space:nowrap;">${highHtml(s)}</td>
     <td style="text-align:center;">${volHtml(s)}</td>
+    <td style="text-align:center;">${watchBtnHtml(s.code, "US", s.name)}</td>
   </tr>`).join("");
   el.innerHTML = `
     <details class="mailbox" ${usInboxOpen ? "open" : ""} ontoggle="usInboxOpen=this.open">
@@ -2297,6 +2298,7 @@ function renderUsInbox() {
           <th style="text-align:right;">收盤</th><th style="text-align:right;">10日%</th>
           <th style="text-align:center;">化繁為簡</th><th style="text-align:right;">出場價</th>
           <th style="text-align:center;">新高</th><th style="text-align:center;">量能</th>
+          <th style="text-align:center;">關注</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table></div>
