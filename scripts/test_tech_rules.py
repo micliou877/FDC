@@ -245,6 +245,19 @@ def test_simplify_tier_and_inbox_flags():
     flat_highs[-1] = flat_closes[-1]
     assert inbox_bar_flags(flat_highs, lows, flat_closes, volumes)["newHigh20"] is False
 
+    # 約 13 個交易日：EMA60、ATR(14)、52 週新高都還不能算，也不能冒出 NaN。
+    short_n = 13
+    short_closes = [100.0 + i for i in range(short_n)]
+    short_highs = [c * 1.01 for c in short_closes]
+    short_lows = [c * 0.99 for c in short_closes]
+    short_vols = [1_000_000.0] * short_n
+    short = inbox_bar_flags(short_highs, short_lows, short_closes, short_vols)
+    assert short["ema20"] is None and short["ema60"] is None
+    assert short["atr14"] is None and short["exitPrice"] is None and short["tier"] is None
+    assert short["newHigh20"] is None and short["newHigh52w"] is None and short["volSpike"] is None
+    import json
+    json.dumps(short, allow_nan=False)
+
 
 def main():
     test_accepts_clean_pattern()

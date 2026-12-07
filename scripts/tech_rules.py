@@ -133,13 +133,24 @@ def inbox_bar_flags(highs, lows, closes, volumes):
         if avg > 0:
             vol_ratio = volumes[-1] / avg
             vol_flag = volumes[-1] >= 2 * avg
+    def _finite(value, digits):
+        if value is None:
+            return None
+        try:
+            value = float(value)
+        except (TypeError, ValueError):
+            return None
+        if value != value or value in (float("inf"), float("-inf")):
+            return None
+        return round(value, digits)
+
     last = n - 1
     return {
         "tier": tier,
-        "exitPrice": round(exit_px, 4) if exit_px is not None else None,
-        "ema20": round(e20[last], 4) if e20[last] is not None else None,
-        "ema60": round(e60[last], 4) if e60[last] is not None else None,
-        "atr14": round(atr[last], 4) if atr[last] is not None else None,
+        "exitPrice": _finite(exit_px, 4),
+        "ema20": _finite(e20[last], 4),
+        "ema60": _finite(e60[last], 4),
+        "atr14": _finite(atr[last], 4),
         "newHigh20": new20,
         "newHigh52w": new52,
         "volSpike": vol_flag,
