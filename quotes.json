@@ -1,26 +1,26 @@
 {
- "updated": "2026-12-11 14:50:49",
+ "updated": "2026-12-14 08:59:52",
  "quotes": {
   "0050": {
    "market": "TWSE",
    "price": 86.15,
-   "pct1": -4.75,
-   "pct5": -13.16,
-   "pct10": -7.22,
-   "amount": 332.47,
-   "volTrend": 0.694,
-   "close5Ref": 99.2,
-   "close10Ref": 92.85,
+   "pct1": -5.43,
+   "pct5": -10.63,
+   "pct10": -6.76,
+   "amount": 335.07,
+   "volTrend": 0.693,
+   "close5Ref": 96.4,
+   "close10Ref": 92.4,
    "priorHigh": 116.5,
    "newHigh": false,
    "newHighDays": 60,
    "asOfDate": "2026-12-11",
-   "ema20": 94.2717,
-   "ema60": 99.6118,
+   "ema20": 93.9248,
+   "ema60": 99.3274,
    "ema60Up": false,
-   "distEma20": -8.62,
+   "distEma20": -8.28,
    "ret3m": -21.43,
-   "ret6m": -16.76,
+   "ret6m": -14.06,
    "high52w": 116.5,
    "newHigh52w": false,
    "brk": null,
@@ -31,28 +31,28 @@
   "00631L": {
    "market": "TWSE",
    "price": 21.6,
-   "pct1": -10.56,
-   "pct5": -25.57,
-   "pct10": -15.29,
-   "amount": 174.62,
-   "volTrend": 0.829,
-   "close5Ref": 29.02,
-   "close10Ref": 25.5,
+   "pct1": -12.09,
+   "pct5": -21.11,
+   "pct10": -14.96,
+   "amount": 175.27,
+   "volTrend": 0.814,
+   "close5Ref": 27.38,
+   "close10Ref": 25.4,
    "priorHigh": 41.89,
    "newHigh": false,
    "newHighDays": 60,
    "asOfDate": "2026-12-11",
-   "ema20": 26.565,
-   "ema60": 30.5682,
+   "ema20": 26.3481,
+   "ema60": 30.3683,
    "ema60Up": false,
-   "distEma20": -18.69,
-   "ret3m": -42.38,
-   "ret6m": -39.05,
+   "distEma20": -18.02,
+   "ret3m": -42.46,
+   "ret6m": -35.39,
    "high52w": 41.89,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 5,
-   "rs6": 14,
+   "rs3": 7,
+   "rs6": 22,
    "pe": null,
    "pb": null,
    "dy": null
@@ -63,7 +63,7 @@
    "pct1": -0.38,
    "pct5": 3.57,
    "pct10": 0.64,
-   "amount": 5.57,
+   "amount": 5.58,
    "volTrend": 0.49,
    "close5Ref": 75.7,
    "close10Ref": 77.9,
@@ -80,11 +80,11 @@
    "high52w": 81.1,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 88,
-   "rs6": 88,
-   "pe": 18.65,
-   "pb": 3.09,
-   "dy": 3.81
+   "rs3": 90,
+   "rs6": 89,
+   "pe": 18.58,
+   "pb": 3.08,
+   "dy": 3.83
   },
   "1229": {
    "market": "TWSE",
@@ -109,11 +109,11 @@
    "high52w": 47.4504,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 79,
-   "rs6": 82,
-   "pe": 13.08,
-   "pb": 1.16,
-   "dy": 4.73
+   "rs3": 84,
+   "rs6": 85,
+   "pe": 12.71,
+   "pb": 1.13,
+   "dy": 4.87
   },
   "1301": {
    "market": "TWSE",
@@ -121,7 +121,7 @@
    "pct1": -6.2,
    "pct5": -8.79,
    "pct10": -6.82,
-   "amount": 17.86,
+   "amount": 17.88,
    "volTrend": 0.951,
    "close5Ref": 61.4,
    "close10Ref": 60.1,
@@ -138,11 +138,11 @@
    "high52w": 88.9,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 43,
+   "rs3": 51,
    "rs6": 95,
-   "pe": 22.61,
-   "pb": 0.56,
-   "dy": 0.84
+   "pe": 21.21,
+   "pb": 0.52,
+   "dy": 0.89
   },
   "1303": {
    "market": "TWSE",
@@ -150,8 +150,8 @@
    "pct1": -9.92,
    "pct5": -15.4,
    "pct10": -7.68,
-   "amount": 89.19,
-   "volTrend": 0.754,
+   "amount": 89.28,
+   "volTrend": 0.755,
    "close5Ref": 263.0,
    "close10Ref": 241.0,
    "priorHigh": 349.0,
@@ -167,11 +167,11 @@
    "high52w": 349.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 69,
-   "rs6": 98,
-   "pe": 23.11,
-   "pb": 3.67,
-   "dy": 0.32
+   "rs3": 76,
+   "rs6": 99,
+   "pe": 20.81,
+   "pb": 3.31,
+   "dy": 0.36
   },
   "1304": {
    "market": "TWSE",
@@ -196,11 +196,11 @@
    "high52w": 18.25,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 29,
-   "rs6": 42,
+   "rs3": 37,
+   "rs6": 45,
    "pe": null,
-   "pb": 0.65,
-   "dy": 1.45
+   "pb": 0.62,
+   "dy": 1.5
   },
   "1402": {
    "market": "TWSE",
@@ -225,11 +225,11 @@
    "high52w": 30.35,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 53,
-   "rs6": 66,
-   "pe": 12.11,
-   "pb": 0.58,
-   "dy": 4.84
+   "rs3": 62,
+   "rs6": 70,
+   "pe": 11.83,
+   "pb": 0.57,
+   "dy": 4.96
   },
   "1409": {
    "market": "TWSE",
@@ -237,7 +237,7 @@
    "pct1": -5.37,
    "pct5": -2.31,
    "pct10": 1.44,
-   "amount": 1.71,
+   "amount": 1.72,
    "volTrend": 0.867,
    "close5Ref": 21.65,
    "close10Ref": 20.85,
@@ -254,11 +254,11 @@
    "high52w": 31.7,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 30,
-   "rs6": 51,
-   "pe": 10.21,
-   "pb": 0.67,
-   "dy": 4.03
+   "rs3": 39,
+   "rs6": 55,
+   "pe": 9.66,
+   "pb": 0.64,
+   "dy": 4.26
   },
   "1416": {
    "market": "TWSE",
@@ -283,11 +283,11 @@
    "high52w": 20.15,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 96,
+   "rs3": 97,
    "rs6": 96,
-   "pe": 13.75,
-   "pb": 0.63,
-   "dy": 3.57
+   "pe": 12.59,
+   "pb": 0.58,
+   "dy": 3.9
   },
   "1417": {
    "market": "TWSE",
@@ -296,7 +296,7 @@
    "pct5": -3.16,
    "pct10": -4.47,
    "amount": 0.01,
-   "volTrend": 0.757,
+   "volTrend": 0.759,
    "close5Ref": 7.29,
    "close10Ref": 7.39,
    "priorHigh": 8.16,
@@ -312,11 +312,11 @@
    "high52w": 9.25,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 49,
-   "rs6": 52,
-   "pe": 16.41,
-   "pb": 0.55,
-   "dy": 3.46
+   "rs3": 58,
+   "rs6": 56,
+   "pe": 16.05,
+   "pb": 0.54,
+   "dy": 3.54
   },
   "1437": {
    "market": "TWSE",
@@ -325,7 +325,7 @@
    "pct5": -1.2,
    "pct10": -1.2,
    "amount": 0.02,
-   "volTrend": 0.69,
+   "volTrend": 0.691,
    "close5Ref": 29.25,
    "close10Ref": 29.25,
    "priorHigh": 33.1,
@@ -341,11 +341,11 @@
    "high52w": 34.8,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 62,
-   "rs6": 82,
-   "pe": 7.97,
-   "pb": 0.68,
-   "dy": 3.25
+   "rs3": 69,
+   "rs6": 85,
+   "pe": 7.81,
+   "pb": 0.66,
+   "dy": 3.32
   },
   "1472": {
    "market": "TWSE",
@@ -370,8 +370,8 @@
    "high52w": 97.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 83,
-   "rs6": 82,
+   "rs3": 87,
+   "rs6": 85,
    "pe": 13.04,
    "pb": 2.05,
    "dy": 6.73
@@ -399,11 +399,11 @@
    "high52w": 438.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 96,
-   "rs6": 92,
-   "pe": 15.9,
-   "pb": 3.47,
-   "dy": 3.86
+   "rs3": 97,
+   "rs6": 93,
+   "pe": 16.1,
+   "pb": 3.51,
+   "dy": 3.81
   },
   "1503": {
    "market": "TWSE",
@@ -428,11 +428,11 @@
    "high52w": 268.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 23,
-   "rs6": 30,
-   "pe": 21.46,
-   "pb": 2.18,
-   "dy": 3.09
+   "rs3": 32,
+   "rs6": 33,
+   "pe": 20.6,
+   "pb": 2.09,
+   "dy": 3.22
   },
   "1504": {
    "market": "TWSE",
@@ -440,7 +440,7 @@
    "pct1": -4.75,
    "pct5": -6.03,
    "pct10": -3.11,
-   "amount": 2.59,
+   "amount": 2.6,
    "volTrend": 0.73,
    "close5Ref": 59.7,
    "close10Ref": 57.9,
@@ -457,11 +457,11 @@
    "high52w": 90.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 31,
-   "rs6": 46,
-   "pe": 20.81,
-   "pb": 1.43,
-   "dy": 3.4
+   "rs3": 40,
+   "rs6": 50,
+   "pe": 19.82,
+   "pb": 1.36,
+   "dy": 3.57
   },
   "1513": {
    "market": "TWSE",
@@ -469,8 +469,8 @@
    "pct1": -2.18,
    "pct5": -3.24,
    "pct10": -1.82,
-   "amount": 2.44,
-   "volTrend": 0.599,
+   "amount": 2.45,
+   "volTrend": 0.6,
    "close5Ref": 139.0,
    "close10Ref": 137.0,
    "priorHigh": 169.0,
@@ -486,11 +486,11 @@
    "high52w": 187.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 35,
-   "rs6": 49,
-   "pe": 14.95,
-   "pb": 3.11,
-   "dy": 4.36
+   "rs3": 43,
+   "rs6": 52,
+   "pe": 14.62,
+   "pb": 3.04,
+   "dy": 4.46
   },
   "1514": {
    "market": "TWSE",
@@ -515,11 +515,11 @@
    "high52w": 146.5686,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 14,
-   "rs6": 15,
-   "pe": 21.19,
-   "pb": 3.19,
-   "dy": 2.94
+   "rs3": 19,
+   "rs6": 17,
+   "pe": 20.34,
+   "pb": 3.06,
+   "dy": 3.06
   },
   "1519": {
    "market": "TWSE",
@@ -527,7 +527,7 @@
    "pct1": -2.33,
    "pct5": -12.18,
    "pct10": -0.21,
-   "amount": 6.36,
+   "amount": 6.37,
    "volTrend": 0.601,
    "close5Ref": 550.0,
    "close10Ref": 484.0,
@@ -544,11 +544,11 @@
    "high52w": 981.8182,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 10,
-   "rs6": 24,
-   "pe": 32.3,
-   "pb": 16.25,
-   "dy": 2.43
+   "rs3": 14,
+   "rs6": 26,
+   "pe": 31.55,
+   "pb": 15.87,
+   "dy": 2.48
   },
   "1536": {
    "market": "TWSE",
@@ -573,10 +573,10 @@
    "high52w": 65.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 14,
-   "rs6": 24,
+   "rs3": 19,
+   "rs6": 27,
    "pe": null,
-   "pb": 1.42,
+   "pb": 1.3,
    "dy": null
   },
   "1560": {
@@ -585,7 +585,7 @@
    "pct1": -9.69,
    "pct5": -14.21,
    "pct10": -3.21,
-   "amount": 5.75,
+   "amount": 5.76,
    "volTrend": 0.701,
    "close5Ref": 739.0,
    "close10Ref": 655.0,
@@ -602,11 +602,11 @@
    "high52w": 1040.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 50,
-   "rs6": 86,
-   "pe": 52.54,
-   "pb": 10.23,
-   "dy": 0.7
+   "rs3": 59,
+   "rs6": 88,
+   "pe": 47.46,
+   "pb": 9.24,
+   "dy": 0.78
   },
   "1569": {
    "market": "TPEX",
@@ -614,8 +614,8 @@
    "pct1": -9.93,
    "pct5": -21.89,
    "pct10": -9.69,
-   "amount": 1.24,
-   "volTrend": 0.844,
+   "amount": 1.25,
+   "volTrend": 0.845,
    "close5Ref": 85.9,
    "close10Ref": 74.3,
    "priorHigh": 104.5,
@@ -634,7 +634,7 @@
    "rs3": 97,
    "rs6": 96,
    "pe": null,
-   "pb": 3.67,
+   "pb": 3.31,
    "dy": 0.0
   },
   "1590": {
@@ -643,7 +643,7 @@
    "pct1": -5.2,
    "pct5": -4.81,
    "pct10": -5.58,
-   "amount": 5.82,
+   "amount": 5.83,
    "volTrend": 0.84,
    "close5Ref": 977.0,
    "close10Ref": 985.0,
@@ -660,11 +660,11 @@
    "high52w": 1595.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 14,
-   "rs6": 32,
-   "pe": 17.59,
-   "pb": 3.38,
-   "dy": 2.97
+   "rs3": 20,
+   "rs6": 35,
+   "pe": 16.67,
+   "pb": 3.2,
+   "dy": 3.13
   },
   "1597": {
    "market": "TWSE",
@@ -672,7 +672,7 @@
    "pct1": -7.73,
    "pct5": -7.73,
    "pct10": 11.4,
-   "amount": 1.21,
+   "amount": 1.22,
    "volTrend": 0.911,
    "close5Ref": 116.5,
    "close10Ref": 96.5,
@@ -689,11 +689,11 @@
    "high52w": 221.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 33,
-   "pe": 51.1,
-   "pb": 4.03,
-   "dy": 0.6
+   "rs3": 22,
+   "rs6": 36,
+   "pe": 47.15,
+   "pb": 3.72,
+   "dy": 0.65
   },
   "1603": {
    "market": "TWSE",
@@ -718,11 +718,11 @@
    "high52w": 42.95,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 81,
-   "rs6": 74,
-   "pe": 9.9,
-   "pb": 0.57,
-   "dy": 6.56
+   "rs3": 85,
+   "rs6": 77,
+   "pe": 9.74,
+   "pb": 0.56,
+   "dy": 6.67
   },
   "1605": {
    "market": "TWSE",
@@ -747,11 +747,11 @@
    "high52w": 44.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 18,
-   "rs6": 45,
-   "pe": 5.99,
-   "pb": 0.62,
-   "dy": 1.72
+   "rs3": 25,
+   "rs6": 49,
+   "pe": 5.72,
+   "pb": 0.59,
+   "dy": 1.8
   },
   "1609": {
    "market": "TWSE",
@@ -776,11 +776,11 @@
    "high52w": 47.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 12,
-   "rs6": 29,
-   "pe": 10.15,
-   "pb": 1.09,
-   "dy": 2.61
+   "rs3": 18,
+   "rs6": 31,
+   "pe": 9.83,
+   "pb": 1.06,
+   "dy": 2.7
   },
   "1611": {
    "market": "TWSE",
@@ -805,11 +805,11 @@
    "high52w": 15.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 32,
-   "rs6": 26,
-   "pe": 34.36,
-   "pb": 0.76,
-   "dy": 8.32
+   "rs3": 41,
+   "rs6": 29,
+   "pe": 33.32,
+   "pb": 0.74,
+   "dy": 8.57
   },
   "1612": {
    "market": "TWSE",
@@ -817,7 +817,7 @@
    "pct1": -0.0,
    "pct5": 1.6,
    "pct10": 1.6,
-   "amount": 0.26,
+   "amount": 0.27,
    "volTrend": 1.049,
    "close5Ref": 28.15,
    "close10Ref": 28.15,
@@ -834,8 +834,8 @@
    "high52w": 40.65,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 37,
-   "rs6": 39,
+   "rs3": 45,
+   "rs6": 43,
    "pe": 7.65,
    "pb": 0.87,
    "dy": 8.74
@@ -863,11 +863,11 @@
    "high52w": 54.8,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 63,
-   "rs6": 66,
-   "pe": 7.89,
-   "pb": 1.67,
-   "dy": 6.3
+   "rs3": 70,
+   "rs6": 70,
+   "pe": 7.69,
+   "pb": 1.63,
+   "dy": 6.47
   },
   "1802": {
    "market": "TWSE",
@@ -875,8 +875,8 @@
    "pct1": -7.28,
    "pct5": -9.52,
    "pct10": 6.21,
-   "amount": 111.61,
-   "volTrend": 0.783,
+   "amount": 111.76,
+   "volTrend": 0.784,
    "close5Ref": 66.2,
    "close10Ref": 56.4,
    "priorHigh": 85.1,
@@ -892,10 +892,10 @@
    "high52w": 85.1,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 83,
-   "rs6": 81,
-   "pe": 38.0,
-   "pb": 3.41,
+   "rs3": 87,
+   "rs6": 84,
+   "pe": 35.24,
+   "pb": 3.16,
    "dy": null
   },
   "1815": {
@@ -904,7 +904,7 @@
    "pct1": -7.96,
    "pct5": -17.13,
    "pct10": 0.48,
-   "amount": 31.08,
+   "amount": 31.17,
    "volTrend": 0.849,
    "close5Ref": 125.5,
    "close10Ref": 103.5,
@@ -921,11 +921,11 @@
    "high52w": 154.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 39,
-   "rs6": 93,
-   "pe": 27.56,
-   "pb": 4.77,
-   "dy": 0.88
+   "rs3": 48,
+   "rs6": 94,
+   "pe": 25.37,
+   "pb": 4.39,
+   "dy": 0.96
   },
   "1903": {
    "market": "TWSE",
@@ -950,10 +950,10 @@
    "high52w": 59.8,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 44,
-   "rs6": 54,
-   "pe": 43.23,
-   "pb": 1.56,
+   "rs3": 53,
+   "rs6": 58,
+   "pe": 42.03,
+   "pb": 1.52,
    "dy": null
   },
   "2002": {
@@ -962,8 +962,8 @@
    "pct1": -3.39,
    "pct5": -1.72,
    "pct10": -0.87,
-   "amount": 5.79,
-   "volTrend": 0.559,
+   "amount": 5.81,
+   "volTrend": 0.56,
    "close5Ref": 17.4,
    "close10Ref": 17.25,
    "priorHigh": 19.75,
@@ -979,11 +979,11 @@
    "high52w": 21.25,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 56,
-   "rs6": 67,
-   "pe": 442.5,
-   "pb": 0.9,
-   "dy": 0.85
+   "rs3": 64,
+   "rs6": 71,
+   "pe": 427.5,
+   "pb": 0.87,
+   "dy": 0.88
   },
   "2049": {
    "market": "TWSE",
@@ -991,7 +991,7 @@
    "pct1": -9.87,
    "pct5": -6.96,
    "pct10": 4.93,
-   "amount": 15.27,
+   "amount": 15.28,
    "volTrend": 1.078,
    "close5Ref": 309.0,
    "close10Ref": 274.0,
@@ -1008,11 +1008,11 @@
    "high52w": 409.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 28,
-   "rs6": 61,
-   "pe": 36.17,
-   "pb": 2.78,
-   "dy": 0.63
+   "rs3": 37,
+   "rs6": 65,
+   "pe": 32.6,
+   "pb": 2.5,
+   "dy": 0.7
   },
   "2059": {
    "market": "TWSE",
@@ -1020,7 +1020,7 @@
    "pct1": -9.96,
    "pct5": -18.52,
    "pct10": -16.37,
-   "amount": 14.13,
+   "amount": 14.17,
    "volTrend": 0.55,
    "close5Ref": 7210.0,
    "close10Ref": 7025.0,
@@ -1037,11 +1037,11 @@
    "high52w": 14510.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
-   "rs6": 69,
-   "pe": 24.11,
-   "pb": 13.68,
-   "dy": 0.78
+   "rs3": 3,
+   "rs6": 72,
+   "pe": 21.71,
+   "pb": 12.32,
+   "dy": 0.87
   },
   "2204": {
    "market": "TWSE",
@@ -1066,11 +1066,11 @@
    "high52w": 61.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 56,
-   "rs6": 54,
-   "pe": 8.29,
-   "pb": 0.68,
-   "dy": 7.44
+   "rs3": 63,
+   "rs6": 58,
+   "pe": 8.1,
+   "pb": 0.67,
+   "dy": 7.61
   },
   "2207": {
    "market": "TWSE",
@@ -1078,7 +1078,7 @@
    "pct1": 1.89,
    "pct5": 4.85,
    "pct10": 1.31,
-   "amount": 3.36,
+   "amount": 3.37,
    "volTrend": 0.807,
    "close5Ref": 515.0,
    "close10Ref": 533.0,
@@ -1095,11 +1095,11 @@
    "high52w": 610.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 87,
-   "rs6": 90,
-   "pe": 12.95,
-   "pb": 3.18,
-   "dy": 3.77
+   "rs3": 90,
+   "rs6": 91,
+   "pe": 13.19,
+   "pb": 3.24,
+   "dy": 3.7
   },
   "2208": {
    "market": "TWSE",
@@ -1124,10 +1124,10 @@
    "high52w": 24.35,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 38,
-   "rs6": 58,
-   "pe": 41.03,
-   "pb": 2.69,
+   "rs3": 47,
+   "rs6": 62,
+   "pe": 39.74,
+   "pb": 2.61,
    "dy": null
   },
   "2221": {
@@ -1136,8 +1136,8 @@
    "pct1": 2.43,
    "pct5": 3.27,
    "pct10": 11.95,
-   "amount": 16.51,
-   "volTrend": 0.881,
+   "amount": 16.55,
+   "volTrend": 0.883,
    "close5Ref": 122.5,
    "close10Ref": 113.0,
    "priorHigh": 197.5,
@@ -1153,11 +1153,11 @@
    "high52w": 197.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 97,
+   "rs3": 98,
    "rs6": 99,
-   "pe": 27.51,
-   "pb": 4.36,
-   "dy": 1.21
+   "pe": 28.17,
+   "pb": 4.47,
+   "dy": 1.19
   },
   "2231": {
    "market": "TWSE",
@@ -1182,11 +1182,11 @@
    "high52w": 142.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 46,
-   "rs6": 51,
+   "rs3": 55,
+   "rs6": 54,
    "pe": null,
-   "pb": 3.03,
-   "dy": 0.64
+   "pb": 2.96,
+   "dy": 0.65
   },
   "2233": {
    "market": "TWSE",
@@ -1211,11 +1211,11 @@
    "high52w": 381.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 4,
+   "rs3": 6,
    "rs6": 1,
-   "pe": 17.03,
-   "pb": 1.43,
-   "dy": 4.01
+   "pe": 15.65,
+   "pb": 1.31,
+   "dy": 4.36
   },
   "2236": {
    "market": "TWSE",
@@ -1240,11 +1240,11 @@
    "high52w": 180.1463,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 20,
+   "rs3": 22,
+   "rs6": 22,
    "pe": null,
-   "pb": 2.27,
-   "dy": 0.7
+   "pb": 2.15,
+   "dy": 0.74
   },
   "2301": {
    "market": "TWSE",
@@ -1252,7 +1252,7 @@
    "pct1": -6.87,
    "pct5": -9.86,
    "pct10": 0.51,
-   "amount": 21.18,
+   "amount": 21.21,
    "volTrend": 0.613,
    "close5Ref": 218.0,
    "close10Ref": 195.5,
@@ -1269,11 +1269,11 @@
    "high52w": 317.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 11,
-   "rs6": 69,
-   "pe": 21.57,
-   "pb": 4.91,
-   "dy": 2.37
+   "rs3": 16,
+   "rs6": 72,
+   "pe": 20.09,
+   "pb": 4.58,
+   "dy": 2.54
   },
   "2303": {
    "market": "TWSE",
@@ -1281,8 +1281,8 @@
    "pct1": -5.33,
    "pct5": -8.85,
    "pct10": -4.69,
-   "amount": 56.8,
-   "volTrend": 0.542,
+   "amount": 56.95,
+   "volTrend": 0.543,
    "close5Ref": 91.5,
    "close10Ref": 87.5,
    "priorHigh": 161.5,
@@ -1298,11 +1298,11 @@
    "high52w": 178.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 28,
-   "pe": 13.01,
-   "pb": 2.35,
-   "dy": 2.96
+   "rs3": 8,
+   "rs6": 31,
+   "pe": 12.32,
+   "pb": 2.22,
+   "dy": 3.13
   },
   "2308": {
    "market": "TWSE",
@@ -1310,7 +1310,7 @@
    "pct1": -8.61,
    "pct5": -20.42,
    "pct10": -15.11,
-   "amount": 167.11,
+   "amount": 167.28,
    "volTrend": 0.725,
    "close5Ref": 1200.0,
    "close10Ref": 1125.0,
@@ -1327,11 +1327,11 @@
    "high52w": 2520.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
+   "rs3": 5,
    "rs6": 3,
-   "pe": 31.38,
-   "pb": 8.53,
-   "dy": 1.11
+   "pe": 28.68,
+   "pb": 7.8,
+   "dy": 1.21
   },
   "2313": {
    "market": "TWSE",
@@ -1339,7 +1339,7 @@
    "pct1": -9.96,
    "pct5": -6.22,
    "pct10": 10.3,
-   "amount": 42.58,
+   "amount": 42.61,
    "volTrend": 0.38,
    "close5Ref": 217.0,
    "close10Ref": 184.5,
@@ -1356,11 +1356,11 @@
    "high52w": 298.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 57,
-   "rs6": 43,
-   "pe": 37.42,
-   "pb": 4.67,
-   "dy": 1.24
+   "rs3": 65,
+   "rs6": 46,
+   "pe": 33.69,
+   "pb": 4.21,
+   "dy": 1.38
   },
   "2316": {
    "market": "TWSE",
@@ -1368,7 +1368,7 @@
    "pct1": -4.81,
    "pct5": -2.28,
    "pct10": 4.9,
-   "amount": 10.5,
+   "amount": 10.51,
    "volTrend": 0.904,
    "close5Ref": 131.5,
    "close10Ref": 122.5,
@@ -1385,11 +1385,11 @@
    "high52w": 234.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 33,
-   "rs6": 49,
-   "pe": 8.56,
-   "pb": 1.56,
-   "dy": 1.48
+   "rs3": 41,
+   "rs6": 52,
+   "pe": 8.14,
+   "pb": 1.48,
+   "dy": 1.56
   },
   "2317": {
    "market": "TWSE",
@@ -1397,8 +1397,8 @@
    "pct1": -3.29,
    "pct5": -7.62,
    "pct10": -5.94,
-   "amount": 68.87,
-   "volTrend": 0.643,
+   "amount": 69.23,
+   "volTrend": 0.644,
    "close5Ref": 223.0,
    "close10Ref": 219.0,
    "priorHigh": 256.0,
@@ -1414,11 +1414,11 @@
    "high52w": 309.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 38,
-   "rs6": 42,
-   "pe": 12.89,
-   "pb": 1.51,
-   "dy": 3.37
+   "rs3": 46,
+   "rs6": 46,
+   "pe": 12.46,
+   "pb": 1.46,
+   "dy": 3.48
   },
   "2324": {
    "market": "TWSE",
@@ -1426,8 +1426,8 @@
    "pct1": -3.78,
    "pct5": -7.98,
    "pct10": -9.87,
-   "amount": 5.71,
-   "volTrend": 0.662,
+   "amount": 5.75,
+   "volTrend": 0.663,
    "close5Ref": 26.3,
    "close10Ref": 26.85,
    "priorHigh": 37.95,
@@ -1443,11 +1443,11 @@
    "high52w": 47.05,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 21,
-   "pe": 12.03,
-   "pb": 0.78,
-   "dy": 4.37
+   "rs3": 11,
+   "rs6": 23,
+   "pe": 11.58,
+   "pb": 0.75,
+   "dy": 4.55
   },
   "2327": {
    "market": "TWSE",
@@ -1455,8 +1455,8 @@
    "pct1": -9.93,
    "pct5": -13.8,
    "pct10": -3.78,
-   "amount": 73.48,
-   "volTrend": 0.682,
+   "amount": 73.66,
+   "volTrend": 0.683,
    "close5Ref": 384.0,
    "close10Ref": 344.0,
    "priorHigh": 647.0,
@@ -1472,11 +1472,11 @@
    "high52w": 1140.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 2,
-   "pe": 20.93,
-   "pb": 3.98,
-   "dy": 1.63
+   "rs3": 8,
+   "rs6": 3,
+   "pe": 18.85,
+   "pb": 3.59,
+   "dy": 1.81
   },
   "2329": {
    "market": "TWSE",
@@ -1485,7 +1485,7 @@
    "pct5": -14.24,
    "pct10": -8.98,
    "amount": 0.8,
-   "volTrend": 0.828,
+   "volTrend": 0.829,
    "close5Ref": 33.7,
    "close10Ref": 31.75,
    "priorHigh": 45.4,
@@ -1501,11 +1501,11 @@
    "high52w": 69.9,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 12,
-   "rs6": 9,
-   "pe": 14.83,
-   "pb": 1.24,
-   "dy": 3.19
+   "rs3": 17,
+   "rs6": 10,
+   "pe": 13.7,
+   "pb": 1.14,
+   "dy": 3.46
   },
   "2330": {
    "market": "TWSE",
@@ -1513,8 +1513,8 @@
    "pct1": -4.74,
    "pct5": -11.06,
    "pct10": -7.8,
-   "amount": 754.47,
-   "volTrend": 0.742,
+   "amount": 758.39,
+   "volTrend": 0.743,
    "close5Ref": 2260.0,
    "close10Ref": 2180.0,
    "priorHigh": 2585.0,
@@ -1530,11 +1530,11 @@
    "high52w": 2585.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 37,
-   "rs6": 63,
-   "pe": 21.48,
-   "pb": 7.82,
-   "dy": 1.04
+   "rs3": 46,
+   "rs6": 67,
+   "pe": 20.46,
+   "pb": 7.45,
+   "dy": 1.09
   },
   "2337": {
    "market": "TWSE",
@@ -1542,7 +1542,7 @@
    "pct1": -7.53,
    "pct5": -14.48,
    "pct10": -6.12,
-   "amount": 13.03,
+   "amount": 13.06,
    "volTrend": 0.595,
    "close5Ref": 71.8,
    "close10Ref": 65.4,
@@ -1559,10 +1559,10 @@
    "high52w": 185.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
+   "rs3": 3,
    "rs6": 4,
-   "pe": 6.54,
-   "pb": 1.8,
+   "pe": 6.04,
+   "pb": 1.66,
    "dy": null
   },
   "2344": {
@@ -1571,7 +1571,7 @@
    "pct1": -7.34,
    "pct5": -14.41,
    "pct10": -2.88,
-   "amount": 54.46,
+   "amount": 54.58,
    "volTrend": 0.876,
    "close5Ref": 118.0,
    "close10Ref": 104.0,
@@ -1588,11 +1588,11 @@
    "high52w": 222.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 4,
-   "rs6": 25,
-   "pe": 7.02,
-   "pb": 2.37,
-   "dy": 0.46
+   "rs3": 6,
+   "rs6": 27,
+   "pe": 6.51,
+   "pb": 2.19,
+   "dy": 0.5
   },
   "2345": {
    "market": "TWSE",
@@ -1600,8 +1600,8 @@
    "pct1": -8.9,
    "pct5": -1.92,
    "pct10": -0.9,
-   "amount": 80.72,
-   "volTrend": 1.057,
+   "amount": 80.87,
+   "volTrend": 1.058,
    "close5Ref": 1565.0,
    "close10Ref": 1549.0,
    "priorHigh": 2130.0,
@@ -1617,11 +1617,11 @@
    "high52w": 2750.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 24,
-   "rs6": 20,
-   "pe": 23.07,
-   "pb": 11.48,
-   "dy": 0.89
+   "rs3": 33,
+   "rs6": 22,
+   "pe": 21.02,
+   "pb": 10.46,
+   "dy": 0.98
   },
   "2353": {
    "market": "TWSE",
@@ -1629,8 +1629,8 @@
    "pct1": -2.83,
    "pct5": -3.0,
    "pct10": -0.72,
-   "amount": 2.86,
-   "volTrend": 0.537,
+   "amount": 2.87,
+   "volTrend": 0.538,
    "close5Ref": 28.3,
    "close10Ref": 27.65,
    "priorHigh": 33.15,
@@ -1646,11 +1646,11 @@
    "high52w": 43.4,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 49,
-   "rs6": 38,
-   "pe": 13.99,
-   "pb": 1.06,
-   "dy": 4.6
+   "rs3": 58,
+   "rs6": 41,
+   "pe": 13.59,
+   "pb": 1.03,
+   "dy": 4.74
   },
   "2355": {
    "market": "TWSE",
@@ -1658,7 +1658,7 @@
    "pct1": -9.35,
    "pct5": -18.34,
    "pct10": 1.52,
-   "amount": 23.87,
+   "amount": 23.89,
    "volTrend": 1.231,
    "close5Ref": 73.6,
    "close10Ref": 59.2,
@@ -1676,10 +1676,10 @@
    "newHigh52w": false,
    "brk": null,
    "rs3": 97,
-   "rs6": 91,
-   "pe": 21.67,
-   "pb": 1.45,
-   "dy": 1.51
+   "rs6": 92,
+   "pe": 19.64,
+   "pb": 1.32,
+   "dy": 1.66
   },
   "2356": {
    "market": "TWSE",
@@ -1687,8 +1687,8 @@
    "pct1": -3.03,
    "pct5": -4.54,
    "pct10": -4.65,
-   "amount": 3.98,
-   "volTrend": 0.516,
+   "amount": 3.99,
+   "volTrend": 0.517,
    "close5Ref": 41.85,
    "close10Ref": 41.9,
    "priorHigh": 63.8,
@@ -1704,11 +1704,11 @@
    "high52w": 85.4,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 14,
-   "pe": 13.51,
-   "pb": 1.83,
-   "dy": 4.85
+   "rs3": 11,
+   "rs6": 16,
+   "pe": 13.1,
+   "pb": 1.77,
+   "dy": 5.01
   },
   "2357": {
    "market": "TWSE",
@@ -1716,7 +1716,7 @@
    "pct1": -2.34,
    "pct5": -6.02,
    "pct10": -6.13,
-   "amount": 31.6,
+   "amount": 31.61,
    "volTrend": 0.777,
    "close5Ref": 798.0,
    "close10Ref": 799.0,
@@ -1733,11 +1733,11 @@
    "high52w": 1025.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 26,
-   "rs6": 73,
-   "pe": 9.22,
-   "pb": 1.62,
-   "dy": 5.47
+   "rs3": 34,
+   "rs6": 75,
+   "pe": 9.0,
+   "pb": 1.58,
+   "dy": 5.6
   },
   "2359": {
    "market": "TWSE",
@@ -1745,8 +1745,8 @@
    "pct1": 2.0,
    "pct5": 8.97,
    "pct10": 35.82,
-   "amount": 45.78,
-   "volTrend": 2.463,
+   "amount": 45.86,
+   "volTrend": 2.465,
    "close5Ref": 93.6,
    "close10Ref": 75.1,
    "priorHigh": 132.0,
@@ -1762,11 +1762,11 @@
    "high52w": 177.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 25,
-   "rs6": 37,
-   "pe": 16.56,
-   "pb": 2.65,
-   "dy": 1.0
+   "rs3": 34,
+   "rs6": 40,
+   "pe": 16.89,
+   "pb": 2.71,
+   "dy": 0.98
   },
   "2360": {
    "market": "TWSE",
@@ -1774,8 +1774,8 @@
    "pct1": -9.82,
    "pct5": -21.4,
    "pct10": -5.61,
-   "amount": 8.21,
-   "volTrend": 0.733,
+   "amount": 8.23,
+   "volTrend": 0.734,
    "close5Ref": 1285.0,
    "close10Ref": 1070.0,
    "priorHigh": 2440.0,
@@ -1791,11 +1791,11 @@
    "high52w": 2625.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 1,
+   "rs3": 2,
    "rs6": 4,
-   "pe": 27.61,
-   "pb": 12.3,
-   "dy": 1.74
+   "pe": 24.9,
+   "pb": 11.09,
+   "dy": 1.93
   },
   "2367": {
    "market": "TWSE",
@@ -1820,11 +1820,11 @@
    "high52w": 78.2,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 46,
+   "rs3": 54,
    "rs6": 11,
    "pe": null,
-   "pb": 2.29,
-   "dy": 0.5
+   "pb": 2.06,
+   "dy": 0.56
   },
   "2368": {
    "market": "TWSE",
@@ -1832,8 +1832,8 @@
    "pct1": -9.87,
    "pct5": -25.35,
    "pct10": -30.25,
-   "amount": 40.97,
-   "volTrend": 0.978,
+   "amount": 41.02,
+   "volTrend": 0.979,
    "close5Ref": 868.0,
    "close10Ref": 929.0,
    "priorHigh": 1285.0,
@@ -1849,11 +1849,11 @@
    "high52w": 1495.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
+   "rs3": 8,
    "rs6": 4,
-   "pe": 21.56,
-   "pb": 7.1,
-   "dy": 1.36
+   "pe": 19.43,
+   "pb": 6.4,
+   "dy": 1.51
   },
   "2371": {
    "market": "TWSE",
@@ -1878,10 +1878,10 @@
    "high52w": 42.75,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 44,
-   "rs6": 53,
+   "rs3": 53,
+   "rs6": 56,
    "pe": null,
-   "pb": 1.06,
+   "pb": 1.01,
    "dy": null
   },
   "2375": {
@@ -1907,11 +1907,11 @@
    "high52w": 232.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 5,
-   "pe": 16.5,
-   "pb": 0.87,
-   "dy": 1.4
+   "rs3": 12,
+   "rs6": 6,
+   "pe": 15.12,
+   "pb": 0.8,
+   "dy": 1.53
   },
   "2376": {
    "market": "TWSE",
@@ -1919,8 +1919,8 @@
    "pct1": -3.42,
    "pct5": -12.57,
    "pct10": -17.37,
-   "amount": 19.52,
-   "volTrend": 0.959,
+   "amount": 19.54,
+   "volTrend": 0.96,
    "close5Ref": 258.5,
    "close10Ref": 273.5,
    "priorHigh": 388.5,
@@ -1936,11 +1936,11 @@
    "high52w": 399.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 9,
-   "rs6": 21,
-   "pe": 6.7,
-   "pb": 2.13,
-   "dy": 5.13
+   "rs3": 13,
+   "rs6": 24,
+   "pe": 6.47,
+   "pb": 2.05,
+   "dy": 5.31
   },
   "2377": {
    "market": "TWSE",
@@ -1965,11 +1965,11 @@
    "high52w": 169.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 24,
-   "rs6": 65,
-   "pe": 8.71,
-   "pb": 1.69,
-   "dy": 3.37
+   "rs3": 33,
+   "rs6": 68,
+   "pe": 8.32,
+   "pb": 1.61,
+   "dy": 3.53
   },
   "2379": {
    "market": "TWSE",
@@ -1977,7 +1977,7 @@
    "pct1": -7.35,
    "pct5": -7.61,
    "pct10": -14.83,
-   "amount": 31.14,
+   "amount": 31.16,
    "volTrend": 0.813,
    "close5Ref": 696.0,
    "close10Ref": 755.0,
@@ -1994,11 +1994,11 @@
    "high52w": 900.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 62,
-   "rs6": 81,
-   "pe": 23.99,
-   "pb": 6.54,
-   "dy": 3.6
+   "rs3": 69,
+   "rs6": 84,
+   "pe": 22.23,
+   "pb": 6.06,
+   "dy": 3.89
   },
   "2382": {
    "market": "TWSE",
@@ -2006,8 +2006,8 @@
    "pct1": -2.43,
    "pct5": -3.15,
    "pct10": -5.94,
-   "amount": 22.57,
-   "volTrend": 0.583,
+   "amount": 22.6,
+   "volTrend": 0.584,
    "close5Ref": 270.0,
    "close10Ref": 278.0,
    "priorHigh": 344.5,
@@ -2023,11 +2023,11 @@
    "high52w": 417.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 25,
-   "rs6": 26,
-   "pe": 10.93,
-   "pb": 3.19,
-   "dy": 5.82
+   "rs3": 34,
+   "rs6": 28,
+   "pe": 10.67,
+   "pb": 3.11,
+   "dy": 5.97
   },
   "2383": {
    "market": "TWSE",
@@ -2035,7 +2035,7 @@
    "pct1": -9.57,
    "pct5": -19.69,
    "pct10": -0.42,
-   "amount": 102.14,
+   "amount": 102.58,
    "volTrend": 0.738,
    "close5Ref": 4470.0,
    "close10Ref": 3605.0,
@@ -2052,11 +2052,11 @@
    "high52w": 6350.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 11,
-   "rs6": 33,
-   "pe": 42.53,
-   "pb": 19.36,
-   "dy": 0.63
+   "rs3": 16,
+   "rs6": 35,
+   "pe": 38.46,
+   "pb": 17.51,
+   "dy": 0.7
   },
   "2395": {
    "market": "TWSE",
@@ -2064,7 +2064,7 @@
    "pct1": -3.71,
    "pct5": 5.36,
    "pct10": 7.99,
-   "amount": 17.99,
+   "amount": 18.02,
    "volTrend": 1.287,
    "close5Ref": 616.0,
    "close10Ref": 601.0,
@@ -2081,11 +2081,11 @@
    "high52w": 740.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 83,
+   "rs3": 87,
    "rs6": 96,
-   "pe": 34.13,
-   "pb": 9.35,
-   "dy": 1.66
+   "pe": 32.86,
+   "pb": 9.01,
+   "dy": 1.72
   },
   "2397": {
    "market": "TWSE",
@@ -2110,11 +2110,11 @@
    "high52w": 68.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 85,
-   "rs6": 78,
-   "pe": 18.18,
-   "pb": 1.95,
-   "dy": 4.01
+   "rs3": 89,
+   "rs6": 80,
+   "pe": 17.98,
+   "pb": 1.93,
+   "dy": 4.06
   },
   "2401": {
    "market": "TWSE",
@@ -2139,10 +2139,10 @@
    "high52w": 34.9,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 24,
-   "rs6": 37,
-   "pe": 28.08,
-   "pb": 1.38,
+   "rs3": 32,
+   "rs6": 40,
+   "pe": 26.1,
+   "pb": 1.28,
    "dy": null
   },
   "2404": {
@@ -2151,7 +2151,7 @@
    "pct1": -8.9,
    "pct5": -9.74,
    "pct10": -5.17,
-   "amount": 15.22,
+   "amount": 15.23,
    "volTrend": 0.965,
    "close5Ref": 975.0,
    "close10Ref": 928.0,
@@ -2168,11 +2168,11 @@
    "high52w": 1385.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 40,
-   "rs6": 39,
-   "pe": 12.98,
-   "pb": 8.1,
-   "dy": 4.14
+   "rs3": 48,
+   "rs6": 43,
+   "pe": 11.82,
+   "pb": 7.38,
+   "dy": 4.55
   },
   "2408": {
    "market": "TWSE",
@@ -2180,7 +2180,7 @@
    "pct1": -6.77,
    "pct5": -15.48,
    "pct10": -1.62,
-   "amount": 97.48,
+   "amount": 97.7,
    "volTrend": 0.826,
    "close5Ref": 358.5,
    "close10Ref": 308.0,
@@ -2197,11 +2197,11 @@
    "high52w": 543.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 5,
-   "rs6": 66,
-   "pe": 6.41,
-   "pb": 2.73,
-   "dy": 0.42
+   "rs3": 7,
+   "rs6": 70,
+   "pe": 5.98,
+   "pb": 2.55,
+   "dy": 0.45
   },
   "2409": {
    "market": "TWSE",
@@ -2209,8 +2209,8 @@
    "pct1": -5.82,
    "pct5": -12.88,
    "pct10": -9.04,
-   "amount": 18.45,
-   "volTrend": 0.575,
+   "amount": 18.51,
+   "volTrend": 0.576,
    "close5Ref": 26.0,
    "close10Ref": 24.9,
    "priorHigh": 40.45,
@@ -2226,11 +2226,11 @@
    "high52w": 40.45,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 21,
-   "rs6": 80,
-   "pe": 300.63,
-   "pb": 1.2,
-   "dy": 1.66
+   "rs3": 29,
+   "rs6": 82,
+   "pe": 283.13,
+   "pb": 1.13,
+   "dy": 1.77
   },
   "2412": {
    "market": "TWSE",
@@ -2238,7 +2238,7 @@
    "pct1": -0.3,
    "pct5": 4.66,
    "pct10": 1.81,
-   "amount": 14.88,
+   "amount": 14.91,
    "volTrend": 0.416,
    "close5Ref": 161.0,
    "close10Ref": 165.5,
@@ -2255,11 +2255,11 @@
    "high52w": 169.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 95,
+   "rs3": 96,
    "rs6": 93,
-   "pe": 31.01,
-   "pb": 3.47,
-   "dy": 3.08
+   "pe": 30.92,
+   "pb": 3.46,
+   "dy": 3.09
   },
   "2419": {
    "market": "TWSE",
@@ -2284,10 +2284,10 @@
    "high52w": 37.75,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 35,
-   "rs6": 43,
-   "pe": 106.82,
-   "pb": 1.53,
+   "rs3": 43,
+   "rs6": 46,
+   "pe": 99.32,
+   "pb": 1.43,
    "dy": null
   },
   "2421": {
@@ -2313,11 +2313,11 @@
    "high52w": 179.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 15,
-   "rs6": 49,
-   "pe": 12.39,
-   "pb": 3.1,
-   "dy": 4.23
+   "rs3": 21,
+   "rs6": 52,
+   "pe": 11.84,
+   "pb": 2.97,
+   "dy": 4.42
   },
   "2428": {
    "market": "TWSE",
@@ -2342,11 +2342,11 @@
    "high52w": 343.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 7,
-   "pe": 11.0,
-   "pb": 1.64,
-   "dy": 3.71
+   "rs3": 9,
+   "rs6": 8,
+   "pe": 10.27,
+   "pb": 1.54,
+   "dy": 3.97
   },
   "2429": {
    "market": "TWSE",
@@ -2355,7 +2355,7 @@
    "pct5": -12.45,
    "pct10": -13.46,
    "amount": 0.06,
-   "volTrend": 0.981,
+   "volTrend": 0.982,
    "close5Ref": 25.7,
    "close10Ref": 26.0,
    "priorHigh": 38.2,
@@ -2371,10 +2371,10 @@
    "high52w": 86.8,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
+   "rs3": 29,
    "rs6": 11,
    "pe": null,
-   "pb": 3.08,
+   "pb": 2.78,
    "dy": null
   },
   "2436": {
@@ -2383,7 +2383,7 @@
    "pct1": -5.43,
    "pct5": -11.1,
    "pct10": -3.89,
-   "amount": 0.74,
+   "amount": 0.75,
    "volTrend": 0.717,
    "close5Ref": 50.0,
    "close10Ref": 46.25,
@@ -2400,11 +2400,11 @@
    "high52w": 80.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 9,
-   "rs6": 26,
-   "pe": 8.56,
-   "pb": 1.7,
-   "dy": 4.17
+   "rs3": 13,
+   "rs6": 29,
+   "pe": 8.1,
+   "pb": 1.6,
+   "dy": 4.41
   },
   "2449": {
    "market": "TWSE",
@@ -2412,8 +2412,8 @@
    "pct1": -9.17,
    "pct5": -18.66,
    "pct10": -11.14,
-   "amount": 18.27,
-   "volTrend": 0.615,
+   "amount": 18.34,
+   "volTrend": 0.616,
    "close5Ref": 201.0,
    "close10Ref": 184.0,
    "priorHigh": 317.0,
@@ -2429,11 +2429,11 @@
    "high52w": 337.1429,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 17,
-   "pe": 23.9,
-   "pb": 3.52,
-   "dy": 0.83
+   "rs3": 9,
+   "rs6": 20,
+   "pe": 21.71,
+   "pb": 3.19,
+   "dy": 0.92
   },
   "2451": {
    "market": "TWSE",
@@ -2458,11 +2458,11 @@
    "high52w": 363.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 24,
-   "rs6": 36,
-   "pe": 3.31,
-   "pb": 2.2,
-   "dy": 5.09
+   "rs3": 33,
+   "rs6": 39,
+   "pe": 3.12,
+   "pb": 2.07,
+   "dy": 5.39
   },
   "2453": {
    "market": "TWSE",
@@ -2471,7 +2471,7 @@
    "pct5": -7.63,
    "pct10": 7.08,
    "amount": 1.47,
-   "volTrend": 0.712,
+   "volTrend": 0.713,
    "close5Ref": 65.5,
    "close10Ref": 56.5,
    "priorHigh": 65.7,
@@ -2488,10 +2488,10 @@
    "newHigh52w": false,
    "brk": null,
    "rs3": 95,
-   "rs6": 89,
-   "pe": 19.61,
-   "pb": 2.91,
-   "dy": 4.3
+   "rs6": 90,
+   "pe": 18.22,
+   "pb": 2.71,
+   "dy": 4.63
   },
   "2454": {
    "market": "TWSE",
@@ -2499,8 +2499,8 @@
    "pct1": -8.17,
    "pct5": -9.48,
    "pct10": -5.3,
-   "amount": 352.75,
-   "volTrend": 0.68,
+   "amount": 354.96,
+   "volTrend": 0.681,
    "close5Ref": 3850.0,
    "close10Ref": 3680.0,
    "priorHigh": 5285.0,
@@ -2516,11 +2516,11 @@
    "high52w": 5285.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 23,
-   "rs6": 53,
-   "pe": 61.04,
-   "pb": 13.02,
-   "dy": 1.41
+   "rs3": 31,
+   "rs6": 56,
+   "pe": 56.06,
+   "pb": 11.96,
+   "dy": 1.54
   },
   "2455": {
    "market": "TWSE",
@@ -2528,7 +2528,7 @@
    "pct1": -9.79,
    "pct5": -13.94,
    "pct10": 4.36,
-   "amount": 8.79,
+   "amount": 8.83,
    "volTrend": 0.946,
    "close5Ref": 348.0,
    "close10Ref": 287.0,
@@ -2545,11 +2545,11 @@
    "high52w": 606.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 5,
-   "rs6": 53,
-   "pe": 66.67,
-   "pb": 14.59,
-   "dy": 0.79
+   "rs3": 7,
+   "rs6": 57,
+   "pe": 60.14,
+   "pb": 13.16,
+   "dy": 0.87
   },
   "2458": {
    "market": "TWSE",
@@ -2574,11 +2574,11 @@
    "high52w": 189.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 31,
-   "rs6": 28,
-   "pe": 12.12,
-   "pb": 2.91,
-   "dy": 6.83
+   "rs3": 40,
+   "rs6": 31,
+   "pe": 12.06,
+   "pb": 2.9,
+   "dy": 6.86
   },
   "2464": {
    "market": "TWSE",
@@ -2586,7 +2586,7 @@
    "pct1": -9.76,
    "pct5": -6.98,
    "pct10": 23.33,
-   "amount": 19.62,
+   "amount": 19.63,
    "volTrend": 1.662,
    "close5Ref": 179.0,
    "close10Ref": 135.0,
@@ -2603,11 +2603,11 @@
    "high52w": 222.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 44,
+   "rs3": 52,
    "rs6": 92,
-   "pe": 60.49,
-   "pb": 5.3,
-   "dy": 0.25
+   "pe": 54.59,
+   "pb": 4.78,
+   "dy": 0.28
   },
   "2467": {
    "market": "TWSE",
@@ -2634,9 +2634,9 @@
    "brk": null,
    "rs3": 2,
    "rs6": 5,
-   "pe": 23.93,
-   "pb": 3.04,
-   "dy": 1.89
+   "pe": 21.54,
+   "pb": 2.74,
+   "dy": 2.1
   },
   "2471": {
    "market": "TWSE",
@@ -2644,7 +2644,7 @@
    "pct1": -5.0,
    "pct5": -13.14,
    "pct10": 18.75,
-   "amount": 37.54,
+   "amount": 37.59,
    "volTrend": 1.633,
    "close5Ref": 87.5,
    "close10Ref": 64.0,
@@ -2662,10 +2662,10 @@
    "newHigh52w": false,
    "brk": null,
    "rs3": 98,
-   "rs6": 96,
-   "pe": 16.0,
-   "pb": 4.04,
-   "dy": 4.14
+   "rs6": 97,
+   "pe": 15.2,
+   "pb": 3.84,
+   "dy": 4.36
   },
   "2472": {
    "market": "TWSE",
@@ -2690,11 +2690,11 @@
    "high52w": 453.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
+   "rs3": 9,
    "rs6": 2,
-   "pe": 13.64,
-   "pb": 2.3,
-   "dy": 2.46
+   "pe": 12.34,
+   "pb": 2.08,
+   "dy": 2.71
   },
   "2474": {
    "market": "TWSE",
@@ -2719,11 +2719,11 @@
    "high52w": 257.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 78,
-   "rs6": 78,
-   "pe": 15.85,
-   "pb": 0.81,
-   "dy": 5.06
+   "rs3": 83,
+   "rs6": 81,
+   "pe": 15.65,
+   "pb": 0.8,
+   "dy": 5.12
   },
   "2478": {
    "market": "TWSE",
@@ -2732,7 +2732,7 @@
    "pct5": -14.16,
    "pct10": -4.48,
    "amount": 0.99,
-   "volTrend": 0.606,
+   "volTrend": 0.607,
    "close5Ref": 91.8,
    "close10Ref": 82.5,
    "priorHigh": 142.0,
@@ -2748,11 +2748,11 @@
    "high52w": 242.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 9,
-   "rs6": 4,
-   "pe": 14.18,
-   "pb": 1.63,
-   "dy": 2.29
+   "rs3": 13,
+   "rs6": 5,
+   "pe": 12.77,
+   "pb": 1.47,
+   "dy": 2.54
   },
   "2480": {
    "market": "TWSE",
@@ -2777,11 +2777,11 @@
    "high52w": 207.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 95,
-   "rs6": 92,
-   "pe": 20.84,
-   "pb": 5.72,
-   "dy": 4.04
+   "rs3": 96,
+   "rs6": 93,
+   "pe": 19.76,
+   "pb": 5.43,
+   "dy": 4.26
   },
   "2481": {
    "market": "TWSE",
@@ -2789,7 +2789,7 @@
    "pct1": -9.95,
    "pct5": -16.98,
    "pct10": -7.3,
-   "amount": 4.15,
+   "amount": 4.17,
    "volTrend": 0.762,
    "close5Ref": 102.5,
    "close10Ref": 91.8,
@@ -2806,11 +2806,11 @@
    "high52w": 227.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 5,
-   "rs6": 17,
-   "pe": 20.24,
-   "pb": 2.29,
-   "dy": 1.9
+   "rs3": 7,
+   "rs6": 19,
+   "pe": 18.22,
+   "pb": 2.07,
+   "dy": 2.12
   },
   "2489": {
    "market": "TWSE",
@@ -2818,8 +2818,8 @@
    "pct1": -8.42,
    "pct5": -10.53,
    "pct10": -0.73,
-   "amount": 1.25,
-   "volTrend": 0.667,
+   "amount": 1.26,
+   "volTrend": 0.668,
    "close5Ref": 30.4,
    "close10Ref": 27.4,
    "priorHigh": 44.15,
@@ -2835,11 +2835,11 @@
    "high52w": 56.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 13,
-   "rs6": 23,
-   "pe": 20.48,
-   "pb": 1.33,
-   "dy": 4.04
+   "rs3": 19,
+   "rs6": 25,
+   "pe": 18.76,
+   "pb": 1.22,
+   "dy": 4.41
   },
   "2492": {
    "market": "TWSE",
@@ -2847,7 +2847,7 @@
    "pct1": -9.94,
    "pct5": -18.39,
    "pct10": 2.16,
-   "amount": 13.39,
+   "amount": 13.4,
    "volTrend": 0.896,
    "close5Ref": 261.0,
    "close10Ref": 208.5,
@@ -2864,11 +2864,11 @@
    "high52w": 617.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 11,
-   "rs6": 7,
-   "pe": 20.66,
-   "pb": 1.74,
-   "dy": 1.06
+   "rs3": 16,
+   "rs6": 8,
+   "pe": 18.6,
+   "pb": 1.57,
+   "dy": 1.17
   },
   "2603": {
    "market": "TWSE",
@@ -2876,7 +2876,7 @@
    "pct1": -3.08,
    "pct5": -5.63,
    "pct10": 1.0,
-   "amount": 19.03,
+   "amount": 19.05,
    "volTrend": 0.362,
    "close5Ref": 266.5,
    "close10Ref": 249.0,
@@ -2893,11 +2893,11 @@
    "high52w": 274.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 91,
-   "rs6": 91,
-   "pe": 7.07,
-   "pb": 0.92,
-   "dy": 6.17
+   "rs3": 93,
+   "rs6": 92,
+   "pe": 6.85,
+   "pb": 0.89,
+   "dy": 6.36
   },
   "2609": {
    "market": "TWSE",
@@ -2905,7 +2905,7 @@
    "pct1": -3.66,
    "pct5": -4.33,
    "pct10": -0.36,
-   "amount": 5.56,
+   "amount": 5.57,
    "volTrend": 0.628,
    "close5Ref": 57.7,
    "close10Ref": 55.4,
@@ -2922,11 +2922,11 @@
    "high52w": 66.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 70,
-   "rs6": 90,
-   "pe": 7.14,
-   "pb": 0.58,
-   "dy": 3.49
+   "rs3": 77,
+   "rs6": 91,
+   "pe": 6.88,
+   "pb": 0.56,
+   "dy": 3.62
   },
   "2610": {
    "market": "TWSE",
@@ -2934,7 +2934,7 @@
    "pct1": -2.82,
    "pct5": -2.36,
    "pct10": -4.4,
-   "amount": 6.69,
+   "amount": 6.7,
    "volTrend": 0.803,
    "close5Ref": 21.15,
    "close10Ref": 21.6,
@@ -2951,11 +2951,11 @@
    "high52w": 24.2,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 85,
-   "rs6": 88,
-   "pe": 8.89,
-   "pb": 1.25,
-   "dy": 3.81
+   "rs3": 89,
+   "rs6": 89,
+   "pe": 8.64,
+   "pb": 1.21,
+   "dy": 3.92
   },
   "2615": {
    "market": "TWSE",
@@ -2963,8 +2963,8 @@
    "pct1": -3.24,
    "pct5": -5.1,
    "pct10": -0.3,
-   "amount": 10.94,
-   "volTrend": 0.601,
+   "amount": 10.97,
+   "volTrend": 0.602,
    "close5Ref": 104.0,
    "close10Ref": 99.0,
    "priorHigh": 125.0,
@@ -2980,11 +2980,11 @@
    "high52w": 126.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 46,
-   "rs6": 93,
-   "pe": 5.61,
-   "pb": 0.92,
-   "dy": 2.94
+   "rs3": 54,
+   "rs6": 94,
+   "pe": 5.43,
+   "pb": 0.89,
+   "dy": 3.04
   },
   "2618": {
    "market": "TWSE",
@@ -2992,8 +2992,8 @@
    "pct1": -2.84,
    "pct5": -4.79,
    "pct10": -6.05,
-   "amount": 21.33,
-   "volTrend": 0.78,
+   "amount": 21.35,
+   "volTrend": 0.781,
    "close5Ref": 44.85,
    "close10Ref": 45.45,
    "priorHigh": 49.95,
@@ -3009,11 +3009,11 @@
    "high52w": 49.95,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 84,
-   "rs6": 92,
-   "pe": 8.93,
-   "pb": 1.61,
-   "dy": 4.55
+   "rs3": 88,
+   "rs6": 93,
+   "pe": 8.68,
+   "pb": 1.57,
+   "dy": 4.68
   },
   "2630": {
    "market": "TWSE",
@@ -3038,11 +3038,11 @@
    "high52w": 62.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 31,
-   "pe": 128.96,
-   "pb": 1.92,
-   "dy": 2.91
+   "rs3": 8,
+   "rs6": 34,
+   "pe": 118.13,
+   "pb": 1.75,
+   "dy": 3.17
   },
   "2634": {
    "market": "TWSE",
@@ -3067,11 +3067,11 @@
    "high52w": 73.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 26,
-   "rs6": 89,
-   "pe": 20.83,
-   "pb": 2.61,
-   "dy": 1.48
+   "rs3": 35,
+   "rs6": 90,
+   "pe": 19.84,
+   "pb": 2.49,
+   "dy": 1.55
   },
   "2637": {
    "market": "TWSE",
@@ -3096,11 +3096,11 @@
    "high52w": 103.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 57,
-   "rs6": 93,
-   "pe": 7.87,
-   "pb": 1.3,
-   "dy": 3.83
+   "rs3": 64,
+   "rs6": 94,
+   "pe": 7.71,
+   "pb": 1.27,
+   "dy": 3.91
   },
   "2644": {
    "market": "TPEX",
@@ -3125,8 +3125,8 @@
    "high52w": 95.7,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 60,
-   "rs6": 64,
+   "rs3": 67,
+   "rs6": 68,
    "pe": null,
    "pb": null,
    "dy": null
@@ -3138,7 +3138,7 @@
    "pct5": -5.28,
    "pct10": -4.39,
    "amount": 1.32,
-   "volTrend": 0.753,
+   "volTrend": 0.754,
    "close5Ref": 161.0,
    "close10Ref": 159.5,
    "priorHigh": 175.0,
@@ -3154,11 +3154,11 @@
    "high52w": 251.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 52,
-   "rs6": 65,
-   "pe": 19.17,
-   "pb": 4.22,
-   "dy": 3.09
+   "rs3": 61,
+   "rs6": 69,
+   "pe": 18.05,
+   "pb": 3.97,
+   "dy": 3.28
   },
   "2706": {
    "market": "TWSE",
@@ -3183,11 +3183,11 @@
    "high52w": 13.2,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 70,
-   "rs6": 74,
-   "pe": 15.81,
+   "rs3": 78,
+   "rs6": 77,
+   "pe": 15.61,
    "pb": 0.57,
-   "dy": 2.99
+   "dy": 3.03
   },
   "2723": {
    "market": "TWSE",
@@ -3212,10 +3212,10 @@
    "high52w": 85.6,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 31,
-   "rs6": 78,
-   "pe": 10.59,
-   "pb": 1.06,
+   "rs3": 39,
+   "rs6": 80,
+   "pe": 10.3,
+   "pb": 1.03,
    "dy": null
   },
   "2727": {
@@ -3241,11 +3241,11 @@
    "high52w": 249.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 77,
-   "rs6": 67,
-   "pe": 12.2,
-   "pb": 4.14,
-   "dy": 7.15
+   "rs3": 83,
+   "rs6": 71,
+   "pe": 12.04,
+   "pb": 4.09,
+   "dy": 7.24
   },
   "2731": {
    "market": "TWSE",
@@ -3254,7 +3254,7 @@
    "pct5": 0.0,
    "pct10": 0.78,
    "amount": 0.33,
-   "volTrend": 0.664,
+   "volTrend": 0.665,
    "close5Ref": 129.0,
    "close10Ref": 128.0,
    "priorHigh": 145.5,
@@ -3270,11 +3270,11 @@
    "high52w": 184.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 62,
-   "rs6": 52,
-   "pe": 9.16,
-   "pb": 2.62,
-   "dy": 9.62
+   "rs3": 69,
+   "rs6": 56,
+   "pe": 8.88,
+   "pb": 2.54,
+   "dy": 9.92
   },
   "2881": {
    "market": "TWSE",
@@ -3282,7 +3282,7 @@
    "pct1": -3.66,
    "pct5": -9.2,
    "pct10": -15.36,
-   "amount": 30.01,
+   "amount": 30.05,
    "volTrend": 0.707,
    "close5Ref": 130.5,
    "close10Ref": 140.0,
@@ -3299,11 +3299,11 @@
    "high52w": 162.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 35,
-   "rs6": 77,
-   "pe": 12.2,
-   "pb": 1.43,
-   "dy": 3.46
+   "rs3": 43,
+   "rs6": 79,
+   "pe": 11.76,
+   "pb": 1.38,
+   "dy": 3.59
   },
   "2882": {
    "market": "TWSE",
@@ -3311,7 +3311,7 @@
    "pct1": -2.62,
    "pct5": -3.62,
    "pct10": -8.73,
-   "amount": 20.48,
+   "amount": 20.5,
    "volTrend": 0.458,
    "close5Ref": 96.6,
    "close10Ref": 102.0,
@@ -3328,11 +3328,11 @@
    "high52w": 116.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 44,
-   "rs6": 71,
-   "pe": 11.22,
-   "pb": 1.36,
-   "dy": 3.66
+   "rs3": 52,
+   "rs6": 74,
+   "pe": 10.93,
+   "pb": 1.32,
+   "dy": 3.76
   },
   "2884": {
    "market": "TWSE",
@@ -3340,7 +3340,7 @@
    "pct1": -1.51,
    "pct5": -1.76,
    "pct10": -3.46,
-   "amount": 10.02,
+   "amount": 10.03,
    "volTrend": 0.564,
    "close5Ref": 39.8,
    "close10Ref": 40.5,
@@ -3357,11 +3357,11 @@
    "high52w": 49.75,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 55,
+   "rs3": 63,
    "rs6": 93,
-   "pe": 17.26,
-   "pb": 2.02,
-   "dy": 3.53
+   "pe": 17.0,
+   "pb": 1.99,
+   "dy": 3.58
   },
   "2886": {
    "market": "TWSE",
@@ -3369,7 +3369,7 @@
    "pct1": 0.65,
    "pct5": -1.48,
    "pct10": -0.64,
-   "amount": 9.17,
+   "amount": 9.18,
    "volTrend": 0.366,
    "close5Ref": 47.45,
    "close10Ref": 47.05,
@@ -3386,11 +3386,11 @@
    "high52w": 55.4,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 66,
-   "rs6": 89,
-   "pe": 17.4,
-   "pb": 1.69,
-   "dy": 3.77
+   "rs3": 74,
+   "rs6": 90,
+   "pe": 17.51,
+   "pb": 1.7,
+   "dy": 3.74
   },
   "2891": {
    "market": "TWSE",
@@ -3398,7 +3398,7 @@
    "pct1": -5.47,
    "pct5": -10.38,
    "pct10": -17.27,
-   "amount": 54.02,
+   "amount": 54.14,
    "volTrend": 0.765,
    "close5Ref": 63.6,
    "close10Ref": 68.9,
@@ -3415,11 +3415,11 @@
    "high52w": 78.7,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 47,
-   "rs6": 52,
-   "pe": 14.64,
-   "pb": 1.67,
-   "dy": 4.15
+   "rs3": 56,
+   "rs6": 56,
+   "pe": 13.83,
+   "pb": 1.58,
+   "dy": 4.39
   },
   "2912": {
    "market": "TWSE",
@@ -3444,11 +3444,11 @@
    "high52w": 246.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 68,
-   "rs6": 63,
-   "pe": 18.5,
-   "pb": 4.85,
-   "dy": 4.36
+   "rs3": 75,
+   "rs6": 67,
+   "pe": 18.23,
+   "pb": 4.78,
+   "dy": 4.42
   },
   "2913": {
    "market": "TWSE",
@@ -3457,7 +3457,7 @@
    "pct5": -1.54,
    "pct10": -0.88,
    "amount": 0.09,
-   "volTrend": 0.505,
+   "volTrend": 0.506,
    "close5Ref": 9.11,
    "close10Ref": 9.05,
    "priorHigh": 11.7,
@@ -3473,10 +3473,10 @@
    "high52w": 14.1,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 36,
-   "rs6": 42,
+   "rs3": 44,
+   "rs6": 46,
    "pe": null,
-   "pb": 0.59,
+   "pb": 0.58,
    "dy": null
   },
   "2915": {
@@ -3502,11 +3502,11 @@
    "high52w": 61.8,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 44,
-   "rs6": 80,
-   "pe": 3.54,
-   "pb": 0.29,
-   "dy": 3.72
+   "rs3": 53,
+   "rs6": 83,
+   "pe": 3.37,
+   "pb": 0.28,
+   "dy": 3.91
   },
   "2929": {
    "market": "TWSE",
@@ -3531,8 +3531,8 @@
    "high52w": 8.24,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 72,
-   "rs6": 73,
+   "rs3": 79,
+   "rs6": 76,
    "pe": null,
    "pb": 0.22,
    "dy": null
@@ -3560,11 +3560,11 @@
    "high52w": 83.8,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 29,
-   "rs6": 40,
-   "pe": 13.64,
-   "pb": 1.42,
-   "dy": 3.98
+   "rs3": 38,
+   "rs6": 44,
+   "pe": 13.37,
+   "pb": 1.39,
+   "dy": 4.06
   },
   "3005": {
    "market": "TWSE",
@@ -3573,7 +3573,7 @@
    "pct5": 2.81,
    "pct10": 1.99,
    "amount": 1.48,
-   "volTrend": 0.63,
+   "volTrend": 0.631,
    "close5Ref": 99.7,
    "close10Ref": 100.5,
    "priorHigh": 126.5,
@@ -3589,11 +3589,11 @@
    "high52w": 138.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 57,
-   "rs6": 79,
-   "pe": 12.43,
-   "pb": 2.41,
-   "dy": 6.53
+   "rs3": 65,
+   "rs6": 82,
+   "pe": 12.25,
+   "pb": 2.37,
+   "dy": 6.62
   },
   "3006": {
    "market": "TWSE",
@@ -3601,7 +3601,7 @@
    "pct1": -7.09,
    "pct5": -14.25,
    "pct10": -0.54,
-   "amount": 10.51,
+   "amount": 10.55,
    "volTrend": 0.457,
    "close5Ref": 214.0,
    "close10Ref": 184.5,
@@ -3618,11 +3618,11 @@
    "high52w": 312.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 66,
-   "pe": 2.78,
-   "pb": 1.84,
-   "dy": 0.51
+   "rs3": 9,
+   "rs6": 69,
+   "pe": 2.58,
+   "pb": 1.71,
+   "dy": 0.54
   },
   "3008": {
    "market": "TWSE",
@@ -3630,7 +3630,7 @@
    "pct1": -8.89,
    "pct5": -11.98,
    "pct10": -8.03,
-   "amount": 43.05,
+   "amount": 43.23,
    "volTrend": 0.626,
    "close5Ref": 4425.0,
    "close10Ref": 4235.0,
@@ -3647,11 +3647,11 @@
    "high52w": 7810.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 5,
-   "rs6": 73,
-   "pe": 24.64,
-   "pb": 2.92,
-   "dy": 1.87
+   "rs3": 7,
+   "rs6": 76,
+   "pe": 22.45,
+   "pb": 2.66,
+   "dy": 2.05
   },
   "3013": {
    "market": "TWSE",
@@ -3676,11 +3676,11 @@
    "high52w": 134.6154,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 14,
+   "rs3": 19,
    "rs6": 12,
-   "pe": 11.47,
-   "pb": 2.31,
-   "dy": 1.22
+   "pe": 10.51,
+   "pb": 2.12,
+   "dy": 1.33
   },
   "3014": {
    "market": "TWSE",
@@ -3705,11 +3705,11 @@
    "high52w": 168.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 59,
-   "rs6": 57,
-   "pe": 11.82,
-   "pb": 2.56,
-   "dy": 7.08
+   "rs3": 66,
+   "rs6": 61,
+   "pe": 11.58,
+   "pb": 2.51,
+   "dy": 7.23
   },
   "3016": {
    "market": "TWSE",
@@ -3734,11 +3734,11 @@
    "high52w": 195.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 31,
-   "rs6": 39,
-   "pe": 45.44,
-   "pb": 4.41,
-   "dy": 0.57
+   "rs3": 39,
+   "rs6": 43,
+   "pe": 40.93,
+   "pb": 3.97,
+   "dy": 0.63
   },
   "3017": {
    "market": "TWSE",
@@ -3746,7 +3746,7 @@
    "pct1": -9.86,
    "pct5": -19.96,
    "pct10": -18.54,
-   "amount": 50.21,
+   "amount": 50.29,
    "volTrend": 0.715,
    "close5Ref": 2855.0,
    "close10Ref": 2805.0,
@@ -3763,11 +3763,11 @@
    "high52w": 3685.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 12,
-   "rs6": 77,
-   "pe": 28.02,
-   "pb": 14.87,
-   "dy": 0.82
+   "rs3": 17,
+   "rs6": 79,
+   "pe": 25.26,
+   "pb": 13.4,
+   "dy": 0.91
   },
   "3022": {
    "market": "TWSE",
@@ -3792,11 +3792,11 @@
    "high52w": 113.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 60,
-   "rs6": 67,
-   "pe": 10.04,
-   "pb": 1.17,
-   "dy": 4.45
+   "rs3": 68,
+   "rs6": 70,
+   "pe": 9.89,
+   "pb": 1.15,
+   "dy": 4.52
   },
   "3026": {
    "market": "TWSE",
@@ -3804,7 +3804,7 @@
    "pct1": -9.95,
    "pct5": -24.25,
    "pct10": 0.0,
-   "amount": 10.15,
+   "amount": 10.17,
    "volTrend": 0.775,
    "close5Ref": 466.0,
    "close10Ref": 353.0,
@@ -3821,11 +3821,11 @@
    "high52w": 1005.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
-   "rs6": 9,
-   "pe": 30.34,
-   "pb": 5.88,
-   "dy": 1.48
+   "rs3": 3,
+   "rs6": 10,
+   "pe": 27.32,
+   "pb": 5.29,
+   "dy": 1.64
   },
   "3029": {
    "market": "TWSE",
@@ -3833,7 +3833,7 @@
    "pct1": -3.33,
    "pct5": -4.29,
    "pct10": 29.46,
-   "amount": 12.16,
+   "amount": 12.18,
    "volTrend": 1.874,
    "close5Ref": 151.5,
    "close10Ref": 112.0,
@@ -3850,11 +3850,11 @@
    "high52w": 152.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 96,
+   "rs3": 97,
    "rs6": 96,
-   "pe": 20.05,
-   "pb": 4.44,
-   "dy": 3.67
+   "pe": 19.39,
+   "pb": 4.29,
+   "dy": 3.79
   },
   "3030": {
    "market": "TWSE",
@@ -3879,11 +3879,11 @@
    "high52w": 419.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
-   "rs6": 15,
-   "pe": 15.77,
-   "pb": 4.83,
-   "dy": 3.22
+   "rs3": 28,
+   "rs6": 17,
+   "pe": 14.47,
+   "pb": 4.43,
+   "dy": 3.51
   },
   "3032": {
    "market": "TWSE",
@@ -3891,7 +3891,7 @@
    "pct1": -3.44,
    "pct5": -4.91,
    "pct10": 5.44,
-   "amount": 0.1,
+   "amount": 0.11,
    "volTrend": 0.442,
    "close5Ref": 59.1,
    "close10Ref": 53.3,
@@ -3908,10 +3908,10 @@
    "high52w": 92.1,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 17,
-   "rs6": 23,
+   "rs3": 23,
+   "rs6": 25,
    "pe": null,
-   "pb": 2.1,
+   "pb": 2.03,
    "dy": null
   },
   "3033": {
@@ -3921,7 +3921,7 @@
    "pct5": -5.9,
    "pct10": -3.74,
    "amount": 0.87,
-   "volTrend": 0.626,
+   "volTrend": 0.627,
    "close5Ref": 35.6,
    "close10Ref": 34.8,
    "priorHigh": 43.8,
@@ -3937,11 +3937,11 @@
    "high52w": 55.6,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 34,
-   "rs6": 23,
-   "pe": 6.06,
-   "pb": 1.33,
-   "dy": 5.47
+   "rs3": 42,
+   "rs6": 26,
+   "pe": 5.79,
+   "pb": 1.27,
+   "dy": 5.73
   },
   "3034": {
    "market": "TWSE",
@@ -3949,7 +3949,7 @@
    "pct1": -3.27,
    "pct5": -4.34,
    "pct10": -3.05,
-   "amount": 6.85,
+   "amount": 6.86,
    "volTrend": 0.438,
    "close5Ref": 449.0,
    "close10Ref": 443.0,
@@ -3966,11 +3966,11 @@
    "high52w": 599.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 31,
-   "rs6": 64,
-   "pe": 13.67,
-   "pb": 3.61,
-   "dy": 5.18
+   "rs3": 40,
+   "rs6": 68,
+   "pe": 13.22,
+   "pb": 3.49,
+   "dy": 5.36
   },
   "3035": {
    "market": "TWSE",
@@ -3978,8 +3978,8 @@
    "pct1": -7.84,
    "pct5": -8.58,
    "pct10": 2.4,
-   "amount": 8.39,
-   "volTrend": 0.636,
+   "amount": 8.4,
+   "volTrend": 0.637,
    "close5Ref": 186.5,
    "close10Ref": 166.5,
    "priorHigh": 231.5,
@@ -3995,11 +3995,11 @@
    "high52w": 233.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 76,
-   "rs6": 78,
-   "pe": 61.06,
-   "pb": 2.68,
-   "dy": 0.97
+   "rs3": 81,
+   "rs6": 80,
+   "pe": 56.27,
+   "pb": 2.47,
+   "dy": 1.06
   },
   "3036": {
    "market": "TWSE",
@@ -4024,11 +4024,11 @@
    "high52w": 301.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 47,
-   "rs6": 25,
-   "pe": 7.22,
-   "pb": 1.51,
-   "dy": 4.66
+   "rs3": 57,
+   "rs6": 28,
+   "pe": 7.07,
+   "pb": 1.48,
+   "dy": 4.76
   },
   "3037": {
    "market": "TWSE",
@@ -4036,7 +4036,7 @@
    "pct1": -9.99,
    "pct5": -23.35,
    "pct10": -6.5,
-   "amount": 70.94,
+   "amount": 71.09,
    "volTrend": 0.809,
    "close5Ref": 788.0,
    "close10Ref": 646.0,
@@ -4053,11 +4053,11 @@
    "high52w": 1325.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 7,
-   "rs6": 25,
-   "pe": 34.73,
-   "pb": 6.2,
-   "dy": 0.3
+   "rs3": 10,
+   "rs6": 28,
+   "pe": 31.26,
+   "pb": 5.58,
+   "dy": 0.33
   },
   "3044": {
    "market": "TWSE",
@@ -4065,7 +4065,7 @@
    "pct1": -6.95,
    "pct5": -6.41,
    "pct10": -0.31,
-   "amount": 26.83,
+   "amount": 26.85,
    "volTrend": 1.187,
    "close5Ref": 515.0,
    "close10Ref": 483.5,
@@ -4082,11 +4082,11 @@
    "high52w": 603.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 71,
-   "rs6": 82,
-   "pe": 17.46,
-   "pb": 4.37,
-   "dy": 2.45
+   "rs3": 78,
+   "rs6": 85,
+   "pe": 16.25,
+   "pb": 4.07,
+   "dy": 2.63
   },
   "3048": {
    "market": "TWSE",
@@ -4111,11 +4111,11 @@
    "high52w": 75.2,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 15,
-   "rs6": 5,
-   "pe": 6.7,
-   "pb": 1.36,
-   "dy": 2.58
+   "rs3": 21,
+   "rs6": 6,
+   "pe": 6.31,
+   "pb": 1.28,
+   "dy": 2.74
   },
   "3081": {
    "market": "TPEX",
@@ -4123,7 +4123,7 @@
    "pct1": -9.76,
    "pct5": -8.68,
    "pct10": 9.32,
-   "amount": 6.43,
+   "amount": 6.44,
    "volTrend": 1.114,
    "close5Ref": 1670.0,
    "close10Ref": 1395.0,
@@ -4140,11 +4140,11 @@
    "high52w": 3530.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 36,
-   "pe": 107.78,
-   "pb": 29.18,
-   "dy": 0.24
+   "rs3": 5,
+   "rs6": 39,
+   "pe": 97.26,
+   "pb": 26.33,
+   "dy": 0.26
   },
   "3088": {
    "market": "TPEX",
@@ -4169,11 +4169,11 @@
    "high52w": 154.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 28,
-   "rs6": 28,
-   "pe": 12.29,
-   "pb": 1.95,
-   "dy": 2.82
+   "rs3": 36,
+   "rs6": 30,
+   "pe": 11.58,
+   "pb": 1.84,
+   "dy": 2.99
   },
   "3105": {
    "market": "TPEX",
@@ -4181,7 +4181,7 @@
    "pct1": -9.91,
    "pct5": -12.84,
    "pct10": 14.51,
-   "amount": 66.18,
+   "amount": 66.22,
    "volTrend": 0.994,
    "close5Ref": 584.0,
    "close10Ref": 444.5,
@@ -4198,11 +4198,11 @@
    "high52w": 617.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 92,
-   "rs6": 88,
-   "pe": 53.61,
-   "pb": 5.29,
-   "dy": 0.35
+   "rs3": 94,
+   "rs6": 90,
+   "pe": 48.29,
+   "pb": 4.76,
+   "dy": 0.39
   },
   "3122": {
    "market": "TPEX",
@@ -4211,7 +4211,7 @@
    "pct5": 1.45,
    "pct10": 1.74,
    "amount": 0.0,
-   "volTrend": 0.824,
+   "volTrend": 0.826,
    "close5Ref": 17.25,
    "close10Ref": 17.2,
    "priorHigh": 24.5,
@@ -4227,10 +4227,10 @@
    "high52w": 40.2,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 17,
+   "rs3": 21,
+   "rs6": 19,
    "pe": null,
-   "pb": 2.38,
+   "pb": 2.28,
    "dy": 0.0
   },
   "3131": {
@@ -4256,11 +4256,11 @@
    "high52w": 3905.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
+   "rs3": 4,
    "rs6": 3,
-   "pe": 25.16,
-   "pb": 9.53,
-   "dy": 3.15
+   "pe": 22.67,
+   "pb": 8.59,
+   "dy": 3.49
   },
   "3163": {
    "market": "TPEX",
@@ -4268,7 +4268,7 @@
    "pct1": -9.96,
    "pct5": -8.66,
    "pct10": 6.75,
-   "amount": 5.27,
+   "amount": 5.28,
    "volTrend": 1.141,
    "close5Ref": 415.5,
    "close10Ref": 355.5,
@@ -4285,11 +4285,11 @@
    "high52w": 1102.1277,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 5,
-   "pe": 56.96,
-   "pb": 11.64,
-   "dy": 0.83
+   "rs3": 4,
+   "rs6": 6,
+   "pe": 51.28,
+   "pb": 10.48,
+   "dy": 0.92
   },
   "3167": {
    "market": "TWSE",
@@ -4297,7 +4297,7 @@
    "pct1": -9.85,
    "pct5": -21.52,
    "pct10": -5.42,
-   "amount": 8.26,
+   "amount": 8.27,
    "volTrend": 0.591,
    "close5Ref": 711.0,
    "close10Ref": 590.0,
@@ -4314,11 +4314,11 @@
    "high52w": 1085.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 20,
-   "pe": 28.51,
-   "pb": 10.28,
-   "dy": 0.63
+   "rs3": 11,
+   "rs6": 23,
+   "pe": 25.7,
+   "pb": 9.27,
+   "dy": 0.7
   },
   "3189": {
    "market": "TWSE",
@@ -4326,7 +4326,7 @@
    "pct1": -10.0,
    "pct5": -25.91,
    "pct10": -19.03,
-   "amount": 20.42,
+   "amount": 20.46,
    "volTrend": 0.56,
    "close5Ref": 577.0,
    "close10Ref": 528.0,
@@ -4343,11 +4343,11 @@
    "high52w": 1100.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 20,
-   "pe": 51.19,
-   "pb": 5.33,
-   "dy": 0.32
+   "rs3": 5,
+   "rs6": 22,
+   "pe": 46.07,
+   "pb": 4.8,
+   "dy": 0.36
   },
   "3211": {
    "market": "TPEX",
@@ -4355,8 +4355,8 @@
    "pct1": -9.73,
    "pct5": -16.92,
    "pct10": -9.73,
-   "amount": 1.92,
-   "volTrend": 0.57,
+   "amount": 1.93,
+   "volTrend": 0.571,
    "close5Ref": 201.0,
    "close10Ref": 185.0,
    "priorHigh": 399.0,
@@ -4374,9 +4374,9 @@
    "brk": null,
    "rs3": 2,
    "rs6": 3,
-   "pe": 22.78,
-   "pb": 3.06,
-   "dy": 6.2
+   "pe": 20.57,
+   "pb": 2.76,
+   "dy": 6.87
   },
   "3231": {
    "market": "TWSE",
@@ -4384,7 +4384,7 @@
    "pct1": -4.79,
    "pct5": -9.15,
    "pct10": -8.02,
-   "amount": 29.77,
+   "amount": 29.87,
    "volTrend": 0.775,
    "close5Ref": 164.0,
    "close10Ref": 162.0,
@@ -4401,11 +4401,11 @@
    "high52w": 198.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 30,
-   "rs6": 73,
-   "pe": 10.52,
-   "pb": 2.01,
-   "dy": 3.51
+   "rs3": 39,
+   "rs6": 75,
+   "pe": 10.01,
+   "pb": 1.92,
+   "dy": 3.69
   },
   "3260": {
    "market": "TPEX",
@@ -4413,8 +4413,8 @@
    "pct1": -7.07,
    "pct5": -7.23,
    "pct10": -6.9,
-   "amount": 10.68,
-   "volTrend": 0.536,
+   "amount": 10.72,
+   "volTrend": 0.537,
    "close5Ref": 276.5,
    "close10Ref": 275.5,
    "priorHigh": 399.5,
@@ -4430,11 +4430,11 @@
    "high52w": 525.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 7,
-   "rs6": 22,
-   "pe": 2.53,
-   "pb": 1.87,
-   "dy": 6.16
+   "rs3": 11,
+   "rs6": 24,
+   "pe": 2.35,
+   "pb": 1.74,
+   "dy": 6.63
   },
   "3324": {
    "market": "TPEX",
@@ -4442,7 +4442,7 @@
    "pct1": -9.93,
    "pct5": -11.3,
    "pct10": 1.87,
-   "amount": 9.18,
+   "amount": 9.21,
    "volTrend": 0.864,
    "close5Ref": 920.0,
    "close10Ref": 801.0,
@@ -4459,11 +4459,11 @@
    "high52w": 1710.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 47,
-   "pe": 20.36,
-   "pb": 5.67,
-   "dy": 1.31
+   "rs3": 8,
+   "rs6": 50,
+   "pe": 18.34,
+   "pb": 5.11,
+   "dy": 1.46
   },
   "3357": {
    "market": "TPEX",
@@ -4488,11 +4488,11 @@
    "high52w": 348.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 19,
+   "rs3": 27,
    "rs6": 7,
-   "pe": 12.69,
-   "pb": 1.58,
-   "dy": 3.12
+   "pe": 11.88,
+   "pb": 1.48,
+   "dy": 3.33
   },
   "3363": {
    "market": "TPEX",
@@ -4518,9 +4518,9 @@
    "newHigh52w": false,
    "brk": null,
    "rs3": 1,
-   "rs6": 1,
+   "rs6": 2,
    "pe": null,
-   "pb": 5.37,
+   "pb": 4.84,
    "dy": 0.0
   },
   "3376": {
@@ -4530,7 +4530,7 @@
    "pct5": -13.93,
    "pct10": -11.32,
    "amount": 1.6,
-   "volTrend": 0.64,
+   "volTrend": 0.641,
    "close5Ref": 88.3,
    "close10Ref": 85.7,
    "priorHigh": 182.5,
@@ -4548,9 +4548,9 @@
    "brk": null,
    "rs3": 1,
    "rs6": 2,
-   "pe": 102.44,
-   "pb": 0.93,
-   "dy": 5.01
+   "pe": 97.44,
+   "pb": 0.89,
+   "dy": 5.26
   },
   "3402": {
    "market": "TPEX",
@@ -4575,11 +4575,11 @@
    "high52w": 158.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 41,
-   "rs6": 44,
-   "pe": 13.93,
-   "pb": 3.48,
-   "dy": 5.41
+   "rs3": 49,
+   "rs6": 47,
+   "pe": 13.11,
+   "pb": 3.27,
+   "dy": 5.74
   },
   "3413": {
    "market": "TWSE",
@@ -4604,11 +4604,11 @@
    "high52w": 382.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 38,
-   "rs6": 40,
-   "pe": 11.9,
-   "pb": 1.56,
-   "dy": 4.5
+   "rs3": 46,
+   "rs6": 44,
+   "pe": 11.24,
+   "pb": 1.48,
+   "dy": 4.76
   },
   "3416": {
    "market": "TWSE",
@@ -4633,11 +4633,11 @@
    "high52w": 186.709,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 48,
-   "rs6": 51,
-   "pe": 16.09,
-   "pb": 3.07,
-   "dy": 3.64
+   "rs3": 57,
+   "rs6": 55,
+   "pe": 15.86,
+   "pb": 3.03,
+   "dy": 3.7
   },
   "3443": {
    "market": "TWSE",
@@ -4645,7 +4645,7 @@
    "pct1": -9.97,
    "pct5": -12.11,
    "pct10": 16.21,
-   "amount": 21.77,
+   "amount": 21.9,
    "volTrend": 0.873,
    "close5Ref": 6730.0,
    "close10Ref": 5090.0,
@@ -4662,11 +4662,11 @@
    "high52w": 8610.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 83,
+   "rs3": 87,
    "rs6": 97,
-   "pe": 132.73,
-   "pb": 55.97,
-   "dy": 0.3
+   "pe": 119.49,
+   "pb": 50.39,
+   "dy": 0.34
   },
   "3450": {
    "market": "TWSE",
@@ -4674,7 +4674,7 @@
    "pct1": -9.97,
    "pct5": -16.03,
    "pct10": -6.43,
-   "amount": 3.8,
+   "amount": 3.81,
    "volTrend": 0.647,
    "close5Ref": 312.0,
    "close10Ref": 280.0,
@@ -4691,11 +4691,11 @@
    "high52w": 646.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
-   "rs6": 9,
-   "pe": 39.43,
-   "pb": 7.01,
-   "dy": 0.34
+   "rs3": 4,
+   "rs6": 10,
+   "pe": 35.5,
+   "pb": 6.31,
+   "dy": 0.38
   },
   "3479": {
    "market": "TPEX",
@@ -4720,11 +4720,11 @@
    "high52w": 156.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 29,
-   "rs6": 43,
-   "pe": 13.67,
-   "pb": 2.19,
-   "dy": 4.34
+   "rs3": 37,
+   "rs6": 46,
+   "pe": 13.16,
+   "pb": 2.11,
+   "dy": 4.51
   },
   "3481": {
    "market": "TWSE",
@@ -4732,8 +4732,8 @@
    "pct1": -8.3,
    "pct5": -13.43,
    "pct10": -4.92,
-   "amount": 21.97,
-   "volTrend": 0.615,
+   "amount": 22.02,
+   "volTrend": 0.616,
    "close5Ref": 35.75,
    "close10Ref": 32.55,
    "priorHigh": 54.7,
@@ -4749,11 +4749,11 @@
    "high52w": 70.9,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 7,
-   "rs6": 27,
-   "pe": 19.51,
-   "pb": 1.15,
-   "dy": 2.96
+   "rs3": 10,
+   "rs6": 30,
+   "pe": 17.89,
+   "pb": 1.06,
+   "dy": 3.23
   },
   "3483": {
    "market": "TPEX",
@@ -4778,11 +4778,11 @@
    "high52w": 110.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 7,
-   "pe": 51.75,
-   "pb": 1.01,
-   "dy": 5.98
+   "rs3": 8,
+   "rs6": 8,
+   "pe": 49.02,
+   "pb": 0.95,
+   "dy": 6.31
   },
   "3491": {
    "market": "TPEX",
@@ -4790,7 +4790,7 @@
    "pct1": -9.32,
    "pct5": -12.96,
    "pct10": -4.73,
-   "amount": 21.63,
+   "amount": 21.65,
    "volTrend": 0.873,
    "close5Ref": 1620.0,
    "close10Ref": 1480.0,
@@ -4807,11 +4807,11 @@
    "high52w": 2200.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 77,
-   "rs6": 57,
-   "pe": 104.15,
-   "pb": 22.81,
-   "dy": 0.44
+   "rs3": 82,
+   "rs6": 61,
+   "pe": 94.44,
+   "pb": 20.69,
+   "dy": 0.48
   },
   "3515": {
    "market": "TWSE",
@@ -4836,11 +4836,11 @@
    "high52w": 273.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 23,
-   "rs6": 28,
-   "pe": 10.19,
-   "pb": 1.78,
-   "dy": 6.11
+   "rs3": 31,
+   "rs6": 30,
+   "pe": 9.62,
+   "pb": 1.68,
+   "dy": 6.47
   },
   "3527": {
    "market": "TPEX",
@@ -4865,11 +4865,11 @@
    "high52w": 70.7,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 14,
-   "rs6": 12,
+   "rs3": 19,
+   "rs6": 13,
    "pe": null,
-   "pb": 0.71,
-   "dy": 2.68
+   "pb": 0.65,
+   "dy": 2.9
   },
   "3529": {
    "market": "TPEX",
@@ -4877,7 +4877,7 @@
    "pct1": -3.88,
    "pct5": 19.27,
    "pct10": 65.95,
-   "amount": 37.39,
+   "amount": 37.4,
    "volTrend": 1.472,
    "close5Ref": 2595.0,
    "close10Ref": 1865.0,
@@ -4894,11 +4894,11 @@
    "high52w": 4705.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 93,
-   "rs6": 86,
-   "pe": 101.13,
-   "pb": 58.26,
-   "dy": 0.64
+   "rs3": 94,
+   "rs6": 88,
+   "pe": 97.2,
+   "pb": 56.0,
+   "dy": 0.66
   },
   "3530": {
    "market": "TWSE",
@@ -4923,11 +4923,11 @@
    "high52w": 79.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 12,
-   "rs6": 15,
-   "pe": 14.95,
-   "pb": 1.28,
-   "dy": 1.93
+   "rs3": 17,
+   "rs6": 17,
+   "pe": 13.78,
+   "pb": 1.18,
+   "dy": 2.09
   },
   "3533": {
    "market": "TWSE",
@@ -4952,11 +4952,11 @@
    "high52w": 2850.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 50,
-   "rs6": 20,
-   "pe": 19.82,
-   "pb": 4.03,
-   "dy": 2.25
+   "rs3": 59,
+   "rs6": 22,
+   "pe": 17.97,
+   "pb": 3.66,
+   "dy": 2.48
   },
   "3551": {
    "market": "TPEX",
@@ -4981,11 +4981,11 @@
    "high52w": 225.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 49,
-   "rs6": 55,
-   "pe": 14.7,
-   "pb": 1.91,
-   "dy": 2.96
+   "rs3": 59,
+   "rs6": 59,
+   "pe": 14.02,
+   "pb": 1.82,
+   "dy": 3.11
   },
   "3556": {
    "market": "TPEX",
@@ -5010,11 +5010,11 @@
    "high52w": 80.4,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 57,
-   "rs6": 36,
-   "pe": 12.59,
-   "pb": 2.68,
-   "dy": 3.65
+   "rs3": 65,
+   "rs6": 39,
+   "pe": 11.98,
+   "pb": 2.55,
+   "dy": 3.84
   },
   "3558": {
    "market": "TPEX",
@@ -5023,7 +5023,7 @@
    "pct5": -11.82,
    "pct10": -0.33,
    "amount": 0.11,
-   "volTrend": 1.036,
+   "volTrend": 1.038,
    "close5Ref": 101.5,
    "close10Ref": 89.8,
    "priorHigh": 144.0,
@@ -5039,11 +5039,11 @@
    "high52w": 147.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
-   "rs6": 22,
-   "pe": 46.27,
-   "pb": 0.95,
-   "dy": 3.1
+   "rs3": 28,
+   "rs6": 24,
+   "pe": 42.82,
+   "pb": 0.88,
+   "dy": 3.35
   },
   "3564": {
    "market": "TPEX",
@@ -5051,8 +5051,8 @@
    "pct1": 9.87,
    "pct5": 26.26,
    "pct10": 40.58,
-   "amount": 7.07,
-   "volTrend": 2.629,
+   "amount": 7.08,
+   "volTrend": 2.63,
    "close5Ref": 47.6,
    "close10Ref": 42.75,
    "priorHigh": 75.3,
@@ -5070,9 +5070,9 @@
    "brk": null,
    "rs3": 96,
    "rs6": 95,
-   "pe": 81.64,
-   "pb": 2.21,
-   "dy": 0.49
+   "pe": 89.7,
+   "pb": 2.43,
+   "dy": 0.45
   },
   "3583": {
    "market": "TWSE",
@@ -5097,11 +5097,11 @@
    "high52w": 966.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
+   "rs3": 4,
    "rs6": 5,
-   "pe": 23.24,
-   "pb": 3.23,
-   "dy": 1.38
+   "pe": 21.07,
+   "pb": 2.93,
+   "dy": 1.52
   },
   "3594": {
    "market": "TPEX",
@@ -5126,11 +5126,11 @@
    "high52w": 60.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 56,
-   "rs6": 74,
-   "pe": 30.0,
-   "pb": 1.66,
-   "dy": 0.98
+   "rs3": 64,
+   "rs6": 77,
+   "pe": 31.04,
+   "pb": 1.71,
+   "dy": 0.95
   },
   "3596": {
    "market": "TWSE",
@@ -5155,11 +5155,11 @@
    "high52w": 210.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 58,
-   "rs6": 39,
-   "pe": 11.04,
-   "pb": 1.84,
-   "dy": 6.25
+   "rs3": 66,
+   "rs6": 43,
+   "pe": 10.81,
+   "pb": 1.81,
+   "dy": 6.38
   },
   "3653": {
    "market": "TWSE",
@@ -5167,7 +5167,7 @@
    "pct1": -7.45,
    "pct5": -7.45,
    "pct10": -3.38,
-   "amount": 115.52,
+   "amount": 115.53,
    "volTrend": 0.69,
    "close5Ref": 5100.0,
    "close10Ref": 4885.0,
@@ -5184,11 +5184,11 @@
    "high52w": 7205.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 38,
+   "rs3": 47,
    "rs6": 95,
-   "pe": 93.42,
-   "pb": 27.85,
-   "dy": 0.43
+   "pe": 86.46,
+   "pb": 25.78,
+   "dy": 0.46
   },
   "3661": {
    "market": "TWSE",
@@ -5196,7 +5196,7 @@
    "pct1": -9.5,
    "pct5": -10.78,
    "pct10": 4.73,
-   "amount": 125.42,
+   "amount": 125.76,
    "volTrend": 0.928,
    "close5Ref": 4220.0,
    "close10Ref": 3595.0,
@@ -5213,11 +5213,11 @@
    "high52w": 5375.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 76,
-   "rs6": 71,
-   "pe": 46.05,
-   "pb": 5.64,
-   "dy": 0.78
+   "rs3": 81,
+   "rs6": 74,
+   "pe": 41.68,
+   "pb": 5.1,
+   "dy": 0.86
   },
   "3665": {
    "market": "TWSE",
@@ -5225,7 +5225,7 @@
    "pct1": -9.76,
    "pct5": -22.22,
    "pct10": -22.92,
-   "amount": 14.57,
+   "amount": 14.59,
    "volTrend": 0.642,
    "close5Ref": 1665.0,
    "close10Ref": 1680.0,
@@ -5242,11 +5242,11 @@
    "high52w": 2940.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 10,
-   "rs6": 13,
-   "pe": 23.31,
-   "pb": 4.27,
-   "dy": 1.06
+   "rs3": 14,
+   "rs6": 15,
+   "pe": 21.03,
+   "pb": 3.86,
+   "dy": 1.17
   },
   "3673": {
    "market": "TWSE",
@@ -5255,7 +5255,7 @@
    "pct5": -5.71,
    "pct10": 0.51,
    "amount": 1.64,
-   "volTrend": 0.732,
+   "volTrend": 0.733,
    "close5Ref": 52.5,
    "close10Ref": 49.25,
    "priorHigh": 80.6,
@@ -5271,11 +5271,11 @@
    "high52w": 94.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 27,
-   "rs6": 15,
-   "pe": 12.63,
-   "pb": 0.53,
-   "dy": 3.38
+   "rs3": 35,
+   "rs6": 16,
+   "pe": 11.73,
+   "pb": 0.49,
+   "dy": 3.64
   },
   "3675": {
    "market": "TPEX",
@@ -5300,11 +5300,11 @@
    "high52w": 450.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 14,
-   "rs6": 18,
-   "pe": 28.47,
-   "pb": 3.48,
-   "dy": 1.99
+   "rs3": 19,
+   "rs6": 20,
+   "pe": 26.7,
+   "pb": 3.26,
+   "dy": 2.12
   },
   "3680": {
    "market": "TPEX",
@@ -5329,11 +5329,11 @@
    "high52w": 616.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 32,
-   "pe": 21.38,
-   "pb": 2.9,
-   "dy": 1.82
+   "rs3": 12,
+   "rs6": 35,
+   "pe": 20.2,
+   "pb": 2.74,
+   "dy": 1.92
   },
   "3693": {
    "market": "TPEX",
@@ -5341,8 +5341,8 @@
    "pct1": -8.11,
    "pct5": -12.25,
    "pct10": -3.45,
-   "amount": 3.71,
-   "volTrend": 0.771,
+   "amount": 3.72,
+   "volTrend": 0.772,
    "close5Ref": 510.0,
    "close10Ref": 463.5,
    "priorHigh": 754.0,
@@ -5358,11 +5358,11 @@
    "high52w": 754.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 64,
-   "pe": 21.77,
-   "pb": 3.64,
-   "dy": 1.64
+   "rs3": 12,
+   "rs6": 68,
+   "pe": 20.0,
+   "pb": 3.35,
+   "dy": 1.79
   },
   "3702": {
    "market": "TWSE",
@@ -5370,8 +5370,8 @@
    "pct1": -1.72,
    "pct5": -0.99,
    "pct10": 1.4,
-   "amount": 6.89,
-   "volTrend": 0.69,
+   "amount": 6.9,
+   "volTrend": 0.691,
    "close5Ref": 80.6,
    "close10Ref": 78.7,
    "priorHigh": 120.0,
@@ -5387,11 +5387,11 @@
    "high52w": 130.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 24,
-   "rs6": 33,
-   "pe": 5.19,
-   "pb": 1.31,
-   "dy": 4.48
+   "rs3": 33,
+   "rs6": 36,
+   "pe": 5.1,
+   "pb": 1.29,
+   "dy": 4.56
   },
   "3706": {
    "market": "TWSE",
@@ -5399,8 +5399,8 @@
    "pct1": -4.49,
    "pct5": 0.17,
    "pct10": 0.85,
-   "amount": 3.22,
-   "volTrend": 0.75,
+   "amount": 3.23,
+   "volTrend": 0.751,
    "close5Ref": 59.4,
    "close10Ref": 59.0,
    "priorHigh": 84.2,
@@ -5416,11 +5416,11 @@
    "high52w": 90.9091,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 18,
-   "rs6": 38,
-   "pe": 12.22,
-   "pb": 1.16,
-   "dy": 6.42
+   "rs3": 25,
+   "rs6": 42,
+   "pe": 11.67,
+   "pb": 1.11,
+   "dy": 6.72
   },
   "3707": {
    "market": "TPEX",
@@ -5445,10 +5445,10 @@
    "high52w": 100.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 19,
-   "rs6": 14,
+   "rs3": 26,
+   "rs6": 16,
    "pe": null,
-   "pb": 2.18,
+   "pb": 1.99,
    "dy": 0.0
   },
   "3711": {
@@ -5457,7 +5457,7 @@
    "pct1": -8.58,
    "pct5": -15.37,
    "pct10": -4.67,
-   "amount": 94.62,
+   "amount": 94.94,
    "volTrend": 0.618,
    "close5Ref": 579.0,
    "close10Ref": 514.0,
@@ -5474,11 +5474,11 @@
    "high52w": 762.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 25,
-   "rs6": 66,
-   "pe": 30.77,
-   "pb": 5.6,
-   "dy": 1.23
+   "rs3": 34,
+   "rs6": 70,
+   "pe": 28.13,
+   "pb": 5.12,
+   "dy": 1.34
   },
   "3718": {
    "market": "TPEX",
@@ -5503,7 +5503,7 @@
    "high52w": null,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
+   "rs3": 9,
    "pe": null,
    "pb": null,
    "dy": null
@@ -5531,10 +5531,10 @@
    "high52w": 77.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 61,
-   "rs6": 54,
-   "pe": 39.45,
-   "pb": 1.84,
+   "rs3": 68,
+   "rs6": 57,
+   "pe": 36.0,
+   "pb": 1.68,
    "dy": null
   },
   "4541": {
@@ -5560,11 +5560,11 @@
    "high52w": 75.7,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 41,
-   "rs6": 88,
-   "pe": 12.85,
-   "pb": 1.8,
-   "dy": 2.66
+   "rs3": 49,
+   "rs6": 89,
+   "pe": 12.04,
+   "pb": 1.69,
+   "dy": 2.84
   },
   "4576": {
    "market": "TWSE",
@@ -5572,8 +5572,8 @@
    "pct1": -9.96,
    "pct5": -2.74,
    "pct10": 32.47,
-   "amount": 19.65,
-   "volTrend": 1.704,
+   "amount": 19.68,
+   "volTrend": 1.705,
    "close5Ref": 237.0,
    "close10Ref": 174.0,
    "priorHigh": 256.0,
@@ -5589,11 +5589,11 @@
    "high52w": 284.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 70,
-   "rs6": 92,
-   "pe": 53.11,
-   "pb": 6.76,
-   "dy": 0.31
+   "rs3": 77,
+   "rs6": 93,
+   "pe": 47.82,
+   "pb": 6.09,
+   "dy": 0.35
   },
   "4585": {
    "market": "TWSE",
@@ -5601,8 +5601,8 @@
    "pct1": -9.81,
    "pct5": 1.89,
    "pct10": 14.59,
-   "amount": 1.48,
-   "volTrend": 1.591,
+   "amount": 1.49,
+   "volTrend": 1.592,
    "close5Ref": 212.0,
    "close10Ref": 188.5,
    "priorHigh": 303.0,
@@ -5618,11 +5618,11 @@
    "high52w": 399.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
-   "rs6": 24,
-   "pe": 74.61,
-   "pb": 3.55,
-   "dy": 0.42
+   "rs3": 28,
+   "rs6": 26,
+   "pe": 67.29,
+   "pb": 3.2,
+   "dy": 0.46
   },
   "4749": {
    "market": "TPEX",
@@ -5630,7 +5630,7 @@
    "pct1": -7.46,
    "pct5": -14.01,
    "pct10": -0.68,
-   "amount": 2.57,
+   "amount": 2.58,
    "volTrend": 0.64,
    "close5Ref": 678.0,
    "close10Ref": 587.0,
@@ -5647,11 +5647,11 @@
    "high52w": 1175.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 24,
-   "rs6": 17,
-   "pe": 40.96,
-   "pb": 4.81,
-   "dy": 1.27
+   "rs3": 32,
+   "rs6": 19,
+   "pe": 37.91,
+   "pb": 4.45,
+   "dy": 1.37
   },
   "4772": {
    "market": "TPEX",
@@ -5660,7 +5660,7 @@
    "pct5": -12.11,
    "pct10": -6.18,
    "amount": 0.81,
-   "volTrend": 0.669,
+   "volTrend": 0.67,
    "close5Ref": 190.0,
    "close10Ref": 178.0,
    "priorHigh": 281.5,
@@ -5676,11 +5676,11 @@
    "high52w": 376.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 12,
-   "rs6": 15,
-   "pe": 30.6,
-   "pb": 6.82,
-   "dy": 1.64
+   "rs3": 17,
+   "rs6": 17,
+   "pe": 27.93,
+   "pb": 6.22,
+   "dy": 1.8
   },
   "4906": {
    "market": "TWSE",
@@ -5705,11 +5705,11 @@
    "high52w": 53.4,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 43,
-   "rs6": 35,
-   "pe": 1098.33,
-   "pb": 1.32,
-   "dy": 1.43
+   "rs3": 52,
+   "rs6": 38,
+   "pe": 1025.0,
+   "pb": 1.24,
+   "dy": 1.53
   },
   "4916": {
    "market": "TWSE",
@@ -5717,7 +5717,7 @@
    "pct1": -9.48,
    "pct5": -4.11,
    "pct10": 5.11,
-   "amount": 37.08,
+   "amount": 37.13,
    "volTrend": 1.156,
    "close5Ref": 109.5,
    "close10Ref": 99.9,
@@ -5734,11 +5734,11 @@
    "high52w": 124.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 92,
-   "rs6": 72,
-   "pe": 15.26,
-   "pb": 3.78,
-   "dy": 0.43
+   "rs3": 94,
+   "rs6": 75,
+   "pe": 13.82,
+   "pb": 3.43,
+   "dy": 0.48
   },
   "4919": {
    "market": "TWSE",
@@ -5746,7 +5746,7 @@
    "pct1": -6.0,
    "pct5": -12.56,
    "pct10": 6.82,
-   "amount": 3.86,
+   "amount": 3.87,
    "volTrend": 1.446,
    "close5Ref": 107.5,
    "close10Ref": 88.0,
@@ -5763,10 +5763,10 @@
    "high52w": 219.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 31,
-   "rs6": 13,
+   "rs3": 39,
+   "rs6": 14,
    "pe": null,
-   "pb": 2.77,
+   "pb": 2.61,
    "dy": null
   },
   "4938": {
@@ -5775,7 +5775,7 @@
    "pct1": -3.61,
    "pct5": -4.87,
    "pct10": -5.09,
-   "amount": 6.42,
+   "amount": 6.43,
    "volTrend": 0.61,
    "close5Ref": 84.2,
    "close10Ref": 84.4,
@@ -5792,11 +5792,11 @@
    "high52w": 108.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 53,
-   "rs6": 54,
-   "pe": 14.53,
-   "pb": 1.0,
-   "dy": 4.83
+   "rs3": 62,
+   "rs6": 58,
+   "pe": 14.0,
+   "pb": 0.97,
+   "dy": 5.01
   },
   "4952": {
    "market": "TWSE",
@@ -5821,11 +5821,11 @@
    "high52w": 60.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 31,
-   "rs6": 46,
-   "pe": 16.33,
-   "pb": 1.86,
-   "dy": 2.55
+   "rs3": 40,
+   "rs6": 50,
+   "pe": 15.83,
+   "pb": 1.8,
+   "dy": 2.63
   },
   "4953": {
    "market": "TPEX",
@@ -5850,11 +5850,11 @@
    "high52w": 143.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 73,
-   "rs6": 49,
-   "pe": 11.38,
-   "pb": 1.94,
-   "dy": 4.36
+   "rs3": 79,
+   "rs6": 52,
+   "pe": 10.85,
+   "pb": 1.85,
+   "dy": 4.57
   },
   "4958": {
    "market": "TWSE",
@@ -5862,7 +5862,7 @@
    "pct1": -9.88,
    "pct5": -23.74,
    "pct10": -10.53,
-   "amount": 30.49,
+   "amount": 30.53,
    "volTrend": 0.686,
    "close5Ref": 406.5,
    "close10Ref": 346.5,
@@ -5879,11 +5879,11 @@
    "high52w": 646.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 7,
-   "rs6": 15,
-   "pe": 33.96,
-   "pb": 2.33,
-   "dy": 0.99
+   "rs3": 10,
+   "rs6": 17,
+   "pe": 30.6,
+   "pb": 2.1,
+   "dy": 1.1
   },
   "4961": {
    "market": "TWSE",
@@ -5908,11 +5908,11 @@
    "high52w": 195.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 85,
-   "rs6": 89,
-   "pe": 17.07,
-   "pb": 1.24,
-   "dy": 4.21
+   "rs3": 88,
+   "rs6": 91,
+   "pe": 16.56,
+   "pb": 1.21,
+   "dy": 4.34
   },
   "4966": {
    "market": "TPEX",
@@ -5921,7 +5921,7 @@
    "pct5": -8.59,
    "pct10": -9.18,
    "amount": 1.18,
-   "volTrend": 0.441,
+   "volTrend": 0.442,
    "close5Ref": 384.0,
    "close10Ref": 386.5,
    "priorHigh": 582.0,
@@ -5937,11 +5937,11 @@
    "high52w": 870.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
+   "rs3": 12,
    "rs6": 8,
-   "pe": 13.23,
-   "pb": 1.28,
-   "dy": 4.7
+   "pe": 12.27,
+   "pb": 1.19,
+   "dy": 5.07
   },
   "4967": {
    "market": "TWSE",
@@ -5949,7 +5949,7 @@
    "pct1": -8.91,
    "pct5": -12.98,
    "pct10": -12.98,
-   "amount": 4.61,
+   "amount": 4.62,
    "volTrend": 0.501,
    "close5Ref": 235.0,
    "close10Ref": 235.0,
@@ -5966,11 +5966,11 @@
    "high52w": 304.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 18,
-   "rs6": 38,
-   "pe": 2.42,
-   "pb": 1.38,
-   "dy": 3.84
+   "rs3": 25,
+   "rs6": 42,
+   "pe": 2.21,
+   "pb": 1.26,
+   "dy": 4.22
   },
   "4971": {
    "market": "TPEX",
@@ -5996,10 +5996,10 @@
    "newHigh52w": false,
    "brk": null,
    "rs3": 2,
-   "rs6": 6,
-   "pe": 67.06,
-   "pb": 3.44,
-   "dy": 0.27
+   "rs6": 7,
+   "pe": 60.37,
+   "pb": 3.09,
+   "dy": 0.3
   },
   "4977": {
    "market": "TWSE",
@@ -6024,11 +6024,11 @@
    "high52w": 270.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 15,
-   "rs6": 25,
-   "pe": 28.06,
-   "pb": 2.23,
-   "dy": 1.64
+   "rs3": 21,
+   "rs6": 27,
+   "pe": 25.32,
+   "pb": 2.02,
+   "dy": 1.82
   },
   "4979": {
    "market": "TPEX",
@@ -6053,11 +6053,11 @@
    "high52w": 718.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
-   "rs6": 12,
-   "pe": 48.1,
-   "pb": 9.83,
-   "dy": 0.65
+   "rs3": 3,
+   "rs6": 14,
+   "pe": 43.36,
+   "pb": 8.86,
+   "dy": 0.73
   },
   "5222": {
    "market": "TWSE",
@@ -6082,11 +6082,11 @@
    "high52w": 137.7314,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 10,
-   "rs6": 25,
-   "pe": 51.83,
-   "pb": 2.37,
-   "dy": 3.4
+   "rs3": 15,
+   "rs6": 27,
+   "pe": 49.01,
+   "pb": 2.24,
+   "dy": 3.59
   },
   "5258": {
    "market": "TWSE",
@@ -6094,8 +6094,8 @@
    "pct1": 3.06,
    "pct5": 12.65,
    "pct10": 18.74,
-   "amount": 0.48,
-   "volTrend": 1.61,
+   "amount": 0.49,
+   "volTrend": 1.611,
    "close5Ref": 41.9,
    "close10Ref": 39.75,
    "priorHigh": 46.55,
@@ -6111,11 +6111,11 @@
    "high52w": 74.4,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 91,
-   "rs6": 77,
-   "pe": 10.04,
-   "pb": 1.09,
-   "dy": 2.21
+   "rs3": 92,
+   "rs6": 79,
+   "pe": 10.35,
+   "pb": 1.12,
+   "dy": 2.14
   },
   "5269": {
    "market": "TWSE",
@@ -6123,7 +6123,7 @@
    "pct1": -8.48,
    "pct5": -11.64,
    "pct10": -8.48,
-   "amount": 3.63,
+   "amount": 3.64,
    "volTrend": 0.685,
    "close5Ref": 1160.0,
    "close10Ref": 1120.0,
@@ -6140,11 +6140,11 @@
    "high52w": 1590.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 19,
-   "rs6": 41,
-   "pe": 11.32,
-   "pb": 2.14,
-   "dy": 4.05
+   "rs3": 27,
+   "rs6": 44,
+   "pe": 10.36,
+   "pb": 1.95,
+   "dy": 4.43
   },
   "5274": {
    "market": "TPEX",
@@ -6152,8 +6152,8 @@
    "pct1": -9.99,
    "pct5": -11.62,
    "pct10": 11.72,
-   "amount": 38.02,
-   "volTrend": 0.766,
+   "amount": 38.05,
+   "volTrend": 0.767,
    "close5Ref": 12135.0,
    "close10Ref": 9600.0,
    "priorHigh": 20905.0,
@@ -6169,11 +6169,11 @@
    "high52w": 20905.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 5,
-   "rs6": 28,
-   "pe": 76.77,
-   "pb": 50.08,
-   "dy": 0.68
+   "rs3": 7,
+   "rs6": 30,
+   "pe": 69.1,
+   "pb": 45.08,
+   "dy": 0.76
   },
   "5285": {
    "market": "TWSE",
@@ -6198,11 +6198,11 @@
    "high52w": 110.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 18,
-   "rs6": 32,
-   "pe": 16.37,
-   "pb": 2.05,
-   "dy": 2.28
+   "rs3": 25,
+   "rs6": 34,
+   "pe": 15.17,
+   "pb": 1.91,
+   "dy": 2.46
   },
   "5289": {
    "market": "TPEX",
@@ -6210,7 +6210,7 @@
    "pct1": -8.77,
    "pct5": -15.45,
    "pct10": -7.14,
-   "amount": 8.42,
+   "amount": 8.43,
    "volTrend": 0.573,
    "close5Ref": 861.0,
    "close10Ref": 784.0,
@@ -6227,11 +6227,11 @@
    "high52w": 1951.1277,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
+   "rs3": 5,
    "rs6": 3,
-   "pe": 3.05,
-   "pb": 2.35,
-   "dy": 2.13
+   "pe": 2.78,
+   "pb": 2.15,
+   "dy": 2.34
   },
   "5299": {
    "market": "TPEX",
@@ -6240,7 +6240,7 @@
    "pct5": -6.42,
    "pct10": -3.93,
    "amount": 0.04,
-   "volTrend": 0.532,
+   "volTrend": 0.535,
    "close5Ref": 73.2,
    "close10Ref": 71.3,
    "priorHigh": 105.0,
@@ -6256,11 +6256,11 @@
    "high52w": 141.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
-   "rs6": 25,
-   "pe": 9.53,
-   "pb": 1.06,
-   "dy": 5.15
+   "rs3": 28,
+   "rs6": 28,
+   "pe": 9.18,
+   "pb": 1.02,
+   "dy": 5.34
   },
   "5302": {
    "market": "TPEX",
@@ -6269,7 +6269,7 @@
    "pct5": -2.62,
    "pct10": 3.07,
    "amount": 0.01,
-   "volTrend": 1.426,
+   "volTrend": 1.427,
    "close5Ref": 7.25,
    "close10Ref": 6.85,
    "priorHigh": 10.05,
@@ -6285,10 +6285,10 @@
    "high52w": 15.45,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 21,
+   "rs3": 22,
+   "rs6": 23,
    "pe": null,
-   "pb": 0.97,
+   "pb": 0.91,
    "dy": 0.0
   },
   "5328": {
@@ -6314,11 +6314,11 @@
    "high52w": 82.4,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 4,
-   "rs6": 30,
-   "pe": 47.07,
-   "pb": 2.67,
-   "dy": 0.99
+   "rs3": 6,
+   "rs6": 32,
+   "pe": 42.67,
+   "pb": 2.42,
+   "dy": 1.09
   },
   "5340": {
    "market": "TPEX",
@@ -6326,8 +6326,8 @@
    "pct1": -7.66,
    "pct5": -10.43,
    "pct10": 3.46,
-   "amount": 1.19,
-   "volTrend": 0.55,
+   "amount": 1.2,
+   "volTrend": 0.551,
    "close5Ref": 76.7,
    "close10Ref": 66.4,
    "priorHigh": 97.5,
@@ -6343,11 +6343,11 @@
    "high52w": 134.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 36,
-   "rs6": 46,
-   "pe": 33.97,
-   "pb": 5.75,
-   "dy": 0.81
+   "rs3": 45,
+   "rs6": 49,
+   "pe": 31.37,
+   "pb": 5.31,
+   "dy": 0.87
   },
   "5347": {
    "market": "TPEX",
@@ -6355,8 +6355,8 @@
    "pct1": -4.62,
    "pct5": -8.1,
    "pct10": -6.58,
-   "amount": 6.87,
-   "volTrend": 0.599,
+   "amount": 6.89,
+   "volTrend": 0.6,
    "close5Ref": 123.5,
    "close10Ref": 121.5,
    "priorHigh": 191.0,
@@ -6372,11 +6372,11 @@
    "high52w": 220.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 17,
-   "rs6": 36,
-   "pe": 22.2,
-   "pb": 3.36,
-   "dy": 3.76
+   "rs3": 24,
+   "rs6": 38,
+   "pe": 21.18,
+   "pb": 3.2,
+   "dy": 3.94
   },
   "5425": {
    "market": "TPEX",
@@ -6401,11 +6401,11 @@
    "high52w": 144.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 13,
-   "rs6": 29,
-   "pe": 21.21,
-   "pb": 2.06,
-   "dy": 2.97
+   "rs3": 19,
+   "rs6": 32,
+   "pe": 19.35,
+   "pb": 1.88,
+   "dy": 3.26
   },
   "5434": {
    "market": "TWSE",
@@ -6413,7 +6413,7 @@
    "pct1": -8.04,
    "pct5": -9.93,
    "pct10": -7.93,
-   "amount": 2.72,
+   "amount": 2.73,
    "volTrend": 0.783,
    "close5Ref": 438.0,
    "close10Ref": 428.5,
@@ -6430,11 +6430,11 @@
    "high52w": 620.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
-   "rs6": 60,
-   "pe": 13.65,
-   "pb": 3.51,
-   "dy": 3.13
+   "rs3": 28,
+   "rs6": 63,
+   "pe": 12.55,
+   "pb": 3.22,
+   "dy": 3.4
   },
   "5439": {
    "market": "TPEX",
@@ -6459,11 +6459,11 @@
    "high52w": 441.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 1,
+   "rs3": 2,
    "rs6": 1,
-   "pe": 7.04,
-   "pb": 2.54,
-   "dy": 5.85
+   "pe": 6.36,
+   "pb": 2.29,
+   "dy": 6.49
   },
   "5443": {
    "market": "TPEX",
@@ -6488,11 +6488,11 @@
    "high52w": 137.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 29,
-   "pe": 24.76,
-   "pb": 0.7,
-   "dy": 2.84
+   "rs3": 12,
+   "rs6": 31,
+   "pe": 22.68,
+   "pb": 0.65,
+   "dy": 3.1
   },
   "5471": {
    "market": "TWSE",
@@ -6517,11 +6517,11 @@
    "high52w": 67.6,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 13,
-   "rs6": 38,
-   "pe": 20.28,
-   "pb": 1.81,
-   "dy": 2.04
+   "rs3": 18,
+   "rs6": 42,
+   "pe": 19.12,
+   "pb": 1.71,
+   "dy": 2.17
   },
   "5474": {
    "market": "TPEX",
@@ -6546,11 +6546,11 @@
    "high52w": 198.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 45,
-   "rs6": 35,
-   "pe": 24.07,
-   "pb": 2.66,
-   "dy": 2.94
+   "rs3": 53,
+   "rs6": 38,
+   "pe": 23.1,
+   "pb": 2.56,
+   "dy": 3.07
   },
   "5475": {
    "market": "TPEX",
@@ -6558,8 +6558,8 @@
    "pct1": 7.87,
    "pct5": -3.52,
    "pct10": 14.24,
-   "amount": 30.32,
-   "volTrend": 1.147,
+   "amount": 30.39,
+   "volTrend": 1.148,
    "close5Ref": 170.5,
    "close10Ref": 144.0,
    "priorHigh": 228.5,
@@ -6575,10 +6575,10 @@
    "high52w": 400.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 46,
-   "rs6": 24,
-   "pe": 43.2,
-   "pb": 13.91,
+   "rs3": 55,
+   "rs6": 26,
+   "pe": 46.6,
+   "pb": 15.01,
    "dy": 0.0
   },
   "5536": {
@@ -6587,8 +6587,8 @@
    "pct1": -5.76,
    "pct5": -1.01,
    "pct10": 11.35,
-   "amount": 12.71,
-   "volTrend": 1.075,
+   "amount": 12.72,
+   "volTrend": 1.076,
    "close5Ref": 694.0,
    "close10Ref": 617.0,
    "priorHigh": 1045.0,
@@ -6604,11 +6604,11 @@
    "high52w": 1435.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 32,
-   "rs6": 17,
-   "pe": 16.32,
-   "pb": 5.06,
-   "dy": 2.74
+   "rs3": 41,
+   "rs6": 19,
+   "pe": 15.38,
+   "pb": 4.77,
+   "dy": 2.91
   },
   "5706": {
    "market": "TWSE",
@@ -6633,11 +6633,11 @@
    "high52w": 57.2,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 56,
-   "rs6": 36,
-   "pe": 10.81,
-   "pb": 1.85,
-   "dy": 11.32
+   "rs3": 64,
+   "rs6": 39,
+   "pe": 10.62,
+   "pb": 1.81,
+   "dy": 11.52
   },
   "5871": {
    "market": "TWSE",
@@ -6662,11 +6662,11 @@
    "high52w": 121.0784,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 40,
-   "rs6": 44,
-   "pe": 8.72,
-   "pb": 0.94,
-   "dy": 6.32
+   "rs3": 48,
+   "rs6": 47,
+   "pe": 8.49,
+   "pb": 0.91,
+   "dy": 6.49
   },
   "5903": {
    "market": "TPEX",
@@ -6691,11 +6691,11 @@
    "high52w": 196.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 87,
-   "rs6": 81,
-   "pe": 23.19,
-   "pb": 4.53,
-   "dy": 3.44
+   "rs3": 90,
+   "rs6": 84,
+   "pe": 23.13,
+   "pb": 4.52,
+   "dy": 3.45
   },
   "6112": {
    "market": "TWSE",
@@ -6720,11 +6720,11 @@
    "high52w": 58.4,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 84,
-   "rs6": 71,
-   "pe": 20.06,
-   "pb": 2.09,
-   "dy": 3.43
+   "rs3": 88,
+   "rs6": 73,
+   "pe": 18.48,
+   "pb": 1.93,
+   "dy": 3.72
   },
   "6116": {
    "market": "TWSE",
@@ -6749,10 +6749,10 @@
    "high52w": 22.7,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 25,
-   "rs6": 41,
-   "pe": 35.45,
-   "pb": 0.87,
+   "rs3": 34,
+   "rs6": 45,
+   "pe": 33.94,
+   "pb": 0.83,
    "dy": null
   },
   "6117": {
@@ -6762,7 +6762,7 @@
    "pct5": -5.49,
    "pct10": 11.37,
    "amount": 0.12,
-   "volTrend": 1.494,
+   "volTrend": 1.495,
    "close5Ref": 60.1,
    "close10Ref": 51.0,
    "priorHigh": 74.0,
@@ -6778,11 +6778,11 @@
    "high52w": 95.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 63,
-   "rs6": 33,
-   "pe": 12.89,
-   "pb": 2.38,
-   "dy": 3.25
+   "rs3": 70,
+   "rs6": 36,
+   "pe": 11.91,
+   "pb": 2.2,
+   "dy": 3.52
   },
   "6121": {
    "market": "TPEX",
@@ -6790,8 +6790,8 @@
    "pct1": -1.43,
    "pct5": -4.17,
    "pct10": -2.65,
-   "amount": 1.29,
-   "volTrend": 0.429,
+   "amount": 1.3,
+   "volTrend": 0.43,
    "close5Ref": 288.0,
    "close10Ref": 283.5,
    "priorHigh": 383.0,
@@ -6807,11 +6807,11 @@
    "high52w": 467.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 17,
-   "rs6": 25,
-   "pe": 8.81,
-   "pb": 1.26,
-   "dy": 7.79
+   "rs3": 24,
+   "rs6": 28,
+   "pe": 8.68,
+   "pb": 1.25,
+   "dy": 7.9
   },
   "6125": {
    "market": "TPEX",
@@ -6836,11 +6836,11 @@
    "high52w": 75.6,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 13,
+   "rs3": 18,
    "rs6": 12,
-   "pe": 257.86,
-   "pb": 2.0,
-   "dy": 1.39
+   "pe": 245.0,
+   "pb": 1.9,
+   "dy": 1.46
   },
   "6129": {
    "market": "TPEX",
@@ -6865,10 +6865,10 @@
    "high52w": 23.4949,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 14,
-   "rs6": 13,
+   "rs3": 19,
+   "rs6": 15,
    "pe": null,
-   "pb": 1.08,
+   "pb": 1.0,
    "dy": 0.0
   },
   "6138": {
@@ -6894,11 +6894,11 @@
    "high52w": 440.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 10,
-   "rs6": 16,
-   "pe": 13.11,
-   "pb": 3.49,
-   "dy": 5.72
+   "rs3": 15,
+   "rs6": 18,
+   "pe": 12.39,
+   "pb": 3.3,
+   "dy": 6.05
   },
   "6139": {
    "market": "TWSE",
@@ -6906,7 +6906,7 @@
    "pct1": -9.48,
    "pct5": -12.01,
    "pct10": -10.39,
-   "amount": 6.64,
+   "amount": 6.65,
    "volTrend": 0.621,
    "close5Ref": 608.0,
    "close10Ref": 597.0,
@@ -6923,11 +6923,11 @@
    "high52w": 955.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 32,
-   "pe": 10.87,
-   "pb": 5.76,
-   "dy": 3.89
+   "rs3": 22,
+   "rs6": 35,
+   "pe": 9.84,
+   "pb": 5.21,
+   "dy": 4.3
   },
   "6146": {
    "market": "TPEX",
@@ -6952,11 +6952,11 @@
    "high52w": 238.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 93,
-   "rs6": 73,
-   "pe": 17.39,
-   "pb": 4.17,
-   "dy": 5.77
+   "rs3": 95,
+   "rs6": 76,
+   "pe": 16.89,
+   "pb": 4.05,
+   "dy": 5.94
   },
   "6147": {
    "market": "TPEX",
@@ -6964,7 +6964,7 @@
    "pct1": -9.29,
    "pct5": -10.25,
    "pct10": -1.93,
-   "amount": 27.1,
+   "amount": 27.14,
    "volTrend": 0.864,
    "close5Ref": 141.5,
    "close10Ref": 129.5,
@@ -6981,11 +6981,11 @@
    "high52w": 305.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 10,
-   "pe": 25.74,
-   "pb": 1.75,
-   "dy": 2.0
+   "rs3": 13,
+   "rs6": 11,
+   "pe": 23.35,
+   "pb": 1.59,
+   "dy": 2.2
   },
   "6155": {
    "market": "TWSE",
@@ -7010,11 +7010,11 @@
    "high52w": 98.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 12,
-   "rs6": 6,
-   "pe": 29.72,
-   "pb": 2.28,
-   "dy": 1.87
+   "rs3": 17,
+   "rs6": 7,
+   "pe": 27.08,
+   "pb": 2.08,
+   "dy": 2.05
   },
   "6163": {
    "market": "TPEX",
@@ -7039,11 +7039,11 @@
    "high52w": 74.1,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 64,
-   "rs6": 36,
-   "pe": 36.23,
-   "pb": 2.08,
-   "dy": 1.4
+   "rs3": 72,
+   "rs6": 38,
+   "pe": 32.63,
+   "pb": 1.88,
+   "dy": 1.55
   },
   "6166": {
    "market": "TWSE",
@@ -7068,11 +7068,11 @@
    "high52w": 166.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 41,
-   "rs6": 39,
-   "pe": 17.88,
-   "pb": 2.89,
-   "dy": 1.19
+   "rs3": 49,
+   "rs6": 42,
+   "pe": 16.96,
+   "pb": 2.74,
+   "dy": 1.25
   },
   "6173": {
    "market": "TPEX",
@@ -7080,7 +7080,7 @@
    "pct1": -10.0,
    "pct5": -20.66,
    "pct10": 0.35,
-   "amount": 2.98,
+   "amount": 2.99,
    "volTrend": 0.741,
    "close5Ref": 181.5,
    "close10Ref": 143.5,
@@ -7097,11 +7097,11 @@
    "high52w": 372.8723,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
-   "rs6": 12,
-   "pe": 23.12,
-   "pb": 2.59,
-   "dy": 1.13
+   "rs3": 4,
+   "rs6": 14,
+   "pe": 20.81,
+   "pb": 2.33,
+   "dy": 1.25
   },
   "6182": {
    "market": "TPEX",
@@ -7109,8 +7109,8 @@
    "pct1": -9.91,
    "pct5": -15.33,
    "pct10": -6.64,
-   "amount": 6.09,
-   "volTrend": 0.55,
+   "amount": 6.1,
+   "volTrend": 0.551,
    "close5Ref": 69.8,
    "close10Ref": 63.3,
    "priorHigh": 135.0,
@@ -7126,10 +7126,10 @@
    "high52w": 189.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 37,
-   "pe": 218.67,
-   "pb": 2.38,
+   "rs3": 5,
+   "rs6": 40,
+   "pe": 197.0,
+   "pb": 2.14,
    "dy": 0.0
   },
   "6187": {
@@ -7138,7 +7138,7 @@
    "pct1": -9.91,
    "pct5": -12.47,
    "pct10": 2.31,
-   "amount": 9.24,
+   "amount": 9.25,
    "volTrend": 0.656,
    "close5Ref": 810.0,
    "close10Ref": 693.0,
@@ -7155,11 +7155,11 @@
    "high52w": 1675.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 23,
-   "pe": 33.63,
-   "pb": 7.11,
-   "dy": 1.48
+   "rs3": 5,
+   "rs6": 25,
+   "pe": 30.3,
+   "pb": 6.41,
+   "dy": 1.64
   },
   "6188": {
    "market": "TPEX",
@@ -7184,11 +7184,11 @@
    "high52w": 118.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 17,
-   "rs6": 12,
-   "pe": 21.88,
-   "pb": 1.12,
-   "dy": 6.25
+   "rs3": 25,
+   "rs6": 14,
+   "pe": 19.94,
+   "pb": 1.02,
+   "dy": 6.86
   },
   "6191": {
    "market": "TWSE",
@@ -7213,11 +7213,11 @@
    "high52w": 131.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 50,
-   "rs6": 42,
-   "pe": 13.32,
-   "pb": 1.18,
-   "dy": 3.43
+   "rs3": 59,
+   "rs6": 45,
+   "pe": 12.67,
+   "pb": 1.12,
+   "dy": 3.61
   },
   "6196": {
    "market": "TWSE",
@@ -7225,7 +7225,7 @@
    "pct1": -9.28,
    "pct5": -14.6,
    "pct10": -6.15,
-   "amount": 2.52,
+   "amount": 2.53,
    "volTrend": 0.678,
    "close5Ref": 366.5,
    "close10Ref": 333.5,
@@ -7242,11 +7242,11 @@
    "high52w": 679.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 17,
-   "pe": 15.7,
-   "pb": 3.99,
-   "dy": 1.87
+   "rs3": 8,
+   "rs6": 19,
+   "pe": 14.25,
+   "pb": 3.62,
+   "dy": 2.06
   },
   "6202": {
    "market": "TWSE",
@@ -7255,7 +7255,7 @@
    "pct5": -6.54,
    "pct10": 0.99,
    "amount": 0.17,
-   "volTrend": 0.612,
+   "volTrend": 0.613,
    "close5Ref": 43.6,
    "close10Ref": 40.35,
    "priorHigh": 63.2,
@@ -7271,11 +7271,11 @@
    "high52w": 73.7,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 46,
-   "pe": 25.18,
-   "pb": 2.35,
-   "dy": 1.59
+   "rs3": 22,
+   "rs6": 50,
+   "pe": 23.97,
+   "pb": 2.23,
+   "dy": 1.67
   },
   "6206": {
    "market": "TWSE",
@@ -7300,11 +7300,11 @@
    "high52w": 158.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 23,
-   "rs6": 43,
-   "pe": 10.48,
-   "pb": 2.71,
-   "dy": 5.14
+   "rs3": 32,
+   "rs6": 46,
+   "pe": 10.19,
+   "pb": 2.64,
+   "dy": 5.29
   },
   "6213": {
    "market": "TWSE",
@@ -7329,11 +7329,11 @@
    "high52w": 856.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 56,
+   "rs3": 63,
    "rs6": 98,
-   "pe": 36.79,
-   "pb": 7.22,
-   "dy": 0.58
+   "pe": 33.14,
+   "pb": 6.5,
+   "dy": 0.65
   },
   "6214": {
    "market": "TWSE",
@@ -7342,7 +7342,7 @@
    "pct5": -6.63,
    "pct10": 3.23,
    "amount": 0.93,
-   "volTrend": 0.527,
+   "volTrend": 0.528,
    "close5Ref": 188.5,
    "close10Ref": 170.5,
    "priorHigh": 203.0,
@@ -7358,11 +7358,11 @@
    "high52w": 203.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 69,
-   "rs6": 94,
-   "pe": 18.34,
-   "pb": 2.63,
-   "dy": 3.31
+   "rs3": 76,
+   "rs6": 95,
+   "pe": 17.83,
+   "pb": 2.56,
+   "dy": 3.41
   },
   "6223": {
    "market": "TPEX",
@@ -7370,8 +7370,8 @@
    "pct1": -9.95,
    "pct5": -19.68,
    "pct10": 1.27,
-   "amount": 20.74,
-   "volTrend": 0.831,
+   "amount": 20.79,
+   "volTrend": 0.832,
    "close5Ref": 4955.0,
    "close10Ref": 3930.0,
    "priorHigh": 6130.0,
@@ -7387,11 +7387,11 @@
    "high52w": 7380.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 26,
-   "pe": 77.63,
-   "pb": 23.83,
-   "dy": 0.5
+   "rs3": 22,
+   "rs6": 29,
+   "pe": 69.9,
+   "pb": 21.45,
+   "dy": 0.55
   },
   "6230": {
    "market": "TWSE",
@@ -7416,10 +7416,10 @@
    "high52w": 182.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 12,
+   "rs3": 22,
+   "rs6": 13,
    "pe": null,
-   "pb": 1.21,
+   "pb": 1.15,
    "dy": null
   },
   "6239": {
@@ -7428,8 +7428,8 @@
    "pct1": -7.56,
    "pct5": -12.67,
    "pct10": -6.88,
-   "amount": 16.79,
-   "volTrend": 0.865,
+   "amount": 16.84,
+   "volTrend": 0.866,
    "close5Ref": 217.0,
    "close10Ref": 203.5,
    "priorHigh": 310.5,
@@ -7445,11 +7445,11 @@
    "high52w": 379.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 11,
-   "rs6": 17,
-   "pe": 17.49,
-   "pb": 2.62,
-   "dy": 2.2
+   "rs3": 16,
+   "rs6": 18,
+   "pe": 16.17,
+   "pb": 2.43,
+   "dy": 2.37
   },
   "6244": {
    "market": "TPEX",
@@ -7474,11 +7474,11 @@
    "high52w": 36.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 17,
-   "rs6": 7,
-   "pe": 36.22,
-   "pb": 1.48,
-   "dy": 0.79
+   "rs3": 23,
+   "rs6": 8,
+   "pe": 33.67,
+   "pb": 1.38,
+   "dy": 0.85
   },
   "6245": {
    "market": "TPEX",
@@ -7486,7 +7486,7 @@
    "pct1": -5.91,
    "pct5": 14.48,
    "pct10": 52.53,
-   "amount": 2.93,
+   "amount": 2.97,
    "volTrend": 3.464,
    "close5Ref": 97.4,
    "close10Ref": 73.1,
@@ -7504,10 +7504,10 @@
    "newHigh52w": false,
    "brk": null,
    "rs3": 97,
-   "rs6": 95,
-   "pe": 23.24,
-   "pb": 2.8,
-   "dy": 3.21
+   "rs6": 96,
+   "pe": 21.86,
+   "pb": 2.64,
+   "dy": 3.41
   },
   "6271": {
    "market": "TWSE",
@@ -7515,8 +7515,8 @@
    "pct1": -8.31,
    "pct5": -8.94,
    "pct10": 7.01,
-   "amount": 6.98,
-   "volTrend": 0.782,
+   "amount": 6.99,
+   "volTrend": 0.783,
    "close5Ref": 218.0,
    "close10Ref": 185.5,
    "priorHigh": 247.5,
@@ -7532,11 +7532,11 @@
    "high52w": 287.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 53,
-   "rs6": 61,
-   "pe": 21.16,
-   "pb": 1.63,
-   "dy": 1.39
+   "rs3": 61,
+   "rs6": 65,
+   "pe": 19.4,
+   "pb": 1.49,
+   "dy": 1.51
   },
   "6274": {
    "market": "TPEX",
@@ -7544,7 +7544,7 @@
    "pct1": -9.95,
    "pct5": -27.9,
    "pct10": -21.34,
-   "amount": 24.76,
+   "amount": 24.81,
    "volTrend": 0.711,
    "close5Ref": 828.0,
    "close10Ref": 759.0,
@@ -7563,9 +7563,9 @@
    "brk": null,
    "rs3": 2,
    "rs6": 2,
-   "pe": 23.25,
-   "pb": 7.06,
-   "dy": 1.13
+   "pe": 20.93,
+   "pb": 6.36,
+   "dy": 1.26
   },
   "6282": {
    "market": "TWSE",
@@ -7573,8 +7573,8 @@
    "pct1": -3.99,
    "pct5": -9.47,
    "pct10": 10.17,
-   "amount": 2.0,
-   "volTrend": 0.835,
+   "amount": 2.01,
+   "volTrend": 0.836,
    "close5Ref": 35.9,
    "close10Ref": 29.5,
    "priorHigh": 45.7,
@@ -7590,11 +7590,11 @@
    "high52w": 70.8,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 21,
-   "rs6": 9,
-   "pe": 28.69,
-   "pb": 1.26,
-   "dy": 2.36
+   "rs3": 29,
+   "rs6": 10,
+   "pe": 27.54,
+   "pb": 1.21,
+   "dy": 2.46
   },
   "6285": {
    "market": "TWSE",
@@ -7602,7 +7602,7 @@
    "pct1": -6.16,
    "pct5": -4.35,
    "pct10": -1.49,
-   "amount": 23.39,
+   "amount": 23.43,
    "volTrend": 0.631,
    "close5Ref": 207.0,
    "close10Ref": 201.0,
@@ -7619,11 +7619,11 @@
    "high52w": 319.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 45,
-   "rs6": 34,
-   "pe": 17.47,
-   "pb": 2.63,
-   "dy": 2.04
+   "rs3": 54,
+   "rs6": 37,
+   "pe": 16.39,
+   "pb": 2.47,
+   "dy": 2.17
   },
   "6414": {
    "market": "TWSE",
@@ -7648,11 +7648,11 @@
    "high52w": 503.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 30,
-   "rs6": 39,
-   "pe": 12.7,
-   "pb": 1.89,
-   "dy": 4.37
+   "rs3": 38,
+   "rs6": 43,
+   "pe": 11.95,
+   "pb": 1.78,
+   "dy": 4.64
   },
   "6415": {
    "market": "TWSE",
@@ -7660,7 +7660,7 @@
    "pct1": -5.86,
    "pct5": -11.87,
    "pct10": -8.33,
-   "amount": 9.69,
+   "amount": 9.7,
    "volTrend": 0.75,
    "close5Ref": 337.0,
    "close10Ref": 324.0,
@@ -7677,11 +7677,11 @@
    "high52w": 673.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
-   "rs6": 14,
-   "pe": 30.31,
-   "pb": 2.94,
-   "dy": 0.81
+   "rs3": 22,
+   "rs6": 15,
+   "pe": 28.53,
+   "pb": 2.77,
+   "dy": 0.86
   },
   "6416": {
    "market": "TWSE",
@@ -7689,7 +7689,7 @@
    "pct1": -6.92,
    "pct5": -9.7,
    "pct10": 15.79,
-   "amount": 3.01,
+   "amount": 3.02,
    "volTrend": 1.885,
    "close5Ref": 134.0,
    "close10Ref": 104.5,
@@ -7706,11 +7706,11 @@
    "high52w": 134.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 94,
+   "rs3": 95,
    "rs6": 97,
-   "pe": 19.15,
-   "pb": 2.52,
-   "dy": 2.15
+   "pe": 17.82,
+   "pb": 2.34,
+   "dy": 2.31
   },
   "6435": {
    "market": "TPEX",
@@ -7735,11 +7735,11 @@
    "high52w": 420.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 10,
-   "rs6": 15,
-   "pe": 11.82,
-   "pb": 2.84,
-   "dy": 4.35
+   "rs3": 14,
+   "rs6": 17,
+   "pe": 11.03,
+   "pb": 2.66,
+   "dy": 4.66
   },
   "6442": {
    "market": "TWSE",
@@ -7747,7 +7747,7 @@
    "pct1": -9.93,
    "pct5": -19.46,
    "pct10": -5.07,
-   "amount": 7.13,
+   "amount": 7.14,
    "volTrend": 0.784,
    "close5Ref": 1115.0,
    "close10Ref": 946.0,
@@ -7764,11 +7764,11 @@
    "high52w": 2370.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 4,
-   "pe": 23.21,
-   "pb": 5.28,
-   "dy": 1.13
+   "rs3": 5,
+   "rs6": 5,
+   "pe": 20.91,
+   "pb": 4.76,
+   "dy": 1.25
   },
   "6443": {
    "market": "TWSE",
@@ -7776,8 +7776,8 @@
    "pct1": -6.95,
    "pct5": -15.74,
    "pct10": -11.48,
-   "amount": 1.48,
-   "volTrend": 0.408,
+   "amount": 1.49,
+   "volTrend": 0.409,
    "close5Ref": 27.0,
    "close10Ref": 25.7,
    "priorHigh": 29.15,
@@ -7793,10 +7793,10 @@
    "high52w": 52.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 71,
+   "rs3": 78,
    "rs6": 11,
    "pe": null,
-   "pb": 4.37,
+   "pb": 4.07,
    "dy": null
   },
   "6449": {
@@ -7806,7 +7806,7 @@
    "pct5": -21.07,
    "pct10": -11.95,
    "amount": 0.37,
-   "volTrend": 0.433,
+   "volTrend": 0.434,
    "close5Ref": 140.0,
    "close10Ref": 125.5,
    "priorHigh": 271.0,
@@ -7822,11 +7822,11 @@
    "high52w": 463.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
+   "rs3": 3,
    "rs6": 1,
-   "pe": 12.59,
-   "pb": 1.6,
-   "dy": 3.43
+   "pe": 11.36,
+   "pb": 1.44,
+   "dy": 3.8
   },
   "6451": {
    "market": "TWSE",
@@ -7851,11 +7851,11 @@
    "high52w": 724.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
+   "rs3": 3,
    "rs6": 2,
-   "pe": 1135.0,
-   "pb": 2.77,
-   "dy": 0.1
+   "pe": 1022.5,
+   "pb": 2.5,
+   "dy": 0.11
   },
   "6488": {
    "market": "TPEX",
@@ -7863,7 +7863,7 @@
    "pct1": -8.01,
    "pct5": -12.63,
    "pct10": -1.17,
-   "amount": 24.72,
+   "amount": 24.79,
    "volTrend": 0.738,
    "close5Ref": 578.0,
    "close10Ref": 511.0,
@@ -7880,11 +7880,11 @@
    "high52w": 1515.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 21,
-   "pe": 30.91,
-   "pb": 1.99,
-   "dy": 1.4
+   "rs3": 5,
+   "rs6": 23,
+   "pe": 28.43,
+   "pb": 1.83,
+   "dy": 1.52
   },
   "6494": {
    "market": "TPEX",
@@ -7909,11 +7909,11 @@
    "high52w": 69.2,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 10,
-   "rs6": 19,
-   "pe": 8.6,
-   "pb": 1.05,
-   "dy": 2.8
+   "rs3": 14,
+   "rs6": 21,
+   "pe": 8.11,
+   "pb": 0.99,
+   "dy": 2.97
   },
   "6510": {
    "market": "TPEX",
@@ -7938,11 +7938,11 @@
    "high52w": 4200.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 23,
-   "pe": 46.58,
-   "pb": 7.31,
-   "dy": 0.64
+   "rs3": 8,
+   "rs6": 25,
+   "pe": 41.95,
+   "pb": 6.59,
+   "dy": 0.72
   },
   "6515": {
    "market": "TWSE",
@@ -7950,8 +7950,8 @@
    "pct1": -9.93,
    "pct5": -18.69,
    "pct10": -3.5,
-   "amount": 4.22,
-   "volTrend": 0.641,
+   "amount": 4.24,
+   "volTrend": 0.642,
    "close5Ref": 3905.0,
    "close10Ref": 3290.0,
    "priorHigh": 6600.0,
@@ -7967,11 +7967,11 @@
    "high52w": 10795.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 1,
+   "rs3": 2,
    "rs6": 2,
-   "pe": 44.52,
-   "pb": 13.15,
-   "dy": 1.4
+   "pe": 40.1,
+   "pb": 11.84,
+   "dy": 1.56
   },
   "6531": {
    "market": "TWSE",
@@ -7997,10 +7997,10 @@
    "newHigh52w": false,
    "brk": null,
    "rs3": 2,
-   "rs6": 5,
-   "pe": 24.07,
-   "pb": 5.74,
-   "dy": 1.44
+   "rs6": 6,
+   "pe": 21.67,
+   "pb": 5.17,
+   "dy": 1.6
   },
   "6561": {
    "market": "TPEX",
@@ -8025,11 +8025,11 @@
    "high52w": 392.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 90,
-   "rs6": 75,
-   "pe": 21.08,
-   "pb": 7.13,
-   "dy": 4.29
+   "rs3": 92,
+   "rs6": 78,
+   "pe": 21.04,
+   "pb": 7.12,
+   "dy": 4.3
   },
   "6569": {
    "market": "TPEX",
@@ -8054,11 +8054,11 @@
    "high52w": 122.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 28,
-   "rs6": 14,
-   "pe": 18.3,
-   "pb": 1.63,
-   "dy": 4.15
+   "rs3": 37,
+   "rs6": 16,
+   "pe": 17.7,
+   "pb": 1.57,
+   "dy": 4.29
   },
   "6570": {
    "market": "TPEX",
@@ -8083,11 +8083,11 @@
    "high52w": 65.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 62,
-   "rs6": 38,
-   "pe": 14.66,
-   "pb": 1.88,
-   "dy": 2.45
+   "rs3": 69,
+   "rs6": 42,
+   "pe": 14.38,
+   "pb": 1.84,
+   "dy": 2.5
   },
   "6573": {
    "market": "TWSE",
@@ -8112,10 +8112,10 @@
    "high52w": 27.95,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 7,
-   "rs6": 22,
+   "rs3": 10,
+   "rs6": 24,
    "pe": null,
-   "pb": 1.53,
+   "pb": 1.43,
    "dy": null
   },
   "6640": {
@@ -8125,7 +8125,7 @@
    "pct5": -19.16,
    "pct10": -3.8,
    "amount": 0.52,
-   "volTrend": 0.562,
+   "volTrend": 0.563,
    "close5Ref": 783.0,
    "close10Ref": 658.0,
    "priorHigh": 1180.0,
@@ -8141,11 +8141,11 @@
    "high52w": 1760.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 14,
-   "pe": 32.06,
-   "pb": 3.97,
-   "dy": 2.13
+   "rs3": 5,
+   "rs6": 16,
+   "pe": 28.86,
+   "pb": 3.57,
+   "dy": 2.37
   },
   "6643": {
    "market": "TPEX",
@@ -8154,7 +8154,7 @@
    "pct5": -19.03,
    "pct10": -5.17,
    "amount": 1.28,
-   "volTrend": 1.083,
+   "volTrend": 1.084,
    "close5Ref": 362.5,
    "close10Ref": 309.5,
    "priorHigh": 555.0,
@@ -8170,11 +8170,11 @@
    "high52w": 697.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 12,
-   "rs6": 17,
-   "pe": 214.73,
-   "pb": 6.41,
-   "dy": 0.38
+   "rs3": 17,
+   "rs6": 19,
+   "pe": 201.03,
+   "pb": 6.0,
+   "dy": 0.41
   },
   "6667": {
    "market": "TPEX",
@@ -8199,11 +8199,11 @@
    "high52w": 294.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 88,
-   "rs6": 78,
-   "pe": 14.58,
-   "pb": 3.92,
-   "dy": 4.4
+   "rs3": 90,
+   "rs6": 80,
+   "pe": 14.14,
+   "pb": 3.8,
+   "dy": 4.54
   },
   "6669": {
    "market": "TWSE",
@@ -8211,8 +8211,8 @@
    "pct1": -5.41,
    "pct5": -9.68,
    "pct10": -16.17,
-   "amount": 47.93,
-   "volTrend": 0.895,
+   "amount": 48.13,
+   "volTrend": 0.896,
    "close5Ref": 1550.0,
    "close10Ref": 1670.0,
    "priorHigh": 2315.0,
@@ -8228,11 +8228,11 @@
    "high52w": 2614.9973,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 50,
-   "pe": 13.06,
-   "pb": 4.6,
-   "dy": 11.1
+   "rs3": 9,
+   "rs6": 54,
+   "pe": 12.35,
+   "pb": 4.35,
+   "dy": 11.73
   },
   "6680": {
    "market": "TPEX",
@@ -8257,8 +8257,8 @@
    "high52w": 70.2953,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 81,
-   "rs6": 78,
+   "rs3": 85,
+   "rs6": 80,
    "pe": 57.07,
    "pb": 2.37,
    "dy": 0.57
@@ -8286,11 +8286,11 @@
    "high52w": 85.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 65,
-   "rs6": 51,
-   "pe": 32.44,
-   "pb": 1.46,
-   "dy": 3.19
+   "rs3": 73,
+   "rs6": 54,
+   "pe": 29.43,
+   "pb": 1.33,
+   "dy": 3.52
   },
   "6690": {
    "market": "TPEX",
@@ -8298,7 +8298,7 @@
    "pct1": -8.31,
    "pct5": 6.24,
    "pct10": 55.21,
-   "amount": 3.38,
+   "amount": 3.4,
    "volTrend": 1.362,
    "close5Ref": 280.5,
    "close10Ref": 192.0,
@@ -8317,9 +8317,9 @@
    "brk": null,
    "rs3": 98,
    "rs6": 98,
-   "pe": 28.79,
-   "pb": 3.13,
-   "dy": 2.77
+   "pe": 26.4,
+   "pb": 2.87,
+   "dy": 3.02
   },
   "6691": {
    "market": "TWSE",
@@ -8344,11 +8344,11 @@
    "high52w": 794.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 48,
-   "rs6": 69,
-   "pe": 14.95,
-   "pb": 8.22,
-   "dy": 3.87
+   "rs3": 57,
+   "rs6": 73,
+   "pe": 13.97,
+   "pb": 7.68,
+   "dy": 4.14
   },
   "6716": {
    "market": "TPEX",
@@ -8373,11 +8373,11 @@
    "high52w": 153.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 3,
-   "rs6": 27,
-   "pe": 8.45,
-   "pb": 2.16,
-   "dy": 2.45
+   "rs3": 4,
+   "rs6": 29,
+   "pe": 7.88,
+   "pb": 2.01,
+   "dy": 2.63
   },
   "6739": {
    "market": "TPEX",
@@ -8402,11 +8402,11 @@
    "high52w": 1710.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
+   "rs3": 4,
    "rs6": 6,
-   "pe": 23.35,
-   "pb": 12.33,
-   "dy": 1.99
+   "pe": 21.17,
+   "pb": 11.17,
+   "dy": 2.2
   },
   "6753": {
    "market": "TWSE",
@@ -8431,11 +8431,11 @@
    "high52w": 161.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 33,
-   "rs6": 64,
-   "pe": 10.32,
-   "pb": 2.44,
-   "dy": 1.07
+   "rs3": 42,
+   "rs6": 67,
+   "pe": 9.52,
+   "pb": 2.25,
+   "dy": 1.16
   },
   "6770": {
    "market": "TWSE",
@@ -8443,8 +8443,8 @@
    "pct1": -7.17,
    "pct5": -10.68,
    "pct10": -6.44,
-   "amount": 22.79,
-   "volTrend": 0.646,
+   "amount": 22.91,
+   "volTrend": 0.647,
    "close5Ref": 52.9,
    "close10Ref": 50.5,
    "priorHigh": 76.5,
@@ -8460,10 +8460,10 @@
    "high52w": 88.7,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 9,
-   "rs6": 34,
-   "pe": 10.28,
-   "pb": 1.79,
+   "rs3": 14,
+   "rs6": 37,
+   "pe": 9.55,
+   "pb": 1.66,
    "dy": null
   },
   "6788": {
@@ -8472,8 +8472,8 @@
    "pct1": -8.3,
    "pct5": -11.95,
    "pct10": -9.02,
-   "amount": 0.64,
-   "volTrend": 0.541,
+   "amount": 0.65,
+   "volTrend": 0.542,
    "close5Ref": 263.5,
    "close10Ref": 255.0,
    "priorHigh": 377.0,
@@ -8489,11 +8489,11 @@
    "high52w": 523.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 11,
-   "rs6": 9,
-   "pe": 11.93,
-   "pb": 3.39,
-   "dy": 5.93
+   "rs3": 16,
+   "rs6": 10,
+   "pe": 10.94,
+   "pb": 3.11,
+   "dy": 6.47
   },
   "6805": {
    "market": "TWSE",
@@ -8518,11 +8518,11 @@
    "high52w": 2600.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 7,
-   "rs6": 46,
-   "pe": 28.44,
-   "pb": 11.05,
-   "dy": 0.8
+   "rs3": 10,
+   "rs6": 49,
+   "pe": 25.62,
+   "pb": 9.95,
+   "dy": 0.89
   },
   "6811": {
    "market": "TPEX",
@@ -8547,11 +8547,11 @@
    "high52w": 291.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 92,
-   "rs6": 89,
-   "pe": 15.32,
-   "pb": 4.35,
-   "dy": 3.97
+   "rs3": 94,
+   "rs6": 90,
+   "pe": 14.1,
+   "pb": 4.0,
+   "dy": 4.31
   },
   "6829": {
    "market": "TPEX",
@@ -8576,11 +8576,11 @@
    "high52w": 278.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 6,
-   "rs6": 42,
-   "pe": 28.1,
-   "pb": 4.89,
-   "dy": 2.11
+   "rs3": 8,
+   "rs6": 45,
+   "pe": 25.55,
+   "pb": 4.44,
+   "dy": 2.33
   },
   "6857": {
    "market": "TPEX",
@@ -8605,8 +8605,8 @@
    "high52w": 125.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 70,
-   "rs6": 61,
+   "rs3": 77,
+   "rs6": 66,
    "pe": null,
    "pb": null,
    "dy": null
@@ -8636,9 +8636,9 @@
    "brk": null,
    "rs3": 98,
    "rs6": 98,
-   "pe": 95.32,
-   "pb": 12.6,
-   "dy": 0.82
+   "pe": 85.82,
+   "pb": 11.35,
+   "dy": 0.91
   },
   "6907": {
    "market": "TPEX",
@@ -8647,7 +8647,7 @@
    "pct5": -7.45,
    "pct10": 3.26,
    "amount": 0.45,
-   "volTrend": 0.943,
+   "volTrend": 0.944,
    "close5Ref": 106.0,
    "close10Ref": 95.0,
    "priorHigh": 200.5,
@@ -8663,11 +8663,11 @@
    "high52w": 239.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
-   "rs6": 26,
-   "pe": 14.87,
-   "pb": 3.76,
-   "dy": 0.91
+   "rs3": 3,
+   "rs6": 29,
+   "pe": 13.38,
+   "pb": 3.39,
+   "dy": 1.01
   },
   "6949": {
    "market": "TWSE",
@@ -8692,10 +8692,10 @@
    "high52w": 1490.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 16,
+   "rs3": 22,
    "rs6": 1,
    "pe": null,
-   "pb": 21.34,
+   "pb": 20.53,
    "dy": null
   },
   "7703": {
@@ -8721,11 +8721,11 @@
    "high52w": 250.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 18,
-   "rs6": 44,
-   "pe": 19.68,
-   "pb": 2.46,
-   "dy": 4.73
+   "rs3": 25,
+   "rs6": 47,
+   "pe": 19.81,
+   "pb": 2.48,
+   "dy": 4.7
   },
   "7717": {
    "market": "TPEX",
@@ -8733,8 +8733,8 @@
    "pct1": -6.06,
    "pct5": 2.56,
    "pct10": 22.66,
-   "amount": 13.72,
-   "volTrend": 0.625,
+   "amount": 13.73,
+   "volTrend": 0.626,
    "close5Ref": 665.0,
    "close10Ref": 556.0,
    "priorHigh": 726.0,
@@ -8750,18 +8750,18 @@
    "high52w": 924.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 96,
-   "rs6": 86,
-   "pe": 89.3,
-   "pb": 16.28,
-   "dy": 0.45
+   "rs3": 97,
+   "rs6": 88,
+   "pe": 83.89,
+   "pb": 15.29,
+   "dy": 0.48
   },
   "7719": {
    "market": "TPEX",
-   "price": 33.9,
-   "pct1": -2.59,
-   "pct5": 3.67,
-   "pct10": -0.88,
+   "price": 33.95,
+   "pct1": -2.44,
+   "pct5": 3.82,
+   "pct10": -0.73,
    "amount": 0.03,
    "volTrend": 0.508,
    "close5Ref": 32.7,
@@ -8770,17 +8770,17 @@
    "newHigh": false,
    "newHighDays": 60,
    "asOfDate": "2026-12-11",
-   "ema20": 35.0085,
-   "ema60": 39.2763,
+   "ema20": 35.0133,
+   "ema60": 39.278,
    "ema60Up": false,
-   "distEma20": -3.17,
-   "ret3m": -30.53,
-   "ret6m": -16.5,
+   "distEma20": -3.04,
+   "ret3m": -30.43,
+   "ret6m": -16.38,
    "high52w": 60.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 14,
-   "rs6": 52,
+   "rs3": 20,
+   "rs6": 56,
    "pe": null,
    "pb": null,
    "dy": null
@@ -8791,7 +8791,7 @@
    "pct1": -4.23,
    "pct5": -5.32,
    "pct10": 5.06,
-   "amount": 11.93,
+   "amount": 11.95,
    "volTrend": 1.394,
    "close5Ref": 1315.0,
    "close10Ref": 1185.0,
@@ -8808,11 +8808,11 @@
    "high52w": 3070.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 4,
-   "rs6": 12,
-   "pe": 16.99,
-   "pb": 6.14,
-   "dy": 1.23
+   "rs3": 6,
+   "rs6": 13,
+   "pe": 16.27,
+   "pb": 5.88,
+   "dy": 1.29
   },
   "7769": {
    "market": "TWSE",
@@ -8820,7 +8820,7 @@
    "pct1": -9.98,
    "pct5": -18.52,
    "pct10": -9.98,
-   "amount": 20.33,
+   "amount": 20.36,
    "volTrend": 0.653,
    "close5Ref": 3375.0,
    "close10Ref": 3055.0,
@@ -8837,11 +8837,11 @@
    "high52w": 8260.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 1,
+   "rs3": 2,
    "rs6": 2,
-   "pe": 26.78,
-   "pb": 8.69,
-   "dy": 2.13
+   "pe": 24.1,
+   "pb": 7.83,
+   "dy": 2.36
   },
   "8021": {
    "market": "TWSE",
@@ -8866,11 +8866,11 @@
    "high52w": 581.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 4,
+   "rs3": 6,
    "rs6": 3,
-   "pe": 37.36,
-   "pb": 5.79,
-   "dy": 0.74
+   "pe": 33.64,
+   "pb": 5.21,
+   "dy": 0.82
   },
   "8028": {
    "market": "TWSE",
@@ -8895,11 +8895,11 @@
    "high52w": 356.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 7,
+   "rs3": 10,
    "rs6": 4,
-   "pe": 25.73,
-   "pb": 4.53,
-   "dy": 1.7
+   "pe": 23.22,
+   "pb": 4.09,
+   "dy": 1.88
   },
   "8033": {
    "market": "TWSE",
@@ -8924,10 +8924,10 @@
    "high52w": 269.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 54,
-   "pe": 370.31,
-   "pb": 6.03,
+   "rs3": 11,
+   "rs6": 58,
+   "pe": 340.63,
+   "pb": 5.55,
    "dy": null
   },
   "8043": {
@@ -8953,11 +8953,11 @@
    "high52w": 226.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
+   "rs3": 4,
    "rs6": 2,
-   "pe": 17.24,
-   "pb": 2.09,
-   "dy": 1.17
+   "pe": 15.61,
+   "pb": 1.89,
+   "dy": 1.29
   },
   "8044": {
    "market": "TPEX",
@@ -8966,7 +8966,7 @@
    "pct5": -1.52,
    "pct10": 3.72,
    "amount": 0.05,
-   "volTrend": 0.503,
+   "volTrend": 0.504,
    "close5Ref": 19.8,
    "close10Ref": 18.8,
    "priorHigh": 26.4,
@@ -8982,10 +8982,10 @@
    "high52w": 32.05,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 41,
-   "rs6": 20,
+   "rs3": 50,
+   "rs6": 22,
    "pe": null,
-   "pb": 0.64,
+   "pb": 0.61,
    "dy": 0.0
   },
   "8046": {
@@ -8994,7 +8994,7 @@
    "pct1": -9.93,
    "pct5": -26.27,
    "pct10": -22.44,
-   "amount": 28.09,
+   "amount": 28.13,
    "volTrend": 0.764,
    "close5Ref": 750.0,
    "close10Ref": 713.0,
@@ -9011,11 +9011,11 @@
    "high52w": 1505.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
-   "rs6": 21,
-   "pe": 49.16,
-   "pb": 7.51,
-   "dy": 0.33
+   "rs3": 4,
+   "rs6": 23,
+   "pe": 44.28,
+   "pb": 6.76,
+   "dy": 0.36
   },
   "8050": {
    "market": "TPEX",
@@ -9040,11 +9040,11 @@
    "high52w": 69.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 65,
-   "rs6": 66,
-   "pe": 18.54,
-   "pb": 1.44,
-   "dy": 3.94
+   "rs3": 73,
+   "rs6": 70,
+   "pe": 17.59,
+   "pb": 1.37,
+   "dy": 4.15
   },
   "8069": {
    "market": "TPEX",
@@ -9052,7 +9052,7 @@
    "pct1": -2.55,
    "pct5": 5.51,
    "pct10": 7.63,
-   "amount": 18.01,
+   "amount": 18.02,
    "volTrend": 0.718,
    "close5Ref": 127.0,
    "close10Ref": 124.5,
@@ -9069,11 +9069,11 @@
    "high52w": 249.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 59,
-   "rs6": 28,
-   "pe": 15.43,
-   "pb": 1.93,
-   "dy": 4.28
+   "rs3": 66,
+   "rs6": 30,
+   "pe": 15.04,
+   "pb": 1.88,
+   "dy": 4.39
   },
   "8081": {
    "market": "TWSE",
@@ -9098,11 +9098,11 @@
    "high52w": 341.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 37,
-   "rs6": 44,
-   "pe": 10.76,
-   "pb": 2.08,
-   "dy": 7.62
+   "rs3": 45,
+   "rs6": 47,
+   "pe": 10.45,
+   "pb": 2.02,
+   "dy": 7.84
   },
   "8086": {
    "market": "TPEX",
@@ -9127,11 +9127,11 @@
    "high52w": 179.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 15,
-   "rs6": 8,
-   "pe": 16.5,
-   "pb": 1.96,
-   "dy": 1.95
+   "rs3": 21,
+   "rs6": 9,
+   "pe": 15.28,
+   "pb": 1.81,
+   "dy": 2.1
   },
   "8099": {
    "market": "TPEX",
@@ -9139,7 +9139,7 @@
    "pct1": -6.84,
    "pct5": -5.6,
    "pct10": 20.82,
-   "amount": 4.56,
+   "amount": 4.57,
    "volTrend": 1.248,
    "close5Ref": 187.5,
    "close10Ref": 146.5,
@@ -9158,9 +9158,9 @@
    "brk": null,
    "rs3": 99,
    "rs6": 99,
-   "pe": 53.82,
-   "pb": 10.98,
-   "dy": 1.11
+   "pe": 50.14,
+   "pb": 10.23,
+   "dy": 1.19
   },
   "8110": {
    "market": "TWSE",
@@ -9185,11 +9185,11 @@
    "high52w": 88.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 13,
+   "rs3": 19,
    "rs6": 12,
-   "pe": 8.44,
-   "pb": 1.04,
-   "dy": 4.69
+   "pe": 7.92,
+   "pb": 0.98,
+   "dy": 4.99
   },
   "8112": {
    "market": "TWSE",
@@ -9197,8 +9197,8 @@
    "pct1": -2.47,
    "pct5": -4.95,
    "pct10": -4.59,
-   "amount": 2.17,
-   "volTrend": 0.585,
+   "amount": 2.18,
+   "volTrend": 0.586,
    "close5Ref": 78.8,
    "close10Ref": 78.5,
    "priorHigh": 85.6,
@@ -9214,11 +9214,11 @@
    "high52w": 100.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 50,
-   "rs6": 47,
-   "pe": 4.12,
-   "pb": 1.54,
-   "dy": 4.95
+   "rs3": 59,
+   "rs6": 50,
+   "pe": 4.01,
+   "pb": 1.5,
+   "dy": 5.07
   },
   "8114": {
    "market": "TWSE",
@@ -9227,7 +9227,7 @@
    "pct5": -3.67,
    "pct10": 0.35,
    "amount": 0.33,
-   "volTrend": 1.029,
+   "volTrend": 1.03,
    "close5Ref": 150.0,
    "close10Ref": 144.0,
    "priorHigh": 183.0,
@@ -9243,11 +9243,11 @@
    "high52w": 267.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 34,
-   "rs6": 30,
-   "pe": 11.73,
-   "pb": 1.61,
-   "dy": 7.42
+   "rs3": 43,
+   "rs6": 32,
+   "pe": 10.97,
+   "pb": 1.51,
+   "dy": 7.94
   },
   "8210": {
    "market": "TWSE",
@@ -9256,7 +9256,7 @@
    "pct5": -17.0,
    "pct10": -13.5,
    "amount": 3.18,
-   "volTrend": 0.614,
+   "volTrend": 0.615,
    "close5Ref": 494.0,
    "close10Ref": 474.0,
    "priorHigh": 902.0,
@@ -9274,9 +9274,9 @@
    "brk": null,
    "rs3": 2,
    "rs6": 1,
-   "pe": 11.89,
-   "pb": 4.2,
-   "dy": 3.09
+   "pe": 10.75,
+   "pb": 3.8,
+   "dy": 3.41
   },
   "8222": {
    "market": "TWSE",
@@ -9301,11 +9301,11 @@
    "high52w": 44.75,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 41,
-   "rs6": 58,
-   "pe": 19.57,
-   "pb": 2.1,
-   "dy": 1.1
+   "rs3": 50,
+   "rs6": 62,
+   "pe": 18.46,
+   "pb": 1.99,
+   "dy": 1.17
   },
   "8234": {
    "market": "TPEX",
@@ -9330,11 +9330,11 @@
    "high52w": 78.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 77,
-   "rs6": 82,
-   "pe": 103.13,
-   "pb": 2.98,
-   "dy": 0.61
+   "rs3": 83,
+   "rs6": 85,
+   "pe": 99.53,
+   "pb": 2.87,
+   "dy": 0.63
   },
   "8255": {
    "market": "TPEX",
@@ -9359,11 +9359,11 @@
    "high52w": 214.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
-   "rs6": 17,
-   "pe": 17.37,
-   "pb": 1.13,
-   "dy": 3.27
+   "rs3": 29,
+   "rs6": 20,
+   "pe": 16.64,
+   "pb": 1.08,
+   "dy": 3.41
   },
   "8261": {
    "market": "TWSE",
@@ -9388,11 +9388,11 @@
    "high52w": 352.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 4,
-   "rs6": 13,
-   "pe": 16.56,
-   "pb": 2.09,
-   "dy": 4.83
+   "rs3": 6,
+   "rs6": 15,
+   "pe": 14.99,
+   "pb": 1.89,
+   "dy": 5.34
   },
   "8271": {
    "market": "TWSE",
@@ -9417,11 +9417,11 @@
    "high52w": 260.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 8,
-   "rs6": 25,
-   "pe": 2.71,
-   "pb": 1.64,
-   "dy": 3.05
+   "rs3": 12,
+   "rs6": 28,
+   "pe": 2.56,
+   "pb": 1.55,
+   "dy": 3.22
   },
   "8299": {
    "market": "TPEX",
@@ -9429,7 +9429,7 @@
    "pct1": -7.51,
    "pct5": -12.5,
    "pct10": -2.53,
-   "amount": 30.99,
+   "amount": 31.16,
    "volTrend": 0.599,
    "close5Ref": 1760.0,
    "close10Ref": 1580.0,
@@ -9446,11 +9446,11 @@
    "high52w": 2880.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
-   "rs6": 30,
-   "pe": 4.81,
-   "pb": 3.09,
-   "dy": 1.39
+   "rs3": 28,
+   "rs6": 33,
+   "pe": 4.45,
+   "pb": 2.85,
+   "dy": 1.51
   },
   "8358": {
    "market": "TPEX",
@@ -9458,7 +9458,7 @@
    "pct1": -9.86,
    "pct5": -18.59,
    "pct10": -0.19,
-   "amount": 12.01,
+   "amount": 12.02,
    "volTrend": 0.794,
    "close5Ref": 320.0,
    "close10Ref": 261.0,
@@ -9475,11 +9475,11 @@
    "high52w": 700.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 2,
-   "rs6": 4,
-   "pe": 35.59,
-   "pb": 7.26,
-   "dy": 0.69
+   "rs3": 4,
+   "rs6": 5,
+   "pe": 32.08,
+   "pb": 6.55,
+   "dy": 0.77
   },
   "8374": {
    "market": "TWSE",
@@ -9504,11 +9504,11 @@
    "high52w": 113.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 26,
-   "rs6": 26,
-   "pe": 518.46,
-   "pb": 3.44,
-   "dy": 0.3
+   "rs3": 35,
+   "rs6": 29,
+   "pe": 475.38,
+   "pb": 3.15,
+   "dy": 0.32
   },
   "8996": {
    "market": "TWSE",
@@ -9533,11 +9533,11 @@
    "high52w": 1720.0,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 60,
-   "rs6": 81,
-   "pe": 72.72,
-   "pb": 21.3,
-   "dy": 0.35
+   "rs3": 67,
+   "rs6": 83,
+   "pe": 68.49,
+   "pb": 20.06,
+   "dy": 0.38
   },
   "9904": {
    "market": "TWSE",
@@ -9562,11 +9562,11 @@
    "high52w": 32.2,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 82,
-   "rs6": 68,
-   "pe": 5.31,
-   "pb": 0.36,
-   "dy": 5.19
+   "rs3": 87,
+   "rs6": 72,
+   "pe": 5.16,
+   "pb": 0.35,
+   "dy": 5.34
   },
   "9910": {
    "market": "TWSE",
@@ -9591,11 +9591,11 @@
    "high52w": 129.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 32,
-   "rs6": 12,
-   "pe": 13.62,
-   "pb": 2.28,
-   "dy": 7.22
+   "rs3": 41,
+   "rs6": 13,
+   "pe": 13.12,
+   "pb": 2.19,
+   "dy": 7.5
   },
   "9914": {
    "market": "TWSE",
@@ -9620,11 +9620,11 @@
    "high52w": 95.3,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 20,
-   "rs6": 54,
-   "pe": 31.13,
-   "pb": 0.92,
-   "dy": 4.61
+   "rs3": 28,
+   "rs6": 58,
+   "pe": 30.0,
+   "pb": 0.89,
+   "dy": 4.79
   },
   "9921": {
    "market": "TWSE",
@@ -9649,11 +9649,11 @@
    "high52w": 111.5,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 31,
-   "rs6": 89,
-   "pe": 53.87,
-   "pb": 0.91,
-   "dy": 2.25
+   "rs3": 40,
+   "rs6": 90,
+   "pe": 52.07,
+   "pb": 0.88,
+   "dy": 2.33
   },
   "9945": {
    "market": "TWSE",
@@ -9661,7 +9661,7 @@
    "pct1": -4.78,
    "pct5": -1.97,
    "pct10": -3.11,
-   "amount": 1.87,
+   "amount": 1.88,
    "volTrend": 0.75,
    "close5Ref": 25.4,
    "close10Ref": 25.7,
@@ -9678,11 +9678,11 @@
    "high52w": 30.6,
    "newHigh52w": false,
    "brk": null,
-   "rs3": 55,
-   "rs6": 75,
-   "pe": 4.24,
-   "pb": 0.4,
-   "dy": 4.21
+   "rs3": 63,
+   "rs6": 77,
+   "pe": 4.04,
+   "pb": 0.38,
+   "dy": 4.42
   }
  },
  "vixtwn": {
@@ -9701,6 +9701,6 @@
   "ma60": 44014.85
  },
  "rsScope": "market",
- "rsAsOf": "2026-12-10",
- "rsCount": 1956
+ "rsAsOf": "2026-12-11",
+ "rsCount": 1949
 }
