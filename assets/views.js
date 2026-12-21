@@ -1895,8 +1895,8 @@ function renderWatchlist() {
       if (found) { globalEntry = { ...found, market: mkt }; break; }
     }
     const name = STOCK_NAMES[code] || stockMeta[code]?.name || US_STOCK_NAMES[code] || globalEntry?.name || "自訂標的";
-    const market = d.market || stockMeta[code]?.market || globalEntry?.market || "TWSE";
-    return { code, name, market, ...d };
+    const market = STOCK_EXCHANGE[code] || stockMeta[code]?.market || d.market || globalEntry?.market || null;
+    return { ...d, code, name, market };
   });
 
   if (wlNewHighOnly) rows = rows.filter(s => s.newHigh || s.newHighLive || s.newHigh52w);

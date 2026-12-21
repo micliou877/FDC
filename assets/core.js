@@ -706,11 +706,15 @@ function resolveTvSymbol(code, market) {
   if (kind === "JP") return { symbol: `TSE:${code}`, ex: "TSE", assumed: false };
   if (kind === "KR") return { symbol: `KRX:${code}`, ex: "KRX", assumed: false };
 
+  const scanMkt = marketScanData?.movers?.find(m => m.code === code)?.market;
+  const metaMkt = stockMeta[code]?.market;
   let ex = null;
   if (MANUAL_MARKETS[code] === "TWSE" || MANUAL_MARKETS[code] === "TPEX") ex = MANUAL_MARKETS[code];
-  else if (live === "TWSE" || live === "TPEX") ex = live;
   else if (STOCK_EXCHANGE[code] === "TWSE" || STOCK_EXCHANGE[code] === "TPEX") ex = STOCK_EXCHANGE[code];
+  else if (scanMkt === "TWSE" || scanMkt === "TPEX") ex = scanMkt;
   else if (market === "TWSE" || market === "TPEX") ex = market;
+  else if (live === "TWSE" || live === "TPEX") ex = live;
+  else if (metaMkt === "TWSE" || metaMkt === "TPEX") ex = metaMkt;
   else if (TPEX_CODES.has(code)) ex = "TPEX";
   const assumed = !ex;
   if (!ex) ex = "TWSE";
@@ -1460,17 +1464,23 @@ async function fetchFinMindData() {
       try {
         const infoUrl = `https://api.finmindtrade.com/api/v4/data?dataset=TaiwanStockInfo&data_id=${code}${token ? "&token=" + token : ""}`;
         const infoJson = await (await fetch(infoUrl)).json();
-        const infoType = infoJson?.data?.[0]?.type;
-        if (infoType === "tpex") market = "TPEX";
-        else if (infoType === "twse") market = "TWSE";
-        const infoName = infoJson?.data?.[0]?.stock_name;
-        if (infoName && !STOCK_NAMES[code]) {
-          stockMeta[code] = { ...(stockMeta[code] || {}), name: infoName };
+        const rows = Array.isArray(infoJson?.data) ? infoJson.data : [];
+        // 興櫃轉上櫃/上市（如 7767 仁大資訊）會回傳多筆紀錄，data[0] 常是舊的 emerging，要取最新一筆 twse/tpex
+        const listedRow = [...rows].reverse().find(r => r.type === "tpex" || r.type === "twse");
+        const latestRow = listedRow || rows[rows.length - 1];
+        if (listedRow?.type === "tpex") market = "TPEX";
+        else if (listedRow?.type === "twse") market = "TWSE";
+        const infoName = latestRow?.stock_name;
+        if ((infoName && !STOCK_NAMES[code]) || (market && stockMeta[code] && stockMeta[code].market !== market)) {
+          stockMeta[code] = { ...(stockMeta[code] || {}), ...(infoName && !STOCK_NAMES[code] ? { name: infoName } : {}), ...(market ? { market } : {}) };
           stockMetaTs = Date.now();
         }
       } catch (e) {}
     }
-    if (!isUS && !market) market = "TWSE";
+    if (!isUS && !market) {
+      const known = stockMeta[code]?.market || stockData[code]?.market;
+      market = (known === "TWSE" || known === "TPEX") ? known : "TWSE";
+    }
 
     const dataset = isUS ? "USStockPrice" : "TaiwanStockPrice";
     let url = `https://api.finmindtrade.com/api/v4/data?dataset=${dataset}&data_id=${code}&start_date=${start_date}`;
@@ -2201,6 +2211,14 @@ async function loadMarketScan(forceRefresh) {
     const res = await fetch(`${MARKET_SCAN_URL}?t=${forceRefresh ? Date.now() : Math.floor(Date.now() / 600000)}`);
     if (!res.ok) throw new Error("HTTP " + res.status);
     marketScanData = await res.json();
+    // 用官方 TWSE/TPEX 掃描結果自動校正曾被 FinMind 誤標交易所的股池外自選股
+    let healed = false;
+    (marketScanData?.movers || []).forEach(m => {
+      if (m.market !== "TWSE" && m.market !== "TPEX") return;
+      if (stockData[m.code] && stockData[m.code].market !== m.market) { stockData[m.code].market = m.market; healed = true; }
+      if (stockMeta[m.code] && stockMeta[m.code].market !== m.market) { stockMeta[m.code].market = m.market; healed = true; }
+    });
+    if (healed) { dirtyTabs.add("watchlist"); if (activeTab === "watchlist") renderWatchlist(); }
   } catch (e) {
     if (tableEl && activeTab === "marketscan") tableEl.innerHTML = `<div class="empty-state" style="color:var(--up);">載入失敗：${_dEsc(e.message)}</div>`;
     return;
