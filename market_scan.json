@@ -1,9 +1,9 @@
 {
- "date": "TWSE 2026-12-30／TPEX 2026-12-29",
+ "date": "2026-12-30",
  "twseDate": "2026-12-30",
- "tpexDate": "2026-12-29",
- "scannedAt": "2026-12-30 14:36:31",
- "historyDaysAvailable": 59,
+ "tpexDate": "2026-12-30",
+ "scannedAt": "2026-12-30 21:18:58",
+ "historyDaysAvailable": 60,
  "criteria": {
   "pctGainThreshold": 8.0,
   "volumeRatioThreshold": 2.0,
@@ -21,30 +21,84 @@
   "創新高(天數隨歷史增加到60天封頂)": true
  },
  "poolSize": 338,
- "scannedCount": 1967,
+ "scannedCount": 1952,
  "movers": [
   {
-   "code": "7881",
-   "name": "科明",
+   "code": "3555",
+   "name": "博士旺",
    "market": "TPEX",
-   "close": 50.9,
-   "pct1": 12.74,
-   "volume": 645630.0,
-   "amount": 0.33,
+   "close": 154.0,
+   "pct1": 10.0,
+   "volume": 244526.0,
+   "amount": 0.38,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
-   "code": "8431",
-   "name": "匯鑽科",
+   "code": "5353",
+   "name": "台林",
    "market": "TPEX",
-   "close": 51.7,
+   "close": 40.7,
    "pct1": 10.0,
-   "volume": 1970967.0,
-   "amount": 1.02,
+   "volume": 12818521.0,
+   "amount": 5.22,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6751",
+   "name": "智聯服務",
+   "market": "TPEX",
+   "close": 81.4,
+   "pct1": 10.0,
+   "volume": 1292404.0,
+   "amount": 1.05,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "7801",
+   "name": "華芸科技",
+   "market": "TPEX",
+   "close": 74.8,
+   "pct1": 10.0,
+   "volume": 457776.0,
+   "amount": 0.34,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6588",
+   "name": "東典光電",
+   "market": "TPEX",
+   "close": 99.2,
+   "pct1": 9.98,
+   "volume": 1346210.0,
+   "amount": 1.34,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "4556",
+   "name": "旭然",
+   "market": "TPEX",
+   "close": 97.1,
+   "pct1": 9.97,
+   "volume": 1178192.0,
+   "amount": 1.14,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
@@ -53,29 +107,17 @@
    "market": "TWSE",
    "close": 40.3,
    "pct1": 9.96,
-   "volume": 5523000.0,
-   "amount": 2.23,
+   "volume": 5569044.0,
+   "amount": 2.24,
    "signals": [
     "大漲/接近漲停",
     "連續上漲7天",
     "近5日漲幅+60.6%",
     "近10日漲幅+76.0%",
-    "多方爆量(今量/20日均量=17.6倍)",
+    "多方爆量(今量/20日均量=17.8倍)",
     "近5日價漲放量4.3倍",
     "近10日價漲放量2.7倍",
     "創59日新高"
-   ]
-  },
-  {
-   "code": "5490",
-   "name": "同亨",
-   "market": "TPEX",
-   "close": 51.9,
-   "pct1": 9.96,
-   "volume": 10610572.0,
-   "amount": 5.51,
-   "signals": [
-    "大漲/接近漲停"
    ]
   },
   {
@@ -84,13 +126,13 @@
    "market": "TWSE",
    "close": 22.65,
    "pct1": 9.95,
-   "volume": 3998000.0,
-   "amount": 0.91,
+   "volume": 4049373.0,
+   "amount": 0.92,
    "signals": [
     "大漲/接近漲停",
-    "多方爆量(今量/20日均量=7.8倍)",
+    "多方爆量(今量/20日均量=7.9倍)",
     "近5日價漲放量2.3倍",
-    "近10日價漲放量1.7倍"
+    "近10日價漲放量1.8倍"
    ]
   },
   {
@@ -99,8 +141,8 @@
    "market": "TWSE",
    "close": 88.4,
    "pct1": 9.95,
-   "volume": 2286000.0,
-   "amount": 2.02,
+   "volume": 2332518.0,
+   "amount": 2.06,
    "signals": [
     "大漲/接近漲停",
     "近10日漲幅+31.0%",
@@ -108,15 +150,16 @@
    ]
   },
   {
-   "code": "6609",
-   "name": "瀧澤科",
+   "code": "5212",
+   "name": "凌網",
    "market": "TPEX",
-   "close": 43.1,
+   "close": 88.4,
    "pct1": 9.95,
-   "volume": 814824.0,
-   "amount": 0.35,
+   "volume": 1487968.0,
+   "amount": 1.32,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
@@ -125,8 +168,8 @@
    "market": "TWSE",
    "close": 177.0,
    "pct1": 9.94,
-   "volume": 2339000.0,
-   "amount": 4.14,
+   "volume": 2364598.0,
+   "amount": 4.19,
    "signals": [
     "大漲/接近漲停",
     "近5日漲幅+25.5%",
@@ -138,39 +181,107 @@
    ]
   },
   {
+   "code": "3147",
+   "name": "大綜",
+   "market": "TPEX",
+   "close": 376.0,
+   "pct1": 9.94,
+   "volume": 4141465.0,
+   "amount": 15.57,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6865",
+   "name": "偉康科技",
+   "market": "TPEX",
+   "close": 69.7,
+   "pct1": 9.94,
+   "volume": 814187.0,
+   "amount": 0.57,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "7767",
+   "name": "仁大資訊",
+   "market": "TPEX",
+   "close": 94.0,
+   "pct1": 9.94,
+   "volume": 3504028.0,
+   "amount": 3.29,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6874",
+   "name": "倍力",
+   "market": "TPEX",
+   "close": 84.1,
+   "pct1": 9.93,
+   "volume": 979038.0,
+   "amount": 0.82,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6697",
+   "name": "東捷資訊",
+   "market": "TPEX",
+   "close": 78.7,
+   "pct1": 9.92,
+   "volume": 3989307.0,
+   "amount": 3.14,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6752",
+   "name": "叡揚",
+   "market": "TPEX",
+   "close": 133.0,
+   "pct1": 9.92,
+   "volume": 1799423.0,
+   "amount": 2.39,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
    "code": "6538",
    "name": "倉和",
    "market": "TPEX",
-   "close": 171.5,
-   "pct1": 9.94,
-   "volume": 1448621.0,
-   "amount": 2.48,
+   "close": 188.5,
+   "pct1": 9.91,
+   "volume": 1399732.0,
+   "amount": 2.64,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
-   "code": "4991",
-   "name": "環宇-KY",
+   "code": "6938",
+   "name": "藍新資訊",
    "market": "TPEX",
-   "close": 227.0,
-   "pct1": 9.93,
-   "volume": 1861622.0,
-   "amount": 4.23,
+   "close": 116.5,
+   "pct1": 9.91,
+   "volume": 407851.0,
+   "amount": 0.48,
    "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "3374",
-   "name": "精材",
-   "market": "TPEX",
-   "close": 266.0,
-   "pct1": 9.92,
-   "volume": 5524805.0,
-   "amount": 14.7,
-   "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
@@ -179,8 +290,8 @@
    "market": "TWSE",
    "close": 777.0,
    "pct1": 9.9,
-   "volume": 1444000.0,
-   "amount": 11.22,
+   "volume": 1547133.0,
+   "amount": 12.02,
    "signals": [
     "大漲/接近漲停",
     "近5日漲幅+26.5%",
@@ -189,87 +300,94 @@
    ]
   },
   {
-   "code": "6140",
-   "name": "訊達",
+   "code": "7819",
+   "name": "精誠金融",
    "market": "TPEX",
-   "close": 32.2,
+   "close": 65.5,
    "pct1": 9.9,
-   "volume": 3240156.0,
-   "amount": 1.04,
+   "volume": 832464.0,
+   "amount": 0.55,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
-   "code": "6221",
-   "name": "晉泰",
+   "code": "8416",
+   "name": "實威",
    "market": "TPEX",
-   "close": 42.2,
-   "pct1": 9.9,
-   "volume": 6298089.0,
-   "amount": 2.66,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "7767",
-   "name": "仁大資訊",
-   "market": "TPEX",
-   "close": 85.5,
-   "pct1": 9.9,
-   "volume": 5926950.0,
-   "amount": 5.07,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "8937",
-   "name": "合騏*",
-   "market": "TPEX",
-   "close": 33.85,
-   "pct1": 9.9,
-   "volume": 1321422.0,
-   "amount": 0.45,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "6727",
-   "name": "亞泰金屬",
-   "market": "TPEX",
-   "close": 244.5,
+   "close": 205.5,
    "pct1": 9.89,
-   "volume": 1994464.0,
-   "amount": 4.88,
+   "volume": 229337.0,
+   "amount": 0.47,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
    "code": "8272",
    "name": "全景軟體",
    "market": "TPEX",
-   "close": 228.0,
-   "pct1": 9.88,
-   "volume": 2421829.0,
-   "amount": 5.52,
+   "close": 250.5,
+   "pct1": 9.87,
+   "volume": 696014.0,
+   "amount": 1.74,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
-   "code": "3691",
-   "name": "碩禾",
+   "code": "6590",
+   "name": "普鴻",
    "market": "TPEX",
-   "close": 128.0,
-   "pct1": 9.87,
-   "volume": 1705462.0,
-   "amount": 2.18,
+   "close": 228.5,
+   "pct1": 9.86,
+   "volume": 280239.0,
+   "amount": 0.64,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "7714",
+   "name": "創泓科技",
+   "market": "TPEX",
+   "close": 256.5,
+   "pct1": 9.85,
+   "volume": 3368641.0,
+   "amount": 8.64,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "5489",
+   "name": "彩富",
+   "market": "TPEX",
+   "close": 53.6,
+   "pct1": 9.84,
+   "volume": 1204600.0,
+   "amount": 0.65,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "5490",
+   "name": "同亨",
+   "market": "TPEX",
+   "close": 57.0,
+   "pct1": 9.83,
+   "volume": 35856665.0,
+   "amount": 20.44,
+   "signals": [
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
@@ -278,38 +396,27 @@
    "market": "TWSE",
    "close": 112.0,
    "pct1": 9.8,
-   "volume": 3994000.0,
-   "amount": 4.47,
+   "volume": 4031843.0,
+   "amount": 4.52,
    "signals": [
     "大漲/接近漲停",
     "近5日漲幅+24.0%",
     "近10日漲幅+27.3%",
-    "多方爆量(今量/20日均量=3.7倍)",
+    "多方爆量(今量/20日均量=3.8倍)",
     "近5日價漲放量1.7倍"
    ]
   },
   {
-   "code": "3234",
-   "name": "光環",
+   "code": "3691",
+   "name": "碩禾",
    "market": "TPEX",
-   "close": 118.0,
+   "close": 140.5,
    "pct1": 9.77,
-   "volume": 2481294.0,
-   "amount": 2.93,
+   "volume": 4284549.0,
+   "amount": 6.02,
    "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "4931",
-   "name": "新盛力",
-   "market": "TPEX",
-   "close": 146.0,
-   "pct1": 9.77,
-   "volume": 3070442.0,
-   "amount": 4.48,
-   "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
@@ -318,60 +425,12 @@
    "market": "TWSE",
    "close": 450.0,
    "pct1": 9.76,
-   "volume": 4491000.0,
-   "amount": 20.21,
+   "volume": 4584752.0,
+   "amount": 20.63,
    "signals": [
     "大漲/接近漲停",
     "近5日漲幅+20.6%",
     "創59日新高"
-   ]
-  },
-  {
-   "code": "5483",
-   "name": "中美晶",
-   "market": "TPEX",
-   "close": 163.0,
-   "pct1": 9.76,
-   "volume": 14430880.0,
-   "amount": 23.52,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "6590",
-   "name": "普鴻",
-   "market": "TPEX",
-   "close": 208.0,
-   "pct1": 9.76,
-   "volume": 832287.0,
-   "amount": 1.73,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "7819",
-   "name": "精誠金融",
-   "market": "TPEX",
-   "close": 59.6,
-   "pct1": 9.76,
-   "volume": 1008384.0,
-   "amount": 0.6,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "7734",
-   "name": "印能科技",
-   "market": "TPEX",
-   "close": 1580.0,
-   "pct1": 9.72,
-   "volume": 146609.0,
-   "amount": 2.32,
-   "signals": [
-    "大漲/接近漲停"
    ]
   },
   {
@@ -380,8 +439,8 @@
    "market": "TWSE",
    "close": 164.0,
    "pct1": 9.7,
-   "volume": 515000.0,
-   "amount": 0.84,
+   "volume": 525415.0,
+   "amount": 0.86,
    "signals": [
     "大漲/接近漲停",
     "近5日漲幅+35.5%",
@@ -390,68 +449,33 @@
    ]
   },
   {
-   "code": "4908",
-   "name": "前鼎",
-   "market": "TPEX",
-   "close": 131.0,
-   "pct1": 9.62,
-   "volume": 1038782.0,
-   "amount": 1.36,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "6263",
-   "name": "普萊德",
-   "market": "TPEX",
-   "close": 218.5,
-   "pct1": 8.98,
-   "volume": 2692173.0,
-   "amount": 5.88,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
-   "code": "4721",
-   "name": "美琪瑪",
-   "market": "TPEX",
-   "close": 66.5,
-   "pct1": 8.66,
-   "volume": 2597885.0,
-   "amount": 1.73,
-   "signals": [
-    "大漲/接近漲停"
-   ]
-  },
-  {
    "code": "5288",
    "name": "豐祥-KY",
    "market": "TWSE",
    "close": 213.5,
    "pct1": 8.65,
-   "volume": 872000.0,
-   "amount": 1.86,
+   "volume": 898738.0,
+   "amount": 1.92,
    "signals": [
     "大漲/接近漲停",
     "近5日漲幅+16.7%",
     "近10日漲幅+33.0%",
-    "多方爆量(今量/20日均量=3.6倍)",
+    "多方爆量(今量/20日均量=3.7倍)",
     "近5日價漲放量1.7倍",
     "創59日新高"
    ]
   },
   {
-   "code": "3581",
-   "name": "博磊",
+   "code": "6140",
+   "name": "訊達",
    "market": "TPEX",
-   "close": 74.8,
-   "pct1": 8.41,
-   "volume": 785191.0,
-   "amount": 0.59,
+   "close": 34.8,
+   "pct1": 8.07,
+   "volume": 12707413.0,
+   "amount": 4.42,
    "signals": [
-    "大漲/接近漲停"
+    "大漲/接近漲停",
+    "創1日新高"
    ]
   },
   {
@@ -460,10 +484,34 @@
    "market": "TWSE",
    "close": 28.05,
    "pct1": 6.86,
-   "volume": 1400000.0,
-   "amount": 0.39,
+   "volume": 1409747.0,
+   "amount": 0.4,
    "signals": [
     "多方爆量(今量/20日均量=3.1倍)"
+   ]
+  },
+  {
+   "code": "6470",
+   "name": "宇智",
+   "market": "TPEX",
+   "close": 60.5,
+   "pct1": 6.7,
+   "volume": 3458813.0,
+   "amount": 2.09,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6898",
+   "name": "程曦資訊",
+   "market": "TPEX",
+   "close": 74.7,
+   "pct1": 6.26,
+   "volume": 462584.0,
+   "amount": 0.35,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -472,10 +520,70 @@
    "market": "TWSE",
    "close": 25.6,
    "pct1": 6.22,
-   "volume": 7899000.0,
-   "amount": 2.02,
+   "volume": 7977898.0,
+   "amount": 2.04,
    "signals": [
-    "多方爆量(今量/20日均量=2.7倍)"
+    "多方爆量(今量/20日均量=2.8倍)"
+   ]
+  },
+  {
+   "code": "6148",
+   "name": "驊宏資",
+   "market": "TPEX",
+   "close": 43.0,
+   "pct1": 6.17,
+   "volume": 12923069.0,
+   "amount": 5.56,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "3570",
+   "name": "大塚",
+   "market": "TPEX",
+   "close": 200.5,
+   "pct1": 5.8,
+   "volume": 419991.0,
+   "amount": 0.84,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6913",
+   "name": "鴻呈",
+   "market": "TPEX",
+   "close": 134.0,
+   "pct1": 5.51,
+   "volume": 480217.0,
+   "amount": 0.64,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6486",
+   "name": "互動",
+   "market": "TPEX",
+   "close": 88.4,
+   "pct1": 5.49,
+   "volume": 1247338.0,
+   "amount": 1.1,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "8937",
+   "name": "合騏*",
+   "market": "TPEX",
+   "close": 35.55,
+   "pct1": 5.02,
+   "volume": 1113682.0,
+   "amount": 0.4,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -484,8 +592,8 @@
    "market": "TWSE",
    "close": 58.8,
    "pct1": 5.0,
-   "volume": 71982000.0,
-   "amount": 42.33,
+   "volume": 72474248.0,
+   "amount": 42.61,
    "signals": [
     "近10日漲幅+36.1%",
     "多方爆量(今量/20日均量=2.6倍)",
@@ -495,13 +603,37 @@
    ]
   },
   {
+   "code": "6423",
+   "name": "億而得",
+   "market": "TPEX",
+   "close": 99.1,
+   "pct1": 4.87,
+   "volume": 1605812.0,
+   "amount": 1.59,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "4991",
+   "name": "環宇-KY",
+   "market": "TPEX",
+   "close": 238.0,
+   "pct1": 4.85,
+   "volume": 4418218.0,
+   "amount": 10.52,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
    "code": "5243",
    "name": "乙盛-KY",
    "market": "TWSE",
    "close": 82.4,
    "pct1": 4.83,
-   "volume": 3677000.0,
-   "amount": 3.03,
+   "volume": 3718050.0,
+   "amount": 3.06,
    "signals": [
     "多方爆量(今量/20日均量=2.6倍)"
    ]
@@ -512,11 +644,11 @@
    "market": "TWSE",
    "close": 233.5,
    "pct1": 4.71,
-   "volume": 3177000.0,
-   "amount": 7.42,
+   "volume": 3265374.0,
+   "amount": 7.62,
    "signals": [
-    "多方爆量(今量/20日均量=6.5倍)",
-    "近5日價漲放量2.3倍",
+    "多方爆量(今量/20日均量=6.7倍)",
+    "近5日價漲放量2.4倍",
     "近10日價漲放量1.9倍"
    ]
   },
@@ -526,8 +658,8 @@
    "market": "TWSE",
    "close": 67.0,
    "pct1": 4.52,
-   "volume": 2455000.0,
-   "amount": 1.64,
+   "volume": 2475323.0,
+   "amount": 1.66,
    "signals": [
     "近10日漲幅+30.4%",
     "多方爆量(今量/20日均量=4.6倍)",
@@ -536,16 +668,40 @@
    ]
   },
   {
+   "code": "6179",
+   "name": "亞通",
+   "market": "TPEX",
+   "close": 29.55,
+   "pct1": 4.42,
+   "volume": 2287777.0,
+   "amount": 0.68,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
    "code": "8462",
    "name": "柏文",
    "market": "TWSE",
    "close": 160.0,
    "pct1": 4.23,
-   "volume": 442000.0,
-   "amount": 0.71,
+   "volume": 457111.0,
+   "amount": 0.73,
    "signals": [
-    "多方爆量(今量/20日均量=4.4倍)",
+    "多方爆量(今量/20日均量=4.6倍)",
     "近5日價漲放量1.6倍"
+   ]
+  },
+  {
+   "code": "5202",
+   "name": "力新",
+   "market": "TPEX",
+   "close": 14.8,
+   "pct1": 4.23,
+   "volume": 2205500.0,
+   "amount": 0.33,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -554,10 +710,46 @@
    "market": "TWSE",
    "close": 58.4,
    "pct1": 4.1,
-   "volume": 765000.0,
+   "volume": 777547.0,
    "amount": 0.45,
    "signals": [
     "近10日價漲放量1.7倍"
+   ]
+  },
+  {
+   "code": "1784",
+   "name": "訊聯",
+   "market": "TPEX",
+   "close": 57.8,
+   "pct1": 3.96,
+   "volume": 776673.0,
+   "amount": 0.45,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6418",
+   "name": "詠昇",
+   "market": "TPEX",
+   "close": 40.85,
+   "pct1": 3.94,
+   "volume": 975474.0,
+   "amount": 0.4,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6221",
+   "name": "晉泰",
+   "market": "TPEX",
+   "close": 43.85,
+   "pct1": 3.91,
+   "volume": 12119916.0,
+   "amount": 5.31,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -566,11 +758,59 @@
    "market": "TWSE",
    "close": 59.0,
    "pct1": 3.87,
-   "volume": 597000.0,
-   "amount": 0.35,
+   "volume": 605281.0,
+   "amount": 0.36,
    "signals": [
-    "多方爆量(今量/20日均量=4.2倍)",
+    "多方爆量(今量/20日均量=4.3倍)",
     "近5日價漲放量1.6倍"
+   ]
+  },
+  {
+   "code": "5381",
+   "name": "光譜",
+   "market": "TPEX",
+   "close": 19.1,
+   "pct1": 3.8,
+   "volume": 2701810.0,
+   "amount": 0.52,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "3374",
+   "name": "精材",
+   "market": "TPEX",
+   "close": 276.0,
+   "pct1": 3.76,
+   "volume": 13120917.0,
+   "amount": 36.21,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6925",
+   "name": "意藍",
+   "market": "TPEX",
+   "close": 110.5,
+   "pct1": 3.76,
+   "volume": 2695963.0,
+   "amount": 2.98,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "7792",
+   "name": "安葆",
+   "market": "TPEX",
+   "close": 239.5,
+   "pct1": 3.68,
+   "volume": 291539.0,
+   "amount": 0.7,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -579,7 +819,7 @@
    "market": "TWSE",
    "close": 23.55,
    "pct1": 3.52,
-   "volume": 2364000.0,
+   "volume": 2377593.0,
    "amount": 0.56,
    "signals": [
     "多方爆量(今量/20日均量=2.4倍)"
@@ -591,7 +831,7 @@
    "market": "TWSE",
    "close": 9.5,
    "pct1": 3.37,
-   "volume": 8859000.0,
+   "volume": 8882396.0,
    "amount": 0.84,
    "signals": [
     "多方爆量(今量/20日均量=3.1倍)"
@@ -603,11 +843,131 @@
    "market": "TWSE",
    "close": 110.5,
    "pct1": 3.27,
-   "volume": 938000.0,
-   "amount": 1.04,
+   "volume": 967864.0,
+   "amount": 1.07,
    "signals": [
-    "多方爆量(今量/20日均量=2.5倍)",
+    "多方爆量(今量/20日均量=2.6倍)",
     "創59日新高"
+   ]
+  },
+  {
+   "code": "5410",
+   "name": "國眾",
+   "market": "TPEX",
+   "close": 36.85,
+   "pct1": 3.08,
+   "volume": 1018616.0,
+   "amount": 0.38,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "8089",
+   "name": "康全電訊",
+   "market": "TPEX",
+   "close": 24.1,
+   "pct1": 2.99,
+   "volume": 1500810.0,
+   "amount": 0.36,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6104",
+   "name": "創惟",
+   "market": "TPEX",
+   "close": 66.8,
+   "pct1": 2.93,
+   "volume": 571614.0,
+   "amount": 0.38,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "5403",
+   "name": "中菲",
+   "market": "TPEX",
+   "close": 107.5,
+   "pct1": 2.87,
+   "volume": 1032366.0,
+   "amount": 1.11,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6548",
+   "name": "長科*",
+   "market": "TPEX",
+   "close": 54.8,
+   "pct1": 2.81,
+   "volume": 6332246.0,
+   "amount": 3.47,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "3455",
+   "name": "由田",
+   "market": "TPEX",
+   "close": 131.5,
+   "pct1": 2.73,
+   "volume": 510135.0,
+   "amount": 0.67,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "4908",
+   "name": "前鼎",
+   "market": "TPEX",
+   "close": 134.5,
+   "pct1": 2.67,
+   "volume": 2957459.0,
+   "amount": 3.98,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6284",
+   "name": "佳邦",
+   "market": "TPEX",
+   "close": 57.7,
+   "pct1": 2.67,
+   "volume": 596961.0,
+   "amount": 0.34,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "8390",
+   "name": "金益鼎",
+   "market": "TPEX",
+   "close": 69.3,
+   "pct1": 2.67,
+   "volume": 666548.0,
+   "amount": 0.46,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6763",
+   "name": "綠界科技*",
+   "market": "TPEX",
+   "close": 38.35,
+   "pct1": 2.54,
+   "volume": 1202827.0,
+   "amount": 0.46,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -616,11 +976,59 @@
    "market": "TWSE",
    "close": 103.0,
    "pct1": 2.49,
-   "volume": 4027000.0,
-   "amount": 4.15,
+   "volume": 4067874.0,
+   "amount": 4.19,
    "signals": [
     "多方爆量(今量/20日均量=2.1倍)",
     "近5日價漲放量1.9倍"
+   ]
+  },
+  {
+   "code": "7547",
+   "name": "碩網",
+   "market": "TPEX",
+   "close": 66.3,
+   "pct1": 2.16,
+   "volume": 1298806.0,
+   "amount": 0.86,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "1785",
+   "name": "光洋科",
+   "market": "TPEX",
+   "close": 81.0,
+   "pct1": 2.14,
+   "volume": 2066715.0,
+   "amount": 1.67,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6263",
+   "name": "普萊德",
+   "market": "TPEX",
+   "close": 223.0,
+   "pct1": 2.06,
+   "volume": 7915737.0,
+   "amount": 17.65,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6733",
+   "name": "博晟生醫",
+   "market": "TPEX",
+   "close": 29.9,
+   "pct1": 2.05,
+   "volume": 1837968.0,
+   "amount": 0.55,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -629,10 +1037,82 @@
    "market": "TWSE",
    "close": 83.8,
    "pct1": 1.95,
-   "volume": 563000.0,
-   "amount": 0.47,
+   "volume": 573074.0,
+   "amount": 0.48,
    "signals": [
     "近10日價漲放量1.7倍"
+   ]
+  },
+  {
+   "code": "6279",
+   "name": "胡連",
+   "market": "TPEX",
+   "close": 104.5,
+   "pct1": 1.95,
+   "volume": 436266.0,
+   "amount": 0.46,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6291",
+   "name": "沛亨",
+   "market": "TPEX",
+   "close": 223.5,
+   "pct1": 1.82,
+   "volume": 142967.0,
+   "amount": 0.32,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6425",
+   "name": "易發",
+   "market": "TPEX",
+   "close": 75.8,
+   "pct1": 1.74,
+   "volume": 1333763.0,
+   "amount": 1.01,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "3379",
+   "name": "彬台",
+   "market": "TPEX",
+   "close": 35.4,
+   "pct1": 1.72,
+   "volume": 1944890.0,
+   "amount": 0.69,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "3234",
+   "name": "光環",
+   "market": "TPEX",
+   "close": 120.0,
+   "pct1": 1.69,
+   "volume": 4752648.0,
+   "amount": 5.7,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6584",
+   "name": "南俊國際",
+   "market": "TPEX",
+   "close": 321.5,
+   "pct1": 1.58,
+   "volume": 863221.0,
+   "amount": 2.78,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -641,11 +1121,23 @@
    "market": "TWSE",
    "close": 131.0,
    "pct1": 1.55,
-   "volume": 617000.0,
-   "amount": 0.81,
+   "volume": 627522.0,
+   "amount": 0.82,
    "signals": [
-    "多方爆量(今量/20日均量=3.0倍)",
+    "多方爆量(今量/20日均量=3.1倍)",
     "近5日價漲放量1.8倍"
+   ]
+  },
+  {
+   "code": "8076",
+   "name": "伍豐",
+   "market": "TPEX",
+   "close": 20.2,
+   "pct1": 1.51,
+   "volume": 1893313.0,
+   "amount": 0.38,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -654,12 +1146,24 @@
    "market": "TWSE",
    "close": 170.5,
    "pct1": 1.49,
-   "volume": 1023000.0,
-   "amount": 1.74,
+   "volume": 1048364.0,
+   "amount": 1.79,
    "signals": [
-    "多方爆量(今量/20日均量=2.0倍)",
+    "多方爆量(今量/20日均量=2.1倍)",
     "近10日價漲放量1.7倍",
     "創59日新高"
+   ]
+  },
+  {
+   "code": "8227",
+   "name": "巨有科技",
+   "market": "TPEX",
+   "close": 170.0,
+   "pct1": 1.49,
+   "volume": 777257.0,
+   "amount": 1.32,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -668,12 +1172,24 @@
    "market": "TWSE",
    "close": 36.5,
    "pct1": 1.39,
-   "volume": 4245000.0,
-   "amount": 1.55,
+   "volume": 4277404.0,
+   "amount": 1.56,
    "signals": [
     "多方爆量(今量/20日均量=3.4倍)",
     "創59日新高",
     "整理突破"
+   ]
+  },
+  {
+   "code": "6218",
+   "name": "豪勉",
+   "market": "TPEX",
+   "close": 32.8,
+   "pct1": 1.39,
+   "volume": 1785172.0,
+   "amount": 0.59,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -682,11 +1198,62 @@
    "market": "TWSE",
    "close": 75.1,
    "pct1": 1.35,
-   "volume": 14496000.0,
-   "amount": 10.89,
+   "volume": 14529374.0,
+   "amount": 10.91,
    "signals": [
     "多方爆量(今量/20日均量=2.6倍)",
     "近5日價漲放量1.7倍"
+   ]
+  },
+  {
+   "code": "8436",
+   "name": "大江",
+   "market": "TPEX",
+   "close": 97.6,
+   "pct1": 1.35,
+   "volume": 384705.0,
+   "amount": 0.38,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "7867",
+   "name": "特力屋",
+   "market": "TWSE",
+   "close": 54.1,
+   "pct1": 1.31,
+   "volume": 558858.0,
+   "amount": 0.3,
+   "signals": [
+    "連續上漲16天",
+    "多方爆量(今量/20日均量=2.6倍)",
+    "近5日價漲放量1.5倍",
+    "創42日新高"
+   ]
+  },
+  {
+   "code": "7744",
+   "name": "崴寶",
+   "market": "TPEX",
+   "close": 415.0,
+   "pct1": 1.22,
+   "volume": 95172.0,
+   "amount": 0.39,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "8383",
+   "name": "千附",
+   "market": "TPEX",
+   "close": 61.2,
+   "pct1": 1.16,
+   "volume": 699064.0,
+   "amount": 0.43,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -695,11 +1262,60 @@
    "market": "TWSE",
    "close": 15.2,
    "pct1": 1.0,
-   "volume": 5474000.0,
+   "volume": 5488230.0,
    "amount": 0.83,
    "signals": [
     "多方爆量(今量/20日均量=9.8倍)",
     "近10日價漲放量1.7倍"
+   ]
+  },
+  {
+   "code": "5351",
+   "name": "鈺創",
+   "market": "TPEX",
+   "close": 84.8,
+   "pct1": 0.95,
+   "volume": 3632786.0,
+   "amount": 3.08,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "6190",
+   "name": "萬泰科",
+   "market": "TPEX",
+   "close": 58.8,
+   "pct1": 0.86,
+   "volume": 1142092.0,
+   "amount": 0.67,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "1907",
+   "name": "永豐餘",
+   "market": "TWSE",
+   "close": 24.25,
+   "pct1": 0.83,
+   "volume": 42686897.0,
+   "amount": 10.35,
+   "signals": [
+    "多方爆量(今量/20日均量=66.7倍)",
+    "近10日價漲放量7.5倍"
+   ]
+  },
+  {
+   "code": "3498",
+   "name": "陽程",
+   "market": "TPEX",
+   "close": 146.5,
+   "pct1": 0.69,
+   "volume": 1627680.0,
+   "amount": 2.38,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -708,10 +1324,22 @@
    "market": "TWSE",
    "close": 14.75,
    "pct1": 0.68,
-   "volume": 2805000.0,
+   "volume": 2811203.0,
    "amount": 0.41,
    "signals": [
     "近10日價漲放量1.5倍"
+   ]
+  },
+  {
+   "code": "5904",
+   "name": "寶雅*",
+   "market": "TPEX",
+   "close": 61.7,
+   "pct1": 0.65,
+   "volume": 2286161.0,
+   "amount": 1.41,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -720,8 +1348,8 @@
    "market": "TWSE",
    "close": 469.0,
    "pct1": 0.64,
-   "volume": 254000.0,
-   "amount": 1.19,
+   "volume": 259093.0,
+   "amount": 1.22,
    "signals": [
     "創8日新高"
    ]
@@ -732,12 +1360,36 @@
    "market": "TWSE",
    "close": 40.05,
    "pct1": 0.63,
-   "volume": 4263000.0,
-   "amount": 1.71,
+   "volume": 4468255.0,
+   "amount": 1.79,
    "signals": [
-    "多方爆量(今量/20日均量=4.1倍)",
-    "近5日價漲放量3.3倍",
+    "多方爆量(今量/20日均量=4.3倍)",
+    "近5日價漲放量3.4倍",
     "近10日價漲放量1.9倍"
+   ]
+  },
+  {
+   "code": "6727",
+   "name": "亞泰金屬",
+   "market": "TPEX",
+   "close": 246.0,
+   "pct1": 0.61,
+   "volume": 839123.0,
+   "amount": 2.06,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "8431",
+   "name": "匯鑽科",
+   "market": "TPEX",
+   "close": 52.0,
+   "pct1": 0.58,
+   "volume": 2507965.0,
+   "amount": 1.3,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -746,10 +1398,46 @@
    "market": "TWSE",
    "close": 371.0,
    "pct1": 0.54,
-   "volume": 430000.0,
-   "amount": 1.6,
+   "volume": 446975.0,
+   "amount": 1.66,
    "signals": [
     "近10日價漲放量1.7倍"
+   ]
+  },
+  {
+   "code": "5314",
+   "name": "世紀*",
+   "market": "TPEX",
+   "close": 19.1,
+   "pct1": 0.53,
+   "volume": 5799369.0,
+   "amount": 1.11,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "3227",
+   "name": "原相",
+   "market": "TPEX",
+   "close": 203.5,
+   "pct1": 0.49,
+   "volume": 2066476.0,
+   "amount": 4.21,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "4105",
+   "name": "東洋",
+   "market": "TPEX",
+   "close": 91.7,
+   "pct1": 0.44,
+   "volume": 570560.0,
+   "amount": 0.52,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -758,10 +1446,46 @@
    "market": "TWSE",
    "close": 144.5,
    "pct1": 0.35,
-   "volume": 2569000.0,
+   "volume": 2570099.0,
    "amount": 3.71,
    "signals": [
     "創59日新高"
+   ]
+  },
+  {
+   "code": "5309",
+   "name": "系統電",
+   "market": "TPEX",
+   "close": 49.45,
+   "pct1": 0.3,
+   "volume": 1569976.0,
+   "amount": 0.78,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "8111",
+   "name": "立碁",
+   "market": "TPEX",
+   "close": 54.1,
+   "pct1": 0.19,
+   "volume": 1104218.0,
+   "amount": 0.6,
+   "signals": [
+    "創1日新高"
+   ]
+  },
+  {
+   "code": "3221",
+   "name": "台嘉碩",
+   "market": "TPEX",
+   "close": 38.35,
+   "pct1": 0.13,
+   "volume": 828123.0,
+   "amount": 0.32,
+   "signals": [
+    "創1日新高"
    ]
   },
   {
@@ -770,7 +1494,7 @@
    "market": "TWSE",
    "close": 60.4,
    "pct1": 0.0,
-   "volume": 1010000.0,
+   "volume": 1012923.0,
    "amount": 0.61,
    "signals": [
     "近5日價漲放量1.7倍"
@@ -782,8 +1506,8 @@
    "market": "TWSE",
    "close": 95.5,
    "pct1": 0.0,
-   "volume": 516000.0,
-   "amount": 0.49,
+   "volume": 527763.0,
+   "amount": 0.5,
    "signals": [
     "近10日價漲放量1.9倍"
    ]
@@ -794,7 +1518,7 @@
    "market": "TWSE",
    "close": 14.0,
    "pct1": 0.0,
-   "volume": 3872000.0,
+   "volume": 3877871.0,
    "amount": 0.54,
    "signals": [
     "近5日價漲放量1.7倍"
@@ -806,8 +1530,8 @@
    "market": "TWSE",
    "close": 80.8,
    "pct1": -0.25,
-   "volume": 422000.0,
-   "amount": 0.34,
+   "volume": 432882.0,
+   "amount": 0.35,
    "signals": [
     "近10日價漲放量1.8倍"
    ]
@@ -818,8 +1542,8 @@
    "market": "TWSE",
    "close": 80.4,
    "pct1": -0.37,
-   "volume": 3568000.0,
-   "amount": 2.87,
+   "volume": 3602759.0,
+   "amount": 2.9,
    "signals": [
     "近5日價漲放量1.6倍"
    ]
@@ -830,8 +1554,8 @@
    "market": "TWSE",
    "close": 121.0,
    "pct1": -0.41,
-   "volume": 3020000.0,
-   "amount": 3.65,
+   "volume": 3046701.0,
+   "amount": 3.69,
    "signals": [
     "近10日價漲放量1.8倍"
    ]
@@ -842,7 +1566,7 @@
    "market": "TWSE",
    "close": 35.35,
    "pct1": -0.42,
-   "volume": 2037000.0,
+   "volume": 2037280.0,
    "amount": 0.72,
    "signals": [
     "近5日價漲放量4.9倍",
@@ -855,8 +1579,8 @@
    "market": "TWSE",
    "close": 116.5,
    "pct1": -0.43,
-   "volume": 1270000.0,
-   "amount": 1.48,
+   "volume": 1284815.0,
+   "amount": 1.5,
    "signals": [
     "近10日價漲放量1.5倍"
    ]
@@ -867,8 +1591,8 @@
    "market": "TWSE",
    "close": 46.2,
    "pct1": -0.43,
-   "volume": 6865000.0,
-   "amount": 3.17,
+   "volume": 6883274.0,
+   "amount": 3.18,
    "signals": [
     "近5日價漲放量1.7倍",
     "近10日價漲放量1.6倍"
@@ -880,8 +1604,8 @@
    "market": "TWSE",
    "close": 112.5,
    "pct1": -0.44,
-   "volume": 5432000.0,
-   "amount": 6.11,
+   "volume": 5633702.0,
+   "amount": 6.34,
    "signals": [
     "近5日漲幅+20.7%",
     "近10日漲幅+56.2%",
@@ -895,8 +1619,8 @@
    "market": "TWSE",
    "close": 61.5,
    "pct1": -0.49,
-   "volume": 4267000.0,
-   "amount": 2.62,
+   "volume": 4290872.0,
+   "amount": 2.64,
    "signals": [
     "近5日價漲放量1.6倍",
     "近10日價漲放量1.6倍"
@@ -908,8 +1632,8 @@
    "market": "TWSE",
    "close": 27.95,
    "pct1": -0.53,
-   "volume": 7337000.0,
-   "amount": 2.05,
+   "volume": 7358571.0,
+   "amount": 2.06,
    "signals": [
     "近5日價漲放量1.8倍"
    ]
@@ -920,8 +1644,8 @@
    "market": "TWSE",
    "close": 30.8,
    "pct1": -0.65,
-   "volume": 3061000.0,
-   "amount": 0.94,
+   "volume": 3086144.0,
+   "amount": 0.95,
    "signals": [
     "近5日價漲放量1.6倍"
    ]
@@ -932,7 +1656,7 @@
    "market": "TWSE",
    "close": 41.5,
    "pct1": -0.72,
-   "volume": 774000.0,
+   "volume": 779562.0,
    "amount": 0.32,
    "signals": [
     "近10日價漲放量1.7倍"
@@ -944,8 +1668,8 @@
    "market": "TWSE",
    "close": 25.3,
    "pct1": -0.78,
-   "volume": 2148000.0,
-   "amount": 0.54,
+   "volume": 2178429.0,
+   "amount": 0.55,
    "signals": [
     "近5日價漲放量2.0倍",
     "近10日價漲放量1.7倍"
@@ -957,7 +1681,7 @@
    "market": "TWSE",
    "close": 30.25,
    "pct1": -0.82,
-   "volume": 1714000.0,
+   "volume": 1725825.0,
    "amount": 0.52,
    "signals": [
     "近5日價漲放量1.7倍"
@@ -969,8 +1693,8 @@
    "market": "TWSE",
    "close": 89.0,
    "pct1": -1.33,
-   "volume": 1599000.0,
-   "amount": 1.42,
+   "volume": 1617147.0,
+   "amount": 1.44,
    "signals": [
     "近10日漲幅+30.9%",
     "近10日價漲放量1.7倍"
@@ -982,8 +1706,8 @@
    "market": "TWSE",
    "close": 48.7,
    "pct1": -1.62,
-   "volume": 1262000.0,
-   "amount": 0.61,
+   "volume": 1281313.0,
+   "amount": 0.62,
    "signals": [
     "近10日價漲放量1.6倍"
    ]
@@ -994,8 +1718,8 @@
    "market": "TWSE",
    "close": 82.5,
    "pct1": -1.9,
-   "volume": 408000.0,
-   "amount": 0.34,
+   "volume": 422832.0,
+   "amount": 0.35,
    "signals": [
     "近10日漲幅+27.1%",
     "近5日價漲放量2.2倍",
@@ -1008,8 +1732,8 @@
    "market": "TWSE",
    "close": 253.0,
    "pct1": -1.94,
-   "volume": 3456000.0,
-   "amount": 8.74,
+   "volume": 3504387.0,
+   "amount": 8.87,
    "signals": [
     "近10日漲幅+30.1%"
    ]
@@ -1020,8 +1744,8 @@
    "market": "TWSE",
    "close": 897.0,
    "pct1": -2.07,
-   "volume": 2107000.0,
-   "amount": 18.9,
+   "volume": 2172719.0,
+   "amount": 19.49,
    "signals": [
     "近10日漲幅+27.8%"
    ]
@@ -1032,10 +1756,22 @@
    "market": "TWSE",
    "close": 1425.0,
    "pct1": -2.4,
-   "volume": 2597000.0,
-   "amount": 37.01,
+   "volume": 2704279.0,
+   "amount": 38.54,
    "signals": [
     "近5日價漲放量1.7倍"
+   ]
+  },
+  {
+   "code": "3025",
+   "name": "星通",
+   "market": "TWSE",
+   "close": 55.5,
+   "pct1": -2.8,
+   "volume": 545789.0,
+   "amount": 0.3,
+   "signals": [
+    "近10日價漲放量1.6倍"
    ]
   },
   {
@@ -1044,8 +1780,8 @@
    "market": "TWSE",
    "close": 192.5,
    "pct1": -3.02,
-   "volume": 665000.0,
-   "amount": 1.28,
+   "volume": 675984.0,
+   "amount": 1.3,
    "signals": [
     "近10日價漲放量1.7倍"
    ]
@@ -1056,8 +1792,8 @@
    "market": "TWSE",
    "close": 106.5,
    "pct1": -3.18,
-   "volume": 1542000.0,
-   "amount": 1.64,
+   "volume": 1586324.0,
+   "amount": 1.69,
    "signals": [
     "近10日價漲放量1.6倍"
    ]
@@ -1068,8 +1804,8 @@
    "market": "TWSE",
    "close": 56.5,
    "pct1": -4.07,
-   "volume": 2041000.0,
-   "amount": 1.15,
+   "volume": 2085696.0,
+   "amount": 1.18,
    "signals": [
     "近10日價漲放量1.7倍"
    ]
@@ -1080,8 +1816,8 @@
    "market": "TWSE",
    "close": 67.6,
    "pct1": -4.11,
-   "volume": 798000.0,
-   "amount": 0.54,
+   "volume": 809677.0,
+   "amount": 0.55,
    "signals": [
     "近5日價漲放量2.0倍"
    ]
@@ -1092,8 +1828,8 @@
    "market": "TWSE",
    "close": 300.5,
    "pct1": -7.11,
-   "volume": 3977000.0,
-   "amount": 11.95,
+   "volume": 4050295.0,
+   "amount": 12.17,
    "signals": [
     "近10日價漲放量1.5倍"
    ]
@@ -1104,8 +1840,8 @@
    "market": "TWSE",
    "close": 79.2,
    "pct1": -7.8,
-   "volume": 5603000.0,
-   "amount": 4.44,
+   "volume": 5623636.0,
+   "amount": 4.45,
    "signals": [
     "近5日漲幅+17.2%",
     "近5日價漲放量2.6倍",
@@ -1118,8 +1854,8 @@
    "market": "TWSE",
    "close": 117.0,
    "pct1": -10.0,
-   "volume": 1204000.0,
-   "amount": 1.41,
+   "volume": 1225189.0,
+   "amount": 1.43,
    "signals": [
     "近10日價漲放量1.6倍"
    ]
