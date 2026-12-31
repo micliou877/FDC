@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 14:19:29",
+ "updated": "2026-12-31 14:36:30",
  "quotes": {
   "0050": {
    "market": "TWSE",
@@ -8772,7 +8772,7 @@
    "pct5": -0.13,
    "pct10": 4.07,
    "amount": 0.04,
-   "volTrend": 0.643,
+   "volTrend": 0.644,
    "close5Ref": 39.7,
    "close10Ref": 38.1,
    "priorHigh": 46.5,
@@ -9695,10 +9695,10 @@
   }
  },
  "vixtwn": {
-  "price": 38.08,
-  "pct1": -1.78,
+  "price": 37.68,
+  "pct1": -1.05,
   "prev_close": null,
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "time": "13:45"
  },
  "taiex": {
