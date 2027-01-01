@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01 06:31:37",
+ "updated": "2027-01-02 06:31:41",
  "stocks": {
   "NVDA": {
    "sector": "1 AI晶片設計與IP",
@@ -15,7 +15,7 @@
    "grossMargin": 0.7492,
    "opMargin": 0.6608,
    "profitMargin": 0.6253,
-   "dividendYield": 0.73,
+   "dividendYield": 0.74,
    "revenueGrowth": 1.032,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
@@ -27,7 +27,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.559
+   "volRatio": 0.563
   },
   "AMD": {
    "sector": "1 AI晶片設計與IP",
@@ -49,13 +49,13 @@
    "earningsSource": "✅本業紮實",
    "ema20": 469.7622,
    "ema60": 485.6353,
-   "atr14": 28.8787,
-   "exitPrice": 463.9763,
+   "atr14": 28.8808,
+   "exitPrice": 463.9747,
    "tier": "1X",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.692
+   "volRatio": 0.693
   },
   "AVGO": {
    "sector": "1 AI晶片設計與IP",
@@ -71,19 +71,19 @@
    "grossMargin": 0.7415,
    "opMargin": 0.5174,
    "profitMargin": 0.4268,
-   "dividendYield": 0.73,
+   "dividendYield": 0.74,
    "revenueGrowth": 0.967,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
    "ema20": 372.207,
    "ema60": 354.5385,
-   "atr14": 15.5316,
-   "exitPrice": 342.8899,
+   "atr14": 15.5323,
+   "exitPrice": 342.8893,
    "tier": "2X",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.44
+   "volRatio": 0.441
   },
   "MRVL": {
    "sector": "1 AI晶片設計與IP",
@@ -111,7 +111,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.545
+   "volRatio": 0.547
   },
   "INTC": {
    "sector": "1 AI晶片設計與IP",
@@ -139,7 +139,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.663
+   "volRatio": 0.666
   },
   "GOOGL": {
    "sector": "1 AI晶片設計與IP",
@@ -167,7 +167,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.676
+   "volRatio": 0.682
   },
   "MU": {
    "sector": "5 記憶體循環",
@@ -189,13 +189,13 @@
    "earningsSource": "✅本業紮實",
    "ema20": 741.6142,
    "ema60": 788.3163,
-   "atr14": 49.7322,
-   "exitPrice": 751.0172,
+   "atr14": 49.8915,
+   "exitPrice": 750.8977,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.728
+   "volRatio": 0.732
   },
   "WDC": {
    "sector": "5 記憶體循環",
@@ -223,7 +223,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.805
+   "volRatio": 0.806
   },
   "SNDK": {
    "sector": "5 記憶體循環",
@@ -245,13 +245,13 @@
    "earningsSource": "✅本業紮實",
    "ema20": 90.2218,
    "ema60": 116.19,
-   "atr14": 7.7895,
-   "exitPrice": 110.3479,
+   "atr14": 7.7931,
+   "exitPrice": 110.3452,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.682
+   "volRatio": 0.684
   },
   "AMKR": {
    "sector": "2 先進封裝與封測",
@@ -267,19 +267,19 @@
    "grossMargin": 0.1656,
    "opMargin": 0.0951,
    "profitMargin": 0.083,
-   "dividendYield": 1.13,
+   "dividendYield": 1.15,
    "revenueGrowth": 0.002,
    "quality": "🟡普通",
    "earningsSource": "🔸營益率偏低",
    "ema20": 31.4721,
    "ema60": 36.5235,
-   "atr14": 1.8248,
-   "exitPrice": 35.1549,
+   "atr14": 1.8247,
+   "exitPrice": 35.155,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.913
+   "volRatio": 0.914
   },
   "KLAC": {
    "sector": "13 半導體設備",
@@ -295,7 +295,7 @@
    "grossMargin": 0.6147,
    "opMargin": 0.4264,
    "profitMargin": 0.3625,
-   "dividendYield": 0.67,
+   "dividendYield": 0.69,
    "revenueGrowth": 0.289,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
@@ -323,7 +323,7 @@
    "grossMargin": 0.5105,
    "opMargin": 0.3695,
    "profitMargin": 0.3234,
-   "dividendYield": 0.75,
+   "dividendYield": 0.77,
    "revenueGrowth": 0.544,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
@@ -335,7 +335,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.74
+   "volRatio": 0.741
   },
   "AMAT": {
    "sector": "13 半導體設備",
@@ -351,19 +351,19 @@
    "grossMargin": 0.4999,
    "opMargin": 0.3294,
    "profitMargin": 0.2929,
-   "dividendYield": 0.73,
+   "dividendYield": 0.74,
    "revenueGrowth": 0.531,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
    "ema20": 309.7918,
    "ema60": 355.2398,
-   "atr14": 17.4583,
-   "exitPrice": 342.146,
+   "atr14": 17.4611,
+   "exitPrice": 342.1439,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.789
+   "volRatio": 0.79
   },
   "KEYS": {
    "sector": "13 半導體設備",
@@ -413,13 +413,13 @@
    "earningsSource": "✅本業紮實",
    "ema20": 250.9986,
    "ema60": 251.1678,
-   "atr14": 19.2715,
-   "exitPrice": 236.7142,
+   "atr14": 19.271,
+   "exitPrice": 236.7145,
    "tier": "1X",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.53
+   "volRatio": 0.54
   },
   "LITE": {
    "sector": "9 CPO與光通訊",
@@ -447,7 +447,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.764
+   "volRatio": 0.767
   },
   "GLW": {
    "sector": "9 CPO與光通訊",
@@ -463,19 +463,19 @@
    "grossMargin": 0.3648,
    "opMargin": 0.1677,
    "profitMargin": 0.1213,
-   "dividendYield": 1.07,
+   "dividendYield": 1.09,
    "revenueGrowth": 0.184,
    "quality": "🟡普通",
    "earningsSource": "✅本業紮實",
    "ema20": 107.226,
    "ema60": 117.8563,
-   "atr14": 5.2891,
-   "exitPrice": 113.8896,
+   "atr14": 5.2933,
+   "exitPrice": 113.8863,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 1.179
+   "volRatio": 1.18
   },
   "ANET": {
    "sector": "9 CPO與光通訊",
@@ -503,7 +503,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.652
+   "volRatio": 0.653
   },
   "DELL": {
    "sector": "3 AI伺服器ODM",
@@ -531,7 +531,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.608
+   "volRatio": 0.61
   },
   "SMCI": {
    "sector": "3 AI伺服器ODM",
@@ -553,19 +553,19 @@
    "earningsSource": "🔸營益率偏低",
    "ema20": 25.4892,
    "ema60": 27.9799,
-   "atr14": 1.5411,
-   "exitPrice": 26.824,
+   "atr14": 1.5415,
+   "exitPrice": 26.8237,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.59
+   "volRatio": 0.591
   },
   "FLEX": {
    "sector": "3 AI伺服器ODM",
    "held": true,
-   "price": 85.96,
-   "pct1": -0.03,
+   "price": 85.97,
+   "pct1": -0.02,
    "pct5": 0.82,
    "pct10": 5.47,
    "close5Ref": 85.27,
@@ -579,15 +579,15 @@
    "revenueGrowth": 0.248,
    "quality": "🟡普通",
    "earningsSource": "🔸營益率偏低",
-   "ema20": 81.8977,
-   "ema60": 85.3448,
-   "atr14": 4.7437,
-   "exitPrice": 81.7871,
+   "ema20": 81.8982,
+   "ema60": 85.345,
+   "atr14": 4.744,
+   "exitPrice": 81.787,
    "tier": null,
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.908
+   "volRatio": 0.909
   },
   "VRT": {
    "sector": "4 散熱與液冷",
@@ -615,7 +615,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.666
+   "volRatio": 0.69
   },
   "ETN": {
    "sector": "24 重電電網",
@@ -631,19 +631,19 @@
    "grossMargin": 0.3515,
    "opMargin": 0.1772,
    "profitMargin": 0.1218,
-   "dividendYield": 1.33,
+   "dividendYield": 1.36,
    "revenueGrowth": 0.28,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
    "ema20": 332.0336,
    "ema60": 351.9918,
    "atr14": 11.0731,
-   "exitPrice": 343.687,
+   "exitPrice": 343.6869,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.588
+   "volRatio": 0.589
   },
   "GEV": {
    "sector": "24 重電電網",
@@ -671,7 +671,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.511
+   "volRatio": 0.513
   },
   "STM": {
    "sector": "27 功率半導體",
@@ -721,36 +721,36 @@
    "earningsSource": "✅本業紮實",
    "ema20": 67.2482,
    "ema60": 69.7537,
-   "atr14": 3.318,
+   "atr14": 3.3181,
    "exitPrice": 67.2652,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.683
+   "volRatio": 0.684
   },
   "MPWR": {
    "sector": "27 功率半導體",
    "held": false,
    "price": 1383.47,
-   "pct1": -1.6,
-   "pct5": -4.56,
-   "pct10": 0.06,
-   "close5Ref": 1449.62,
-   "close10Ref": 1382.66,
+   "pct1": -1.46,
+   "pct5": -4.43,
+   "pct10": 0.2,
+   "close5Ref": 1447.56,
+   "close10Ref": 1380.69,
    "per": 76.31,
    "eps": 18.13,
    "grossMargin": 0.5526,
    "opMargin": 0.295,
    "profitMargin": 0.2389,
-   "dividendYield": 0.57,
+   "dividendYield": 0.58,
    "revenueGrowth": 0.631,
    "quality": "🟡普通",
    "earningsSource": "✅本業紮實",
-   "ema20": 1398.6607,
-   "ema60": 1349.6099,
-   "atr14": 78.5559,
-   "exitPrice": 1290.693,
+   "ema20": 1396.8585,
+   "ema60": 1347.7546,
+   "atr14": 78.4486,
+   "exitPrice": 1288.9181,
    "tier": "1X",
    "newHigh20": false,
    "newHigh52w": false,
@@ -783,7 +783,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.743
+   "volRatio": 0.744
   },
   "MCHP": {
    "sector": "31 MCU",
@@ -799,19 +799,19 @@
    "grossMargin": 0.627,
    "opMargin": 0.2157,
    "profitMargin": 0.1496,
-   "dividendYield": 2.76,
+   "dividendYield": 2.8,
    "revenueGrowth": 0.422,
    "quality": "🟡普通",
    "earningsSource": "✅本業紮實",
    "ema20": 64.0583,
    "ema60": 66.1186,
-   "atr14": 2.8777,
-   "exitPrice": 63.9603,
+   "atr14": 2.8791,
+   "exitPrice": 63.9592,
    "tier": null,
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.437
+   "volRatio": 0.46
   },
   "TXN": {
    "sector": "27 功率半導體",
@@ -827,19 +827,19 @@
    "grossMargin": 0.6024,
    "opMargin": 0.4109,
    "profitMargin": 0.3425,
-   "dividendYield": 2.12,
+   "dividendYield": 2.14,
    "revenueGrowth": 0.277,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
    "ema20": 286.7569,
    "ema60": 284.9682,
-   "atr14": 11.4233,
-   "exitPrice": 276.4007,
+   "atr14": 11.4412,
+   "exitPrice": 276.3873,
    "tier": "1X",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.534
+   "volRatio": 0.535
   },
   "ADI": {
    "sector": "29 類比IDM",
@@ -855,13 +855,13 @@
    "grossMargin": 0.6736,
    "opMargin": 0.3871,
    "profitMargin": 0.3292,
-   "dividendYield": 1.24,
+   "dividendYield": 1.26,
    "revenueGrowth": 0.422,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
    "ema20": 355.2257,
    "ema60": 366.6875,
-   "atr14": 14.5995,
+   "atr14": 14.5994,
    "exitPrice": 355.7379,
    "tier": "0",
    "newHigh20": false,
@@ -901,9 +901,9 @@
    "sector": "22 車用自駕",
    "held": false,
    "price": 4.59,
-   "pct1": 0.11,
-   "pct5": -2.86,
-   "pct10": 3.73,
+   "pct1": 0.22,
+   "pct5": -2.75,
+   "pct10": 3.85,
    "close5Ref": 4.72,
    "close10Ref": 4.42,
    "per": null,
@@ -915,15 +915,15 @@
    "revenueGrowth": -0.024,
    "quality": "⚫虧損",
    "earningsSource": "🔺本業虧損",
-   "ema20": 4.7273,
-   "ema60": 5.5017,
-   "atr14": 0.2701,
-   "exitPrice": 5.2991,
+   "ema20": 4.7277,
+   "ema60": 5.5018,
+   "atr14": 0.2705,
+   "exitPrice": 5.2989,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.782
+   "volRatio": 0.787
   },
   "TSLA": {
    "sector": "19 機器人",
@@ -945,13 +945,13 @@
    "earningsSource": "🔸營益率偏低",
    "ema20": 384.1135,
    "ema60": 380.6937,
-   "atr14": 14.5767,
-   "exitPrice": 369.7611,
+   "atr14": 14.577,
+   "exitPrice": 369.7609,
    "tier": "2X",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.771
+   "volRatio": 0.775
   },
   "NXPI": {
    "sector": "22 車用自駕",
@@ -967,7 +967,7 @@
    "grossMargin": 0.5646,
    "opMargin": 0.3384,
    "profitMargin": 0.2339,
-   "dividendYield": 1.52,
+   "dividendYield": 1.55,
    "revenueGrowth": 0.193,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
@@ -995,7 +995,7 @@
    "grossMargin": 0.531,
    "opMargin": 0.2085,
    "profitMargin": 0.316,
-   "dividendYield": 2.29,
+   "dividendYield": 2.33,
    "revenueGrowth": -0.084,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
@@ -1029,13 +1029,13 @@
    "earningsSource": "✅本業紮實",
    "ema20": 341.6392,
    "ema60": 340.9313,
-   "atr14": 6.1651,
-   "exitPrice": 336.3074,
+   "atr14": 6.1661,
+   "exitPrice": 336.3067,
    "tier": "1X",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.646
+   "volRatio": 0.648
   },
   "PLTR": {
    "sector": "16 AI軟體",
@@ -1063,7 +1063,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.848
+   "volRatio": 0.85
   },
   "PANW": {
    "sector": "15 資安",
@@ -1085,13 +1085,13 @@
    "earningsSource": "🔸營益率偏低",
    "ema20": 470.7876,
    "ema60": 416.8917,
-   "atr14": 21.6625,
-   "exitPrice": 400.6448,
+   "atr14": 21.6623,
+   "exitPrice": 400.645,
    "tier": "2X",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.731
+   "volRatio": 0.732
   },
   "CRWD": {
    "sector": "15 資安",
@@ -1113,8 +1113,8 @@
    "earningsSource": "🔺本業虧損",
    "ema20": 252.042,
    "ema60": 241.8122,
-   "atr14": 13.0301,
-   "exitPrice": 232.0397,
+   "atr14": 13.0308,
+   "exitPrice": 232.0391,
    "tier": "2X",
    "newHigh20": false,
    "newHigh52w": false,
@@ -1135,19 +1135,19 @@
    "grossMargin": 0.6766,
    "opMargin": 0.471,
    "profitMargin": 0.4117,
-   "dividendYield": 0.85,
+   "dividendYield": 0.86,
    "revenueGrowth": 0.188,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
    "ema20": 460.9158,
    "ema60": 479.0952,
-   "atr14": 12.089,
-   "exitPrice": 470.0284,
+   "atr14": 12.0904,
+   "exitPrice": 470.0273,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.59
+   "volRatio": 0.591
   },
   "NOW": {
    "sector": "16 AI軟體",
@@ -1169,13 +1169,13 @@
    "earningsSource": "✅本業紮實",
    "ema20": 82.5535,
    "ema60": 97.7471,
-   "atr14": 3.2011,
-   "exitPrice": 95.3463,
+   "atr14": 3.2019,
+   "exitPrice": 95.3457,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.869
+   "volRatio": 0.87
   },
   "ANT": {
    "sector": "16 AI軟體",
@@ -1203,7 +1203,7 @@
    "newHigh20": false,
    "newHigh52w": null,
    "volSpike": false,
-   "volRatio": 0.679
+   "volRatio": 0.681
   },
   "NET": {
    "sector": "15 資安",
@@ -1231,7 +1231,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.41
+   "volRatio": 0.411
   },
   "AVAV": {
    "sector": "18 軍工無人機",
@@ -1259,7 +1259,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.539
+   "volRatio": 0.542
   },
   "LMT": {
    "sector": "18 軍工無人機",
@@ -1275,14 +1275,14 @@
    "grossMargin": 0.1173,
    "opMargin": 0.1083,
    "profitMargin": 0.0823,
-   "dividendYield": 2.27,
+   "dividendYield": 2.29,
    "revenueGrowth": 0.113,
    "quality": "🟢業績股",
    "earningsSource": "✅本業紮實",
    "ema20": 613.2706,
    "ema60": 592.5143,
-   "atr14": 12.8045,
-   "exitPrice": 582.9109,
+   "atr14": 12.8117,
+   "exitPrice": 582.9056,
    "tier": "2X",
    "newHigh20": false,
    "newHigh52w": false,
@@ -1299,7 +1299,7 @@
    "close5Ref": 28.56,
    "close10Ref": 23.02,
    "per": null,
-   "eps": -2.12,
+   "eps": -2.15,
    "grossMargin": 0.3705,
    "opMargin": -3.9335,
    "profitMargin": 0.0,
@@ -1309,13 +1309,13 @@
    "earningsSource": "🔺本業虧損",
    "ema20": 27.1968,
    "ema60": 34.5672,
-   "atr14": 2.6872,
+   "atr14": 2.6873,
    "exitPrice": 32.5517,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.713
+   "volRatio": 0.717
   },
   "RKLB": {
    "sector": "🚀太空衛星",
@@ -1337,13 +1337,13 @@
    "earningsSource": "🔺本業虧損",
    "ema20": 55.5255,
    "ema60": 58.1388,
-   "atr14": 3.837,
-   "exitPrice": 55.261,
+   "atr14": 3.8377,
+   "exitPrice": 55.2605,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.792
+   "volRatio": 0.795
   },
   "SPCX": {
    "sector": "🚀太空衛星",
@@ -1365,13 +1365,13 @@
    "earningsSource": "🔸營益率偏低",
    "ema20": 148.2732,
    "ema60": 144.9053,
-   "atr14": 6.621,
-   "exitPrice": 139.9395,
+   "atr14": 6.6207,
+   "exitPrice": 139.9398,
    "tier": "2X",
    "newHigh20": false,
    "newHigh52w": null,
    "volSpike": false,
-   "volRatio": 0.498
+   "volRatio": 0.502
   },
   "PL": {
    "sector": "🚀太空衛星",
@@ -1393,13 +1393,13 @@
    "earningsSource": "🔺本業虧損",
    "ema20": 12.1947,
    "ema60": 13.593,
-   "atr14": 0.8508,
-   "exitPrice": 12.9549,
+   "atr14": 0.851,
+   "exitPrice": 12.9548,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.433
+   "volRatio": 0.434
   },
   "LUNR": {
    "sector": "🚀太空衛星",
@@ -1427,7 +1427,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.919
+   "volRatio": 0.922
   },
   "RDW": {
    "sector": "🚀太空衛星",
@@ -1455,7 +1455,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.976
+   "volRatio": 0.977
   },
   "KTOS": {
    "sector": "🚀太空衛星",
@@ -1490,7 +1490,7 @@
    "held": true,
    "price": 0.0,
    "pct1": 0.0,
-   "pct5": 0.0,
+   "pct5": 900.0,
    "pct10": 0.0,
    "close5Ref": 0.0,
    "close10Ref": 0.0,
@@ -1506,7 +1506,7 @@
    "ema20": 0.0001,
    "ema60": 0.0001,
    "atr14": 0.0006,
-   "exitPrice": -0.0004,
+   "exitPrice": -0.0003,
    "tier": null,
    "newHigh20": false,
    "newHigh52w": false,
@@ -1539,7 +1539,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 1.093
+   "volRatio": 1.095
   },
   "ACHR": {
    "sector": "✈️eVTOL飛行載具",
@@ -1567,7 +1567,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 1.313
+   "volRatio": 1.316
   },
   "EH": {
    "sector": "✈️eVTOL飛行載具",
@@ -1589,8 +1589,8 @@
    "earningsSource": "🔺本業虧損",
    "ema20": 2.7174,
    "ema60": 3.2178,
-   "atr14": 0.3334,
-   "exitPrice": 2.9678,
+   "atr14": 0.3335,
+   "exitPrice": 2.9677,
    "tier": null,
    "newHigh20": false,
    "newHigh52w": false,
@@ -1623,7 +1623,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.793
+   "volRatio": 0.794
   },
   "BE": {
    "sector": "⚡氫能燃料電池",
@@ -1651,7 +1651,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.516
+   "volRatio": 0.517
   },
   "BLDP": {
    "sector": "⚡氫能燃料電池",
@@ -1673,13 +1673,13 @@
    "earningsSource": "🔺本業虧損",
    "ema20": 1.1364,
    "ema60": 1.4014,
-   "atr14": 0.0776,
-   "exitPrice": 1.3432,
+   "atr14": 0.0772,
+   "exitPrice": 1.3435,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.657
+   "volRatio": 0.661
   },
   "SE": {
    "sector": "🌏東南亞電商",
@@ -1707,7 +1707,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.753
+   "volRatio": 0.776
   },
   "GRAB": {
    "sector": "🌏東南亞電商",
@@ -1735,7 +1735,7 @@
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.861
+   "volRatio": 0.879
   },
   "MELI": {
    "sector": "🌏東南亞電商",
@@ -1757,13 +1757,13 @@
    "earningsSource": "🔸營益率偏低",
    "ema20": 1483.8363,
    "ema60": 1562.2953,
-   "atr14": 43.6809,
-   "exitPrice": 1529.5346,
+   "atr14": 43.6813,
+   "exitPrice": 1529.5344,
    "tier": "0",
    "newHigh20": false,
    "newHigh52w": false,
    "volSpike": false,
-   "volRatio": 0.623
+   "volRatio": 0.624
   },
   "SNOW": {
    "sector": "☁️SaaS軟體",
@@ -1785,8 +1785,8 @@
    "earningsSource": "🔺本業虧損",
    "ema20": 294.8007,
    "ema60": 296.9397,
-   "atr14": 13.0919,
-   "exitPrice": 287.1207,
+   "atr14": 13.0966,
+   "exitPrice": 287.1173,
    "tier": null,
    "newHigh20": false,
    "newHigh52w": false,
@@ -1813,8 +1813,8 @@
    "earningsSource": "🔸營益率偏低",
    "ema20": 192.7196,
    "ema60": 203.1426,
-   "atr14": 11.1796,
-   "exitPrice": 194.7579,
+   "atr14": 11.1842,
+   "exitPrice": 194.7544,
    "tier": null,
    "newHigh20": false,
    "newHigh52w": false,
@@ -1853,7 +1853,7 @@
   },
   "MPWR": {
    "note": "PMIC(矽力-KY、立錡)",
-   "pct1": -1.6
+   "pct1": -1.46
   },
   "WOLF": {
    "note": "SiC轉單(漢磊、嘉晶)",
